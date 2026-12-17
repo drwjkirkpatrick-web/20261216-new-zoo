@@ -112,10 +112,14 @@ def score_html_profiles(text):
 
 # ---------------------------------------------------------------- python ---
 _CODE_FENCE = re.compile(r'```(?:python|py)?\s*\n(.*?)```', re.S)
+_CODE_FENCE_UNCLOSED = re.compile(r'```(?:python|py)?\s*\n(.*)$', re.S)
 
 
 def _extract_python(text):
     m = _CODE_FENCE.search(text or '')
+    if m:
+        return m.group(1)
+    m = _CODE_FENCE_UNCLOSED.search(text or '')  # prose + unterminated fence
     return m.group(1) if m else (text or '')
 
 

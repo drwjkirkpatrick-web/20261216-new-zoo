@@ -1,0 +1,92 @@
+{
+ "model": "hermes3-3b-q4",
+ "file": "~/models/new-zoo/hermes3-3b-q4.gguf",
+ "ctx": 24576,
+ "kv": "q4_0",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-16 23:27:23",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": " here's the HTML code for the requested profile cards:\n\n ```html\n<!doctype html>\n<html>\n<head>\n    <style>\n        body {\n            display: flex;\n            flex-wrap: wrap;\n            max-width: 1200px;\n            margin: 0 auto;\n            padding: 20px;\n        }\n\n        .profile-card {\n            width: calc(33.333% - 10px);\n            height: 300px;\n            border: 1px solid #f4f4f4;\n            display: flex;\n            flex-direction: column;\n            justify-content: space-around;\n            align-items: center;\n            transition: transform 0.3s ease-in-out;\n        }\n\n        .profile-card:hover {\n            transform: scale(1.05);\n        }\n\n        .avatar {\n            width: 100px;\n            height: 100px;\n            border-radius: 50%;\n            background-color: #f4f4f4;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n        }\n\n        .name, .job-title, .bio {\n            text-align: center;\n        }\n\n        .name {\n            font-size: 16px;\n            margin-bottom: 5px;\n        }\n\n        .job-title {\n            color: #8a8a8a;\n            font-size: 14px;\n        }\n\n        @media (max-width: 768px) {\n            .profile-card {\n                width: calc(50% - 10px);\n            }\n            \n            @media (max-width: 480px) {\n                .profile-card {\n                    width: 100%;\n                }\n            }\n        }\n    </style>\n</head>\n<body>\n    <div class=\"profile-card\">\n        <div class=\"avatar\"></div>\n        <h2 class=\"name\">John Doe</h2>\n        <p class=\"job-title\">Web Developer</p>\n        <p class=\"bio\">Passionate about creating user-friendly websites. I have experience in HTML, CSS and JavaScript.</p>\n    </div>\n    <div class=\"profile-card\">\n        <div class=\"avatar\"></div>\n        <h2 class=\"name\">Jane Smith</h2>\n        <p class=\"job-title\">Graphic Designer</p>\n        <p class=\"bio\">I love designing visually appealing layouts and creating engaging visual content.</p>\n    </div>\n    <div class=\"profile-card\">\n        <div class=\"avatar\"></div>\n        <h2 class=\"name\">Mark Johnson</h2>\n        <p class=\"job-title\">UI/UX Designer</p>\n        <p class=\"bio\">I focus on creating intuitive and user-friendly interfaces. I'm passionate about design.</p>\n    </div>\n</body>\n</html>\n```\n\nThis code will create 3 profile cards side by side, with a circular avatar placeholder, name, job title, and short bio for each card. The layout uses flexbox to arrange the cards horizontally on larger screens, while they stack vertically on smaller screens (less than 768px width). The hover effect is achieved through CSS transitions, making the cards slightly bigger when hovered over.",
+   "reasoning_chars": 0,
+   "tokens": 663,
+   "prompt_tokens": 76,
+   "chars": 2753,
+   "wall_s": 29.6,
+   "gen_tps": 22.44,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": false
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "Here, I'm providing a Python function called `process_grades` with the specified requirements:\n\n```python\nfrom typing import Dict\n\ndef process_grades(grades: List[Dict[str, float]]) -> Dict:\n    \"\"\"\n    Processes a list of student grades and returns a summary.\n\n    Args:\n        grades (List[Dict]): A list of dictionaries where each dictionary\n                              contains 'name' and 'score' keys representing\n                              the name and score of a student respectively.\n\n    Returns:\n        dict: A dictionary containing the average score, top student,\n               and bottom student.\n    \"\"\"\n\n    if not grades:\n        return {\"avg_score\": 0, \"top_student\": None, \"bottom_student\": None}\n\n    avg_score = sum(score for _, score in grades) / len(grades)\n    highest_scorer_scores = [score for, score in sorted(grades, key=lambda x: x[1], reverse=True)]\n    lowest_scorer_scores = [score for _, score in sorted(grades)]\n\n    top_student = max((name, score) for name, score in grades, key=lambda x: score)[0]\n    bottom_student = min((name, score) for name, score in grades)\n\n    return {\n        \"avg_score\": avg_score,\n        \"top_student\": top_student,\n        \"bottom_student\": bottom_student\n    }\n\n# Test example:\nstudents = [\n    {\"name\": \"Alice\", \"score\": 85},\n    {\"name\": \"Bob\", \"score\": 92},\n    {\"name\": \"Charlie\", \"score\": 78},\n    {\"name\": \"David\", \"score\": 90}\n]\n\nsummary = process_grades(students)\nprint(summary)\n```\n\nThis code defines a function `process_grades` with type hints for the input and output parameters. The docstring explains what the function does, its arguments, and return value.\n\nThe test example demonstrates how to use the function by passing a list of student dictionaries with their names and scores. It then prints out the summary dictionary returned by the function.",
+   "reasoning_chars": 0,
+   "tokens": 425,
+   "prompt_tokens": 91,
+   "chars": 1838,
+   "wall_s": 18.8,
+   "gen_tps": 22.55,
+   "quality_score": 2.5,
+   "quality_checks": {
+    "has_code": true,
+    "parses": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "Over briny waves, in tower grand,\nHe watches storms with steadfast hand,\nDa-dum, da-dum, as tempests fan\nHis gaze upon the darkened sand.\nDa-dum, da-dum, through stormy night,\nHis vigil keeps the way for ships.",
+   "reasoning_chars": 0,
+   "tokens": 61,
+   "prompt_tokens": 71,
+   "chars": 210,
+   "wall_s": 2.7,
+   "gen_tps": 22.2,
+   "quality_score": 8.0,
+   "quality_checks": {
+    "six_lines": true,
+    "no_preamble": true,
+    "ends_punctuated": true,
+    "imagery_hits": 3,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-16 23:28:48"
+}
