@@ -1,0 +1,36 @@
+{
+ "model": "deepseek-r1-1.5b",
+ "file": "~/models/new-zoo/deepseek-r1-1.5b.gguf",
+ "ctx": 24576,
+ "kv": "f16",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "bare"
+ ],
+ "started": "2026-12-17 12:40:34",
+ "prompts": [
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "capped",
+   "content": "",
+   "reasoning_chars": 69393,
+   "tokens": 18726,
+   "prompt_tokens": null,
+   "chars": 0,
+   "wall_s": 600.0,
+   "gen_tps": 31.21,
+   "quality_score": 0.5,
+   "quality_checks": {
+    "not_a_poem": true
+   }
+  }
+ ],
+ "spec_used": "bare",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 12:51:07"
+}

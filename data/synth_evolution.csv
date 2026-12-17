@@ -1,0 +1,7 @@
+model,bucket,tps_orig,tps_2223,tps_3030,tps_3030_spec
+test-three,native_rambler,20,25,30,45
+test-two,neutral,,30,28,
+test-two-b,clean_untested,,15,18,
+test-three-b,mtp_gain,10,12,20,34
+test-two-c,build_slowdown,,44,37,
+test-three-c,ngram_induced,33,37,35,80

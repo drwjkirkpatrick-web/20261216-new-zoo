@@ -1,0 +1,91 @@
+{
+ "model": "qwen3.5-2b",
+ "file": "~/models/new-zoo/Qwen_Qwen3.5-2B-Q4_K_M.gguf",
+ "ctx": 24576,
+ "kv": "f16",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "bare"
+ ],
+ "started": "2026-12-17 11:28:30",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Profile Cards</title>\n    <style>\n        /* General Reset */\n        * {\n            box-sizing: border-box;\n            margin: 0;\n            padding: 0;\n        }\n\n        body {\n            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n            background-color: #f4f4f9;\n            color: #333;\n            line-height: 1.6;\n            padding: 20px;\n        }\n\n        /* Main Container */\n        .profile-container {\n            display: flex;\n            justify-content: space-between;\n            gap: 20px;\n            max-width: 1200px;\n            margin: 0 auto;\n        }\n\n        /* Individual Card Styling */\n        .card {\n            background-color: #fff;\n            border-radius: 12px;\n            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);\n            width: 300px; /* Fixed width for desktop */\n            padding: 25px;\n            transition: all 0.3s ease;\n        }\n\n        /* Hover Effects */\n        .card:hover {\n            transform: translateY(-8px);\n            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);\n        }\n\n        /* Avatar Styling */\n        .avatar {\n            width: 96px;\n            height: 96px;\n            border-radius: 50%;\n            object-fit: cover;\n            margin-bottom: 15px;\n            background-color: #e0e0e0; /* Fallback color */\n        }\n\n        .card h2 {\n            font-size: 1.4rem;\n            margin-bottom: 5px;\n            color: #2c3e50;\n        }\n\n        .job-title {\n            font-weight: 600;\n            color: #7f8c8d;\n            text-transform: uppercase;\n            letter-spacing: 1px;\n            margin-bottom: 15px;\n            display: block;\n        }\n\n        .bio {\n            font-size: 0.95rem;\n            color: #666;\n            margin-bottom: 20px;\n        }\n\n        /* Responsive Design */\n        @media (max-width: 768px) {\n            .profile-container {\n                flex-direction: column;\n            }\n            \n            .card {\n                width: 100%;\n            }\n        }\n    </style>\n</head>\n<body>\n\n    <div class=\"profile-container\">\n        \n        <!-- Card 1 -->\n        <article class=\"card\">\n            <img src=\"https://placehold.co/200x200/png?text=JD\" alt=\"John Doe Avatar\" class=\"avatar\">\n            <h2>John Doe</h2>\n            <span class=\"job-title\">Senior Frontend Developer</span>\n            <p class=\"bio\">Passionate about building accessible and pixel-perfect web experiences. Specializing in React, CSS Grid, and modern architecture.</p>\n        </article>\n\n        <!-- Card 2 -->\n        <article class=\"card\">\n            <img src=\"https://placehold.co/200x200/png?text=AS\" alt=\"Alice Smith Avatar\" class=\"avatar\">\n            <h2>Alice Smith</h2>\n            <span class=\"job-title\">UX/UI Designer</span>\n            <p class=\"bio\">Creating intuitive interfaces for startups and enterprise software. I love coffee, design systems, and user research.</p>\n        </article>\n\n        <!-- Card 3 -->\n        <article class=\"card\">\n            <img src=\"https://placehold.co/200x200/png?text=BM\" alt=\"Bob Martin Avatar\" class=\"avatar\">\n            <h2>Bob Martin</h2>\n            <span class=\"job-title\">Product Manager</span>\n            <p class=\"bio\">Leading cross-functional teams to deliver products that solve real problems. Focused on agile methodologies and stakeholder management.</p>\n        </article>\n\n    </div>\n\n</body>\n</html>\n```",
+   "reasoning_chars": 2702,
+   "tokens": 1728,
+   "prompt_tokens": 77,
+   "chars": 3606,
+   "wall_s": 56.0,
+   "gen_tps": 30.88,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```python\nfrom typing import List, Dict, Any\n\n\ndef process_grades(grades: List[Dict[str, Any]]) -> Dict[str, Any]:\n    \"\"\"\n    Process a list of grade dictionaries and return summary statistics.\n\n    Args:\n        grades (List[Dict[str, Any]]): A list of dictionaries where each dictionary has 'name' (str) \n            and 'score' (float/int) keys.\n\n    Returns:\n        Dict[str, Any]: A dictionary containing average score, top student name, and bottom student name.\n\n    Raises:\n        ValueError: If the input is empty or contains invalid data types.\n    \"\"\"\n    if not grades:\n        raise ValueError(\"Input list cannot be empty.\")\n\n    # Validate all dictionaries have required keys with valid numeric scores\n    for grade in grades:\n        if 'name' not in grade or 'score' not in grade:\n            raise ValueError(f\"Grade dictionary must contain 'name' and 'score' keys.\")\n        score = grade['score']\n        if not isinstance(score, (int, float)):\n            raise TypeError(\"Score values must be numeric types.\")\n\n    # Calculate average score\n    total_score = sum(grade['score'] for grade in grades)\n    avg_score = total_score / len(grades)\n\n    # Find top and bottom scorers by name\n    sorted_grades = sorted(grades, key=lambda g: (g['name'], -g['score']))  # Sort by score descending\n    top_student_name = sorted_grades[0]['name'] if sorted_grades else None\n    bottom_student_name = sorted_grades[-1]['name'] if sorted_grades else None\n\n    return {\n        'avg_score': avg_score,\n        'top_student': top_student_name,\n        'bottom_student': bottom_student_name\n    }\n\n\n# Test Example\nif __name__ == \"__main__\":\n    sample_data = [\n        {'name': 'Alice', 'score': 85},\n        {'name': 'Bob', 'score': 92},\n        {'name': 'Charlie', 'score': 78}\n    ]\n\n    try:\n        result = process_grades(sample_data)\n        print(\"Summary of Grades:\")\n        print(f\"Average Score: {result['avg_score']}\")\n        print(f\"Top Student: {result['top_student']} (Score: {sample_data[0]['score']})\")\n        print(f\"Bottom Student: {result['bottom_student']} (Score: {sample_data[-1]['score']})\")\n    except ValueError as ve:\n        print(\"Error:\", ve)\n    except TypeError as te:\n        print(\"Type Error:\", te)\n```",
+   "reasoning_chars": 2537,
+   "tokens": 1156,
+   "prompt_tokens": 92,
+   "chars": 2246,
+   "wall_s": 37.9,
+   "gen_tps": 30.49,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "length",
+   "content": "",
+   "reasoning_chars": 72563,
+   "tokens": 24000,
+   "prompt_tokens": 73,
+   "chars": 0,
+   "wall_s": 847.3,
+   "gen_tps": 28.32,
+   "quality_score": 0.5,
+   "quality_checks": {
+    "not_a_poem": true
+   }
+  }
+ ],
+ "spec_used": "bare",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 11:44:45"
+}

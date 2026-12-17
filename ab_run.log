@@ -184,3 +184,80 @@ ALL DONE (1 models this invocation)
 === [1] vibethinker-3b ctx=24576 kv=q4_0 mt=8192 spec=ngram-mod (free 4911MB) ===
 [vibethinker-3b] html_profiles fin=length tok=8192 tps=18.76 q=0.5
 [vibethinker-3b] python_code fin=length tok=8192 tps=18.74 q=2.5
+[vibethinker-3b] iambic_pentameter fin=length tok=8192 tps=18.7 q=0.5
+[vibethinker-3b] model done
+ALL DONE (1 models this invocation)
+
+########## L: starcoder2-3b ##########
+=== [1] starcoder2-3b ctx=24576 kv=q4_0 mt=8192 spec=ngram-mod (free 5173MB) ===
+[starcoder2-3b] html_profiles fin=length tok=8192 tps=24.21 q=0.5
+[starcoder2-3b] python_code fin=length tok=8192 tps=24.22 q=2.5
+[starcoder2-3b] iambic_pentameter fin=length tok=8192 tps=24.3 q=2.5
+[starcoder2-3b] model done
+ALL DONE (1 models this invocation)
+
+########## L: rwkv7-2.9b ##########
+=== [1] rwkv7-2.9b ctx=24576 kv=f16 mt=8192 spec=ngram-mod (free 4973MB) ===
+[rwkv7-2.9b] html_profiles fin=length tok=8192 tps=19.47 q=0.5
+[rwkv7-2.9b] python_code fin=length tok=8192 tps=19.44 q=2.5
+[rwkv7-2.9b] iambic_pentameter fin=length tok=8192 tps=19.48 q=1.5
+[rwkv7-2.9b] model done
+ALL DONE (1 models this invocation)
+
+########## PHASE 3 (M): MTP models -> bare baseline ##########
+
+########## M: qwen3.5-2b ##########
+=== [1] qwen3.5-2b ctx=24576 kv=f16 mt=24000 spec=draft-mtp (free 4946MB) ===
+[qwen3.5-2b] html_profiles fin=stop tok=1728 tps=30.88 q=9.0
+[qwen3.5-2b] python_code fin=stop tok=1156 tps=30.49 q=9.0
+[qwen3.5-2b] iambic_pentameter fin=length tok=24000 tps=28.32 q=0.5
+[qwen3.5-2b] model done
+ALL DONE (1 models this invocation)
+
+########## M: qwen3.5-4b ##########
+=== [1] qwen3.5-4b ctx=16384 kv=q4_0 mt=15700 spec=draft-mtp (free 4946MB) ===
+[qwen3.5-4b] html_profiles fin=stop tok=1887 tps=15.28 q=9.0
+[qwen3.5-4b] python_code fin=stop tok=1592 tps=15.14 q=9.0
+[qwen3.5-4b] iambic_pentameter fin=capped tok=12259 tps=13.62 q=0.5
+[qwen3.5-4b] model done
+ALL DONE (1 models this invocation)
+
+########## M: qwen3.5-9b ##########
+=== [1] qwen3.5-9b ctx=24576 kv=q4_0 mt=8192 spec=draft-mtp (free 4995MB) ===
+[qwen3.5-9b] html_profiles fin=stop tok=2644 tps=11.03 q=9.0
+[qwen3.5-9b] python_code fin=stop tok=735 tps=11.05 q=10.0
+[qwen3.5-9b] iambic_pentameter fin=length tok=8192 tps=10.77 q=0.5
+[qwen3.5-9b] model done
+ALL DONE (1 models this invocation)
+
+########## M: gemma4-e2b ##########
+=== [1] gemma4-e2b ctx=24576 kv=q4_0 mt=24000 spec=draft-mtp (free 4977MB) ===
+[gemma4-e2b] html_profiles fin=stop tok=1640 tps=22.37 q=9.0
+[gemma4-e2b] python_code fin=stop tok=1372 tps=23.0 q=10.0
+[gemma4-e2b] iambic_pentameter fin=stop tok=694 tps=22.96 q=9.5
+[gemma4-e2b] model done
+ALL DONE (1 models this invocation)
+
+########## M: gemma-4-e4b ##########
+=== [1] gemma-4-e4b ctx=24576 kv=f16 mt=24000 spec=draft-mtp (free 4971MB) ===
+[gemma-4-e4b] html_profiles fin=stop tok=1492 tps=16.94 q=9.0
+[gemma-4-e4b] python_code fin=stop tok=1282 tps=17.23 q=10.0
+[gemma-4-e4b] iambic_pentameter fin=stop tok=661 tps=17.0 q=10.0
+[gemma-4-e4b] model done
+ALL DONE (1 models this invocation)
+
+########## PHASE 4 (X): old-binary (build 2823) bare, iambic only ##########
+
+########## X: qwen3.5-2b (build 2823 bare) ##########
+=== [1] qwen3.5-2b ctx=24576 kv=f16 mt=24000 spec=draft-mtp (free 4986MB) ===
+[qwen3.5-2b] iambic_pentameter fin=capped tok=16666 tps=27.78 q=0.5
+[qwen3.5-2b] model done
+ALL DONE (1 models this invocation)
+
+########## X: deepseek-r1-1.5b (build 2823 bare) ##########
+=== [1] deepseek-r1-1.5b ctx=24576 kv=f16 mt=24000 spec=ngram-mod (free 4927MB) ===
+[deepseek-r1-1.5b] iambic_pentameter fin=capped tok=18726 tps=31.21 q=0.5
+[deepseek-r1-1.5b] model done
+ALL DONE (1 models this invocation)
+
+########## AB_RUN COMPLETE ##########

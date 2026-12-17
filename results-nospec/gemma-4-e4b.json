@@ -1,0 +1,97 @@
+{
+ "model": "gemma-4-e4b",
+ "file": "~/models/zoo-v2/models/gemma-4-e4b-qat-q40.gguf",
+ "ctx": 24576,
+ "kv": "f16",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "bare"
+ ],
+ "started": "2026-12-17 12:25:57",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Profile Cards</title>\n    <style>\n        /* Global Reset and Body Styling */\n        body {\n            font-family: 'Arial', sans-serif;\n            background-color: #f4f7f6;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            min-height: 100vh;\n            margin: 0;\n            padding: 20px;\n        }\n\n        /* Container for the cards (Flexbox) */\n        .card-container {\n            display: flex;\n            flex-wrap: wrap; /* Allows wrapping if needed, but primarily controls flow */\n            gap: 30px;\n            justify-content: center;\n            max-width: 1200px;\n            padding: 20px;\n        }\n\n        /* Individual Card Styling */\n        .profile-card {\n            background-color: #ffffff;\n            border-radius: 15px;\n            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);\n            padding: 30px;\n            width: 100%; /* Default width for mobile */\n            max-width: 350px; /* Max width for desktop view */\n            text-align: center;\n            transition: transform 0.3s ease, box-shadow 0.3s ease;\n        }\n\n        /* Hover Effect */\n        .profile-card:hover {\n            transform: translateY(-10px); /* Lifts the card up */\n            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15); /* Deeper shadow on hover */\n        }\n\n        /* Avatar Styling (Circular Placeholder) */\n        .avatar {\n            width: 120px;\n            height: 120px;\n            background-color: #e0e0e0;\n            border-radius: 50%; /* Makes it circular */\n            margin: 0 auto 20px;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            font-size: 48px;\n            color: #777;\n        }\n\n        /* Text Styling */\n        .name {\n            margin: 10px 0 5px;\n            font-size: 1.6em;\n            color: #333;\n        }\n\n        .title {\n            margin: 0 0 20px;\n            font-size: 1em;\n            color: #7a8c9e;\n            text-transform: uppercase;\n            letter-spacing: 1px;\n        }\n\n        .bio {\n            line-height: 1.6;\n            color: #555;\n            font-size: 0.95em;\n        }\n\n        /* Responsive Design (Media Query) */\n        @media (min-width: 768px) {\n            /* On larger screens, the cards will naturally sit side by side due to flexbox and gap */\n            .profile-card {\n                flex: 1; /* Allows cards to grow equally within the container */\n                max-width: none; /* Remove max width constraint on desktop */\n            }\n        }\n\n        /* Specific Mobile Adjustments (Ensures stacking if needed, though flex-wrap handles it) */\n        @media (max-width: 600px) {\n             .profile-card {\n                margin: 15px; /* Add margin for better spacing on small screens */\n            }\n        }\n\n    </style>\n</head>\n<body>\n\n    <div class=\"card-container\">\n\n        <!-- Card 1 -->\n        <div class=\"profile-card\">\n            <div class=\"avatar\">JD</div>\n            <h2 class=\"name\">Jane Doe</h2>\n            <p class=\"title\">Senior Developer</p>\n            <p class=\"bio\">Passionate about building scalable web applications and optimizing user experiences. I thrive in collaborative environments.</p>\n        </div>\n\n        <!-- Card 2 -->\n        <div class=\"profile-card\">\n            <div class=\"avatar\">AS</div>\n            <h2 class=\"name\">Alex Smith</h2>\n            <p class=\"title\">UX Designer</p>\n            <p class=\"bio\">Focuses on human-centered design. I translate complex problems into intuitive and beautiful digital solutions.</p>\n        </div>\n\n        <!-- Card 3 -->\n        <div class=\"profile-card\">\n            <div class=\"avatar\">MK</div>\n            <h2 class=\"name\">Michael King</h2>\n            <p class=\"title\">Product Manager</p>\n            <p class=\"bio\">Driving product strategy from concept to launch. I bridge the gap between technical feasibility and market needs.</p>\n        </div>\n\n    </div>\n\n</body>\n</html>\n```",
+   "reasoning_chars": 1193,
+   "tokens": 1492,
+   "prompt_tokens": 83,
+   "chars": 4198,
+   "wall_s": 88.1,
+   "gen_tps": 16.94,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "This solution provides the requested Python function with type hinting, a detailed docstring, and a comprehensive test case.\n\n```python\nfrom typing import List, Dict, Any\n\ndef process_grades(grades: List[Dict[str, Any]]) -> Dict[str, Any]:\n    \"\"\"\n    Processes a list of student grade dictionaries to calculate statistics \n    and identify top/bottom performers.\n\n    Args:\n        grades (List[Dict[str, Any]]): A list where each dictionary must contain \n                                      'name' (str) and 'score' (float or int).\n\n    Returns:\n        Dict[str, Any]: A summary dictionary containing:\n            - 'avg_score' (float): The average score of all students.\n            - 'top_student' (str | None): The name of the student with the highest score.\n            - 'bottom_student' (str | None): The name of the student with the lowest score.\n\n    Raises:\n        ValueError: If the input list is empty.\n    \"\"\"\n    if not grades:\n        raise ValueError(\"The input grade list cannot be empty.\")\n\n    # 1) Calculate the average score\n    total_score = sum(student['score'] for student in grades)\n    average_score = total_score / len(grades)\n\n    # 2) Find the highest and lowest scorers\n    # We use the 'key' argument with max/min to compare based on the 'score' value.\n    top_student = max(grades, key=lambda student: student['score'])['name']\n    bottom_student = min(grades, key=lambda student: student['score'])['name']\n\n    # 3) Return a summary dict\n    summary = {\n        \"avg_score\": round(average_score, 2),  # Round for cleaner output\n        \"top_student\": top_student,\n        \"bottom_student\": bottom_student\n    }\n\n    return summary\n\n\n# --- Test Example ---\nif __name__ == \"__main__\":\n    # Sample data structure: List of dictionaries\n    student_grades = [\n        {\"name\": \"Alice\", \"score\": 85},\n        {\"name\": \"Bob\", \"score\": 92.5},\n        {\"name\": \"Charlie\", \"score\": 78},\n        {\"name\": \"Diana\", \"score\": 92.5}, # Tie for top score\n        {\"name\": \"Eve\", \"score\": 60}\n    ]\n\n    print(\"--- Running Grade Processor ---\")\n    try:\n        # Call the function with the test data\n        results = process_grades(student_grades)\n\n        # Display results\n        print(\"\\n\u2705 Processing Successful!\")\n        print(\"-\" * 35)\n        for key, value in results.items():\n            if isinstance(value, float):\n                print(f\"{key.replace('_', ' ').title()}: {value}\")\n            else:\n                print(f\"{key.replace('_', ' ').title()}: {value}\")\n\n    except ValueError as e:\n        print(f\"\\n\u274c Error during processing: {e}\")\n\n\n    # Test Case 2: Empty list (to test error handling)\n    print(\"\\n\" + \"=\" * 35)\n    empty_grades = []\n    try:\n        process_grades(empty_grades)\n    except ValueError as e:\n        print(f\"\\n\u2705 Successfully caught expected error for empty list: {e}\")\n```\n\n### Explanation of the Code:\n\n1.  **Type Hinting (`List[Dict[str, Any]] -> Dict[str, Any]`):** This clearly defines what kind of data the function expects (a list of dictionaries) and what it will return (a dictionary).\n2.  **Error Handling:** The function checks if `grades` is empty at the start. If it is, it raises a `ValueError`, preventing division by zero errors later in the code.\n3.  **Average Calculation:** It uses a generator expression (`student['score'] for student in grades`) inside the built-in `sum()` function to efficiently calculate the total score, then divides by the count of students (`len(grades)`).\n4.  **Finding Min/Max Scorers (The Key Insight):** Instead of manually looping and tracking variables, we use Python's powerful `max()` and `min()` functions combined with a `key` argument:\n    *   `max(grades, key=lambda student: student['score'])`: This tells Python to look at the entire list (`grades`), but when comparing items, it should only compare the value returned by the lambda function (which is the `'score'` of that specific dictionary). The result is the *entire dictionary* corresponding to the highest score. We then access `['name']` from that resulting dictionary.\n5.  **Return Value:** A clean summary dictionary is constructed and returned, with the average score rounded for readability.",
+   "reasoning_chars": 823,
+   "tokens": 1282,
+   "prompt_tokens": 100,
+   "chars": 4181,
+   "wall_s": 74.4,
+   "gen_tps": 17.23,
+   "quality_score": 10.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": true
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "The old man stands and watches from the glass,\nThe angry waves crash hard against the stone.\nHis steady beam cuts through the driving rain,\nThe thunder rolls a deep and mournful song.\nHe feels the wind that howls around his tower,\nThe ocean roars beneath the darkened sky.",
+   "reasoning_chars": 1857,
+   "tokens": 661,
+   "prompt_tokens": 83,
+   "chars": 272,
+   "wall_s": 38.9,
+   "gen_tps": 17.0,
+   "quality_score": 10.0,
+   "quality_checks": {
+    "six_lines": true,
+    "no_preamble": true,
+    "ends_punctuated": true,
+    "imagery_hits": 8,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "bare",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 12:29:57"
+}

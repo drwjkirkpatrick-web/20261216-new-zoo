@@ -1,0 +1,75 @@
+{
+ "model": "ornith-1.0-9b",
+ "file": "~/models/Ornith-1.0-9B-MTP-IQ3_M.gguf",
+ "ctx": 24576,
+ "kv": "q4_0",
+ "max_tokens": 8192,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "draft-mtp",
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 12:52:21",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 8192,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Team Profiles</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n            background-color: #f0f2f5;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            min-height: 100vh;\n        }\n\n        .container {\n            max-width: 1200px;\n            width: 100%;\n            padding: 40px 20px;\n        }\n\n        h1.section-title {\n            text-align: center;\n            margin-bottom: 40px;\n            color: #333;\n            font-size: 2rem;\n        }\n\n        .card-container {\n            display: flex;\n            justify-content: center;\n            gap: 30px;\n            flex-wrap: wrap;\n        }\n\n        .profile-card {\n            background-color: #fff;\n            border-radius: 16px;\n            padding: 30px;\n            text-align: center;\n            width: 280px;\n            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);\n            transition: transform 0.3s ease, box-shadow 0.3s ease;\n        }\n\n        .profile-card:hover {\n            transform: translateY(-8px);\n            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);\n        }\n\n        .avatar-placeholder {\n            width: 100px;\n            height: 100px;\n            border-radius: 50%;\n            background-color: #e2e8f0;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            margin: 0 auto 20px;\n            font-size: 2rem;\n            color: #64748b;\n            border: 3px solid #e2e8f0;\n        }\n\n        .profile-card h2 {\n            font-size: 1.25rem;\n            margin-bottom: 8px;\n            color: #1a1a1a;\n        }\n\n        .job-title {\n            color: #64748b;\n            font-size: 0.9rem;\n            text-transform: uppercase;\n            letter-spacing: 1px;\n            margin-bottom: 15px;\n            font-weight: 600;\n        }\n\n        .bio {\n            color: #475569;\n            line-height: 1.6;\n            font-size: 0.95rem;\n        }\n    </style>\n</head>\n<body>\n\n<div class=\"container\">\n    <h1 class=\"section-title\">Meet the Team</h1>\n    \n    <div class=\"card-container\">\n        <!-- Card 1 -->\n        <div class=\"profile-card\">\n            <div class=\"avatar-placeholder\">A</div>\n            <h2>Alice Johnson</h2>\n            <p class=\"job-title\">Product Designer</p>\n            <p class=\"bio\">Passionate about creating intuitive and beautiful user experiences. She believes in the power of simplicity.</p>\n        </div>\n\n        <!-- Card 2 -->\n        <div class=\"profile-card\">\n            <div class=\"avatar-placeholder\">B</div>\n            <h2>Brian Chen</h2>\n            <p class=\"job-title\">Backend Engineer</p>\n            <p class=\"bio\">Specializes in scalable systems and cloud architecture. Loves solving complex problems with clean code.</p>\n        </div>\n\n        <!-- Card 3 -->\n        <div class=\"profile-card\">\n            <div class=\"avatar-placeholder\">C</div>\n            <h2>Claire Davis</h2>\n            <p class=\"job-title\">Marketing Lead</p>\n            <p class=\"bio\">A creative strategist focused on brand storytelling and digital growth. Always looking for the next big trend.</p>\n        </div>\n    </div>\n</div>\n\n</body>\n</html>\n```",
+   "reasoning_chars": 768,
+   "tokens": 1220,
+   "prompt_tokens": 77,
+   "chars": 3546,
+   "wall_s": 73.2,
+   "gen_tps": 16.68,
+   "quality_score": 8.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": false,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 8192,
+   "finish_reason": "stop",
+   "content": "```python\nfrom typing import List, Dict, Any\n\n\ndef process_grades(grades: List[Dict[str, Any]]) -> Dict[str, Any]:\n    \"\"\"Process a list of student grade dictionaries and return summary statistics.\n\n    Each dictionary in the input list must contain 'name' (str) and 'score' (float/int).\n    The function computes the average score, identifies the top-scoring and bottom-scoring\n    students, and returns these as a structured result dictionary.\n\n    Args:\n        grades: A non-empty list of dictionaries with keys 'name' and 'score'.\n\n    Returns:\n        A dictionary containing:\n            - avg_score (float): The arithmetic mean of all scores.\n            - top_student (str): Name of the student with the highest score.\n            - bottom_student (str): Name of the student with the lowest score.\n\n    Raises:\n        ValueError: If the grades list is empty or any dictionary lacks required keys.\n        TypeError: If input types are incorrect.\n\n    Example:\n        >>> students = [\n        ...     {'name': 'Alice', 'score': 95},\n        ...     {'name': 'Bob',   'score': 87},\n        ...     {'name': 'Charlie','score': 92}\n        ... ]\n        >>> result = process_grades(students)\n        >>> print(result)\n        {'avg_score': 91.33, 'top_student': 'Alice', 'bottom_student': 'Bob'}\n\n    Example:\n        >>> students = [\n        ...     {'name': 'Diana', 'score': 70},\n        ...     {'name': 'Eve',   'score': 85}\n        ... ]\n        >>> result = process_grades(students)\n        >>> print(result['avg_score'])\n        77.5\n    \"\"\"\n\n    if not isinstance(grades, list):\n        raise TypeError(\"Input must be a list of dictionaries.\")\n\n    if len(grades) == 0:\n        raise ValueError(\"Grades list is empty.\")\n\n    for entry in grades:\n        if not isinstance(entry, dict):\n            raise TypeError(\"Each grade entry must be a dictionary.\")\n        if 'name' not in entry or 'score' not in entry:\n            raise ValueError(\n                \"Each grade dictionary must contain both 'name' and 'score' keys.\"\n            )\n\n    names = [entry['name'] for entry in grades]\n    scores = [float(entry['score']) for entry in grades]\n\n    avg_score = sum(scores) / len(scores)\n\n    top_student = max(names, key=lambda n: scores[names.index(n)])\n    bottom_student = min(names, key=lambda n: scores[names.index(n)])\n\n    return {\n        'avg_score': round(avg_score, 2),\n        'top_student': top_student,\n        'bottom_student': bottom_student,\n    }\n\n\n# \u2500\u2500\u2500 Test Examples \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nif __name__ == '__main__':\n    # Basic test case\n    students = [\n        {'name': 'Alice',   'score': 95},\n        {'name': 'Bob',     'score': 87},\n        {'name': 'Charlie', 'score': 92},\n        {'name': 'Diana',   'score': 78},\n    ]\n\n    result = process_grades(students)\n    print(\"Summary:\", result)\n    assert result['avg_score'] == round((95 + 87 + 92 + 78) / 4, 2), \"Average mismatch\"\n    assert result['top_student'] == 'Alice', \"Top student mismatch\"\n    assert result['bottom_student'] == 'Diana', \"Bottom student mismatch\"\n\n    # Edge case: two students with same score (tie-breaking by first occurrence)\n    tied = [\n        {'name': 'Eve',   'score': 80},\n        {'name': 'Frank', 'score': 80},\n    ]\n    result_tied = process_grades(tied)\n    print(\"Tied scores:\", result_tied)\n\n    # Edge case: single student\n    solo = [{'name': 'Grace', 'score': 100}]\n    result_solo = process_grades(solo)\n    print(\"Single student:\", result_solo)\n\n    # Error handling tests\n    try:\n        process_grades([])\n    except ValueError as e:\n        print(f\"Empty list error handled: {e}\")\n\n    try:\n        process_grades([{'name': 'Test'}])  # missing score key\n    except ValueError as e:\n        print(f\"Missing key error handled: {e}\")\n\n    print(\"\\nAll tests passed!\")\n```",
+   "reasoning_chars": 429,
+   "tokens": 1157,
+   "prompt_tokens": 92,
+   "chars": 3837,
+   "wall_s": 76.2,
+   "gen_tps": 15.19,
+   "quality_score": 10.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": true
+   }
+  }
+ ],
+ "spec_used": "draft-mtp",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576
+}

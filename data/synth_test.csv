@@ -1,0 +1,13 @@
+model,bucket,honest_tps,honest_q,craft_q_over_tps
+fast-clean,clean_untested,47.0,7.8,0.17
+fast-quality,clean_untested,42.0,9.2,0.22
+mtp-hero,mtp_gain,22.8,9.5,0.42
+mtp-native,mtp_native,29.9,6.2,0.21
+real-spec,real_spec_gain,20.8,4.7,0.23
+induced-red,ngram_induced,18.7,9.3,0.50
+unstable-orange,ngram_unstable,34.7,8.2,0.24
+rambler-purple,native_rambler,19.5,1.5,0.08
+slowdown-brown,build_slowdown,6.0,4.0,0.66
+neutral-gray,neutral,24.3,8.7,0.36
+blue-clean,clean_untested,13.2,8.8,0.67
+trash-light,trash_tier,28.6,1.2,0.04
