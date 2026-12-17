@@ -1,0 +1,86 @@
+{
+ "model": "granite-4.2-8b",
+ "file": "~/models/zoo-v2/models/granite-4.2-8b-i8.gguf",
+ "ctx": 16384,
+ "kv": "q4_0",
+ "max_tokens": 15700,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 04:47:30",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 15700,
+   "finish_reason": "stop",
+   "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Profile Cards</title>\n  <style>\n    * {\n      margin: 0;\n      padding: 0;\n      box-sizing: border-box;\n    }\n    \n    body {\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      min-height: 100vh;\n      background-color: #f5f7fa;\n      padding: 20px;\n    }\n    \n    .cards {\n      display: flex;\n      gap: 20px;\n    }\n    \n    @media (max-width: 768px) {\n      .cards {\n        flex-direction: column;\n      }\n    }\n    \n    .card {\n      border: 1px solid #ddd;\n      border-radius: 12px;\n      padding: 20px;\n      width: 280px;\n      text-align: center;\n      transition: transform 0.2s ease, box-shadow 0.2s ease;\n    }\n    \n    .card:hover {\n      transform: translateY(-4px);\n      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);\n    }\n    \n    .avatar {\n      width: 60px;\n      height: 60px;\n      border-radius: 50%;\n      background-color: #e0e0e0;\n      margin: 0 auto 15px;\n    }\n    \n    .info h3 {\n      margin: 0 0 10px 0;\n      font-size: 1.6rem;\n      color: #333;\n    }\n    \n    .info p {\n      margin: 0 0 10px 0;\n      color: #666;\n      line-height: 1.4;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"cards\">\n    <div class=\"card\">\n      <div class=\"avatar\"></div>\n      <div class=\"info\">\n        <h3>Alex Morgan</h3>\n        <p>UX Designer</p>\n        <p>Creating intuitive interfaces for mobile apps. Passionate about user research and visual design.</p>\n      </div>\n    </div>\n    <div class=\"card\">\n      <div class=\"avatar\"></div>\n      <div class=\"info\">\n        <h3>Sam Chen</h3>\n        <p>Frontend Developer</p>\n        <p>Building responsive web applications with React and modern CSS. Focus on performance and accessibility.</p>\n      </div>\n    </div>\n    <div class=\"card\">\n      <div class=\"avatar\"></div>\n      <div class=\"info\">\n        <h3>Taylor Reed</h3>\n        <p>Product Manager</p>\n        <p>Collaborating with design and engineering to ship user-focused products. Experienced in SaaS startups.</p>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+   "reasoning_chars": 7825,
+   "tokens": 3297,
+   "prompt_tokens": 82,
+   "chars": 2171,
+   "wall_s": 284.0,
+   "gen_tps": 11.61,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 15700,
+   "finish_reason": "stop",
+   "content": "**Python implementation**\n\n```python\nfrom __future__ import annotations\n\nfrom typing import List, Dict, Any, Union\n\ndef process_grades(students: List[Dict[str, Any]]) -> Dict[str, Union[float, str]]:\n    \"\"\"\n    Calculate the average score of a list of students and identify the top\u2011scoring\n    and bottom\u2011scoring student.\n\n    Each element of ``students`` must be a dictionary that contains at least the\n    keys ``'name'`` (a string) and ``'score'`` (a numeric value, int or float).\n\n    The function returns a summary dictionary with three keys:\n\n    * ``avg_score`` \u2013 ``float`` \u2013 the arithmetic mean of all scores.  If the input list\n      is empty the average is defined as ``0.0``.\n    * ``top_student`` \u2013 ``str`` \u2013 the name of the **first** student that attains the\n      highest score in the list.\n    * ``bottom_student`` \u2013 ``str`` \u2013 the name of the **first** student that attains the\n      lowest score in the list.\n\n    If the input list is empty, the function returns\n    ``{\"avg_score\": 0.0, \"top_student\": \"\", \"bottom_student\": \"\"}``.\n\n    Args:\n        students: List of dictionaries each containing ``'name'`` and ``'score'`` keys.\n\n    Returns:\n        Dictionary with keys ``\"avg_score\"``, ``\"top_student\"``, and\n        ``\"bottom_student\"``.\n\n    Example:\n        >>> data = [\n        ...     {\"name\": \"Alice\", \"score\": 85},\n        ...     {\"name\": \"Bob\",   \"score\": 92},\n        ...     {\"name\": \"Charlie\",\"score\": 78},\n        ...     {\"name\": \"Diana\", \"score\": 92}\n        ... ]\n        >>> process_grades(data)\n        {'avg_score': 86.75, 'top_student': 'Bob', 'bottom_student': 'Charlie'}\n    \"\"\"\n    if not isinstance(students, list):\n        raise TypeError(\"students must be a list\")\n\n    # Guard against an empty list early \u2013 we can return defaults without further work.\n    if len(students) == 0:\n        return {\"avg_score\": 0.0, \"top_student\": \"\", \"bottom_student\": \"\"}\n\n    # Validate that every entry has the required keys and that scores are numeric.\n    for idx, entry in enumerate(students):\n        if not isinstance(entry, dict):\n            raise TypeError(f\"Entry {idx} is not a dictionary\")\n        if 'name' not in entry or 'score' not in entry:\n            raise KeyError(f\"Entry {idx} missing required key ('name' or 'score')\")\n        score = entry['score']\n        if not isinstance(score, (int, float)):\n            raise TypeError(f\"Score for student '{entry.get('name', f'unnamed_{idx}')}' is not numeric\")\n\n    # Compute total and collect names/scores in one pass to avoid multiple loops.\n    total_score: float = 0.0\n    top_name: str | None = None\n    bottom_name: str | None = None\n    top_score: Any = None   # will hold the highest score seen so far\n    bottom_score: Any = None\n\n    for entry in students:\n        name = entry['name']\n        score = entry['score']\n        total_score += score\n\n        if top_score is None or score > top_score:\n            # first occurrence of a new maximum \u2192 this becomes the top student\n            top_score = score\n            top_name = name\n        if bottom_score is None or score < bottom_score:\n            # first occurrence of a new minimum \u2192 this becomes the bottom student\n            bottom_score = score\n            bottom_name = name\n\n    avg_score = total_score / len(students)\n\n    # In case all scores are equal, top_name and bottom_name will have been set on the first element.\n    # They cannot be None because the list is non\u2011empty.\n    return {\n        \"avg_score\": avg_score,\n        \"top_student\": top_name!,\n        \"bottom_student\": bottom_name!,\n    }\n\n\n# ----------------------------------------------------------------------\n# Simple test / demonstration when the module is run directly.\nif __name__ == \"__main__\":\n    # Example data from the docstring illustration\n    data = [\n        {\"name\": \"Alice\",  \"score\": 85},\n        {\"name\": \"Bob\",   \"score\": 92},\n        {\"name\": \"Charlie\",\"score\": 78},\n        {\"name\": \"Diana\",  \"score\": 92},\n    ]\n\n    result = process_grades(data)\n    print(\"Result:\", result)\n    # Expected: {'avg_score': 86.75, 'top_student': 'Bob', 'bottom_student': 'Charlie'}\n\n    # Verify the values with assertions (these will raise an AssertionError if something is wrong)\n    assert abs(result[\"avg_score\"] - 86.75) < 1e-9, \"Average score mismatch\"\n    assert result[\"top_student\"] == \"Bob\", \"Top student mismatch\"\n    assert result[\"bottom_student\"] == \"Charlie\", \"Bottom student mismatch\"\n\n    # Edge case \u2013 empty list\n    empty_result = process_grades([])\n    assert empty_result == {\"avg_score\": 0.0, \"top_student\": \"\", \"bottom_student\": \"\"}\n    print(\"Empty\u2011list test passed.\")\n```\n\n**Explanation of the code**\n\n1. **Type hints & validation** \u2013 The function signature uses `List[Dict[str, Any]]` for clarity; the return type is `Dict[str, Union[float, str]]`.  \n2. **Docstring** \u2013 Provides a concise description, parameter and return details, an example usage, and notes on edge\u2011case handling (`empty list`).  \n3. **Robustness** \u2013 Checks that the input is a list, each entry is a dict containing `'name'` and `'score'`, and that the score is numeric (int or float). Raises appropriate `TypeError`/`KeyError` if validation fails.  \n4. **Single\u2011pass computation** \u2013 While iterating once over the list we accumulate the total score and keep track of the first student achieving the current maximum (`top_name`) and minimum (`bottom_name`). This satisfies \u201chighest/lowest scorer\u201d while preferring the earliest occurrence in case of ties.  \n5. **Edge handling for empty input** \u2013 Returns defaults (`avg_score = 0.0`, empty strings) without attempting division by zero.  \n6. **Test block** \u2013 When run directly, the script prints the result for the example data and runs a few `assert` statements to verify correctness (including an edge\u2011case test). This serves as both documentation and a quick sanity check.  \n\nYou can copy the function into any module or notebook; the optional `if __name__ == \"__main__\":` block provides ready\u2011to\u2011run verification.",
+   "reasoning_chars": 3504,
+   "tokens": 2528,
+   "prompt_tokens": 100,
+   "chars": 6002,
+   "wall_s": 271.9,
+   "gen_tps": 9.3,
+   "quality_score": 2.5,
+   "quality_checks": {
+    "has_code": true,
+    "parses": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 15700,
+   "finish_reason": "capped",
+   "content": "",
+   "reasoning_chars": 27009,
+   "tokens": 7436,
+   "prompt_tokens": null,
+   "chars": 0,
+   "wall_s": 900.1,
+   "gen_tps": 8.26,
+   "quality_score": 0.5,
+   "quality_checks": {
+    "not_a_poem": true
+   }
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 16384,
+ "ended": "2026-12-17 05:12:26"
+}

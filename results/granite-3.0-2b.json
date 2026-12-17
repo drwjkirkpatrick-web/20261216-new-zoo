@@ -1,0 +1,98 @@
+{
+ "model": "granite-3.0-2b",
+ "file": "~/models/zoo-v2/models/granite-3.0-2b-q4km.gguf",
+ "ctx": 24576,
+ "kv": "q4_0",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 01:16:07",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Profile Cards</title>\n  <style>\n    .profile-cards {\n      display: flex;\n      flex-wrap: wrap;\n      justify-content: space-around;\n    }\n\n    .profile-card {\n      flex: 1 0 30%;\n      margin-bottom: 20px;\n      border-radius: 5px;\n      overflow: hidden;\n    }\n\n    .profile-card img {\n      width: 100%;\n      height: auto;\n      object-fit: cover;\n    }\n\n    .profile-card h2 {\n      padding: 10px;\n      margin: 0;\n      font-size: 1.2em;\n    }\n\n    .profile-card p {\n      padding: 5px;\n      margin: 0;\n      font-size: 0.9em;\n    }\n\n    .profile-card:hover {\n      transform: scale(1.05);\n  }\n\n    @media (max-width: 600px) {\n      .profile-card {\n        flex: 1 0 100%;\n      }\n    }\n  </style>\n</head>\n<body>\n  <div class=\"profile-cards\">\n    <div class=\"profile-card\">\n      <img src=\"avatar1.jpg\" alt=\"Avatar 1\">\n      <h2>John Doe</h2>\n      <p>Software Engineer</p>\n      <p>A short bio about John Doe.</p>\n    </div>\n\n    <div class=\"profile-card\">\n      <img src=\"avatar2.jpg\" alt=\"Avatar 2\">\n      <h2>Jane Smith</h2>\n      <p>Project Manager</p>\n      <p>A short bio about Jane Smith.</p>\n    </div>\n\n    <div class=\"profile-card\">\n      <img src=\"avatar3.jpg\" alt=\"Avatar 3\">\n      <h2>Bob Johnson</h2>\n      <p>Designer</p>\n      <p>A short bio about Bob Johnson.</p>\n    </div>\n  </div>\n</body>\n</html>\n```",
+   "reasoning_chars": 0,
+   "tokens": 515,
+   "prompt_tokens": 76,
+   "chars": 1485,
+   "wall_s": 18.4,
+   "gen_tps": 27.95,
+   "quality_score": 8.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": false,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```python\nfrom typing import List, Dict\n\ndef process_grades(grades: List[Dict[str, float]]) -> Dict[str, float]:\n    \"\"\"\n    Process a list of dictionaries containing student names and scores.\n\n    Args:\n        grades (List[Dict[str, float]]): A list of dictionaries with 'name' and 'score' keys.\n\n    Returns:\n        Dict[str, float]: A summary dictionary containing avg_score, top_student, and bottom_student.\n    \"\"\"\n    total_score = 0.0\n    num_students = len(grades)\n\n    # Calculate the average score\n    for grade in grades:\n        total_score += grade['score']\n\n    avg_score = total_score / num_students\n\n    # Find the highest and lowest scorers\n    top_student = None\n    bottom_student = None\n    for grade in grades:\n        if top_student is None or grade['score'] > top_student['score']:\n            top_student = grade\n        if bottom_student is None or grade['score'] < bottom_student['score']:\n            bottom_student = grade\n\n    return {\n        'avg_score': avg_score,\n        'top_student': top_student,\n        'bottom_student': bottom_student\n    }\n\n# Test example\ngrades = [\n    {'name': 'Alice', 'score': 85.0},\n    {'name': 'Bob', 'score': 92.0},\n    {'name': 'Charlie', 'score': 78.0},\n    {'name': 'David', 'score': 95.0},\n    {'name': 'Eve', 'score': 88.0}\n]\n\nsummary = process_grades(grades)\nprint(summary)\n```\n\nThis function takes a list of dictionaries as input, where each dictionary has 'name' and 'score' keys. It calculates the average score, finds the highest and lowest scorers, and returns a summary dictionary containing avg_score, top_student, and bottom_student. The function includes type hints and a docstring for better understanding. The test example demonstrates how to use the function with a sample list of grades.",
+   "reasoning_chars": 0,
+   "tokens": 475,
+   "prompt_tokens": 94,
+   "chars": 1773,
+   "wall_s": 16.7,
+   "gen_tps": 28.38,
+   "quality_score": 8.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": false,
+    "runs_correct": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "Upon the tower, keeper watches storm's dance,\nIn tempest's heart, he stands unyielding,\nGuarding shores with steady, watchful glance,\nAs waves and winds in chaos intertwine.\n\nThe lighthouse beam, a beacon in the night,\nIlluminates the path through raging seas,\nA sentinel amidst the tempest's plight,\nHis vigil unbroken, as the storm increases.\n\nIn nature's fury, he finds solace and purpose,\nA lighthouse keeper, in the storm's embrace,\nHis duty fulfilled, his courage never cursed,\nIn tempest's roar, he finds his place.",
+   "reasoning_chars": 0,
+   "tokens": 169,
+   "prompt_tokens": 84,
+   "chars": 522,
+   "wall_s": 6.0,
+   "gen_tps": 28.21,
+   "quality_score": 8.0,
+   "quality_checks": {
+    "six_lines": false,
+    "no_preamble": true,
+    "ends_punctuated": true,
+    "imagery_hits": 7,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 4096,
+ "ended": "2026-12-17 01:17:18"
+}

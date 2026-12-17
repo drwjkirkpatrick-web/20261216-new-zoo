@@ -1,0 +1,92 @@
+{
+ "model": "ornith-1.5-9b",
+ "file": "~/models/zoo-v2/models/ornith-1.5-9b-i8.gguf",
+ "ctx": 24576,
+ "kv": "q4_0",
+ "max_tokens": 8192,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 05:24:19",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 8192,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Team Profiles</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n            background-color: #f4f7fa;\n            color: #333;\n            padding: 40px 20px;\n        }\n\n        .page-header {\n            text-align: center;\n            margin-bottom: 40px;\n        }\n\n        .page-header h1 {\n            font-size: 2rem;\n            color: #1a1a2e;\n        }\n\n        .cards-container {\n            display: flex;\n            justify-content: center;\n            gap: 30px;\n            flex-wrap: wrap;\n            max-width: 1100px;\n            margin: 0 auto;\n        }\n\n        .card {\n            background-color: #ffffff;\n            border-radius: 16px;\n            padding: 32px 28px;\n            text-align: center;\n            flex: 1;\n            min-width: 250px;\n            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);\n            transition: transform 0.3s ease, box-shadow 0.3s ease;\n        }\n\n        .card:hover {\n            transform: translateY(-8px);\n            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);\n        }\n\n        .avatar {\n            width: 96px;\n            height: 96px;\n            border-radius: 50%;\n            margin: 0 auto 18px;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            font-size: 2rem;\n            color: #fff;\n            font-weight: bold;\n        }\n\n        .card:nth-child(1) .avatar {\n            background-color: #6c5ce7;\n        }\n\n        .card:nth-child(2) .avatar {\n            background-color: #00b894;\n        }\n\n        .card:nth-child(3) .avatar {\n            background-color: #0988e0;\n        }\n\n        .name {\n            font-size: 1.25rem;\n            color: #1a1a2e;\n            margin-bottom: 6px;\n        }\n\n        .job-title {\n            font-size: 0.9rem;\n            color: #7c8394;\n            text-transform: uppercase;\n            letter-spacing: 1px;\n            margin-bottom: 14px;\n        }\n\n        .bio {\n            font-size: 0.92rem;\n            line-height: 1.6;\n            color: #5a5f72;\n        }\n    </style>\n</head>\n<body>\n    <header class=\"page-header\">\n        <h1>Meet the Team</h1>\n    </header>\n\n    <main class=\"cards-container\">\n        <article class=\"card\">\n            <div class=\"avatar\">A</div>\n            <h2 class=\"name\">Alex Rivera</h2>\n            <p class=\"job-title\">Product Designer</p>\n            <p class=\"bio\">Crafting intuitive digital experiences with a focus on simplicity and usability.</p>\n        </article>\n\n        <article class=\"card\">\n            <div class=\"avatar\">J</div>\n            <h2 class=\"name\">Jordan Lee</h2>\n            <p class=\"job-title\">Backend Engineer</p>\n            <p class=\"bio\">Building scalable systems and solving complex problems one query at a time.</p>\n        </article>\n\n        <article class=\"card\">\n            <div class=\"avatar\">M</div>\n            <h2 class=\"name\">Maya Chen</h2>\n            <p class=\"job-title\">Marketing Lead</p>\n            <p class=\"bio\">Turning ideas into campaigns and campaigns into measurable growth.</p>\n        </article>\n    </main>\n</body>\n</html>\n```",
+   "reasoning_chars": 737,
+   "tokens": 1223,
+   "prompt_tokens": 77,
+   "chars": 3446,
+   "wall_s": 127.3,
+   "gen_tps": 9.61,
+   "quality_score": 8.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": false,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 8192,
+   "finish_reason": "stop",
+   "content": "Here's a complete implementation with type hints, docstring, and test examples:\n\n```python\nfrom __future__ import annotations\n\n\ndef process_grades(grades: list[dict[str, str | float]]) -> dict[str, ...]:\n    \"\"\"Process a list of student grade dictionaries.\n\n    Args:\n        grades: A non-empty list of dicts, each with ``name`` (str) and\n            ``score`` (int or float).\n\n    Returns:\n        A summary dict with keys:\n        - ``avg_score``: the mean of all scores (float)\n        - ``top_student``: full dict for the highest-scoring student\n        - ``bottom_student``: full dict for the lowest-scoring student\n\n    Raises:\n        ValueError: if `grades` is empty.\n\n    Note:\n        If there's a tie, the first student encountered with that score wins.\n    \"\"\"\n    if not grades:\n        raise ValueError(\"process_grades() requires a non-empty list of grades\")\n\n    total = sum(student[\"score\"] for student in grades)\n    avg_score = total / len(grades)\n\n    top_student = max(grades, key=lambda s: s[\"score\"])\n    bottom_student = min(grades, key=lambda s: s[\"score\"])\n\n    return {\n        \"avg_score\": avg_score,\n        \"top_student\": top_student,\n        \"bottom_student\": bottom_student,\n    }\n\n\n# --- Test example ---\nif __name__ == \"__main__\":\n    students = [\n        {\"name\": \"Alice\", \"score\": 85.5},\n        {\"name\": \"Bob\",   \"score\": 92.0},\n        {\"name\": \"Carol\", \"score\": 78.5},\n        {\"name\": \"Dave\",  \"score\": 100.0},\n    ]\n\n    result = process_grades(students)\n    print(result)\n\n    # Assertions to verify correctness\n    assert result[\"avg_score\"] == 89.0          # (85.5 + 92 + 78.5 + 100) / 4\n    assert result[\"top_student\"][\"name\"] == \"Dave\"   # highest score: 100\n    assert result[\"bottom_student\"][\"name\"] == \"Carol\"  # lowest score: 78.5\n\n    # Edge case: empty input should raise ValueError\n    try:\n        process_grades([])\n    except ValueError as exc:\n        print(f\"\\nCorrectly raised for empty input: {exc}\")\n```\n\n**Output:**\n```python\n{'avg_score': 89.0, 'top_student': {'name': 'Dave', 'score': 100.0}, 'bottom_student': {'name': 'Carol', 'score': 78.5}}\n```\n\n## Key design decisions\n\n- **Type hints**: `list[dict[str, str | float]]` describes the input; the return is a summary dict with three keys.\n- **Empty list handling**: raises `ValueError` rather than silently returning garbage (you could also return `None`, depending on your needs).\n- **Ties**: `max()`/`min()` are *stable*, so ties resolve to the first student encountered \u2014 documented in the docstring.\n- **Missing keys**: accessing `s[\"score\"]` will raise a `KeyError` naturally if a dict is malformed, which surfaces bad input clearly.\n\nIf you'd prefer different edge-case behavior (e.g., returning `None` for an empty list instead of raising), let me know and I can adjust.",
+   "reasoning_chars": 4590,
+   "tokens": 2048,
+   "prompt_tokens": 92,
+   "chars": 2796,
+   "wall_s": 184.8,
+   "gen_tps": 11.08,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 8192,
+   "finish_reason": "length",
+   "content": "",
+   "reasoning_chars": 23544,
+   "tokens": 8192,
+   "prompt_tokens": 73,
+   "chars": 0,
+   "wall_s": 851.7,
+   "gen_tps": 9.62,
+   "quality_score": 0.5,
+   "quality_checks": {
+    "not_a_poem": true
+   }
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 05:44:21"
+}

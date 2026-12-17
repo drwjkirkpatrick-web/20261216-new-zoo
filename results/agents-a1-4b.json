@@ -1,0 +1,92 @@
+{
+ "model": "agents-a1-4b",
+ "file": "~/models/new-zoo/Agents-A1-4B-Q4_K_M.gguf",
+ "ctx": 24576,
+ "kv": "q4_0",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 01:31:49",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Profile Cards</title>\n    <style>\n        body {\n            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n            background-color: #f4f6f8;\n            margin: 0;\n            padding: 20px;\n            display: flex;\n            justify-content: center;\n        }\n\n        .container {\n            display: flex;\n            gap: 30px;\n            max-width: 1000px;\n            width: 100%;\n            margin: 0 auto;\n            flex-wrap: wrap;\n            justify-content: center;\n        }\n\n        .card {\n            background-color: #ffffff;\n            border-radius: 12px;\n            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);\n            width: 260px;\n            padding: 25px;\n            text-align: center;\n            transition: transform 0.3s ease, box-shadow 0.3s ease;\n        }\n\n        .card:hover {\n            transform: translateY(-8px);\n            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);\n        }\n\n        .avatar {\n            width: 70px;\n            height: 70px;\n            background-color: #e9ecef;\n            border-radius: 50%;\n            margin: 0 auto 20px;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            font-size: 1.5rem;\n            color: #6c757d;\n            border: 3px solid #fff;\n        }\n\n        .name {\n            font-size: 1.2rem;\n            font-weight: 600;\n            margin-bottom: 8px;\n            color: #333;\n        }\n\n        .job-title {\n            font-size: 0.9rem;\n            text-transform: uppercase;\n            letter-spacing: 1px;\n            color: #007bff;\n            margin-bottom: 15px;\n            font-weight: 500;\n        }\n\n        .bio {\n            font-size: 0.85rem;\n            line-height: 1.5;\n            color: #6c757d;\n        }\n\n        @media (max-width: 768px) {\n            .container {\n                flex-direction: column;\n                align-items: center;\n            }\n        }\n    </style>\n</head>\n<body>\n    <div class=\"container\">\n        <!-- Card 1 -->\n        <div class=\"card\">\n            <div class=\"avatar\">A</div>\n            <div class=\"name\">Alice Johnson</div>\n            <div class=\"job-title\">Product Designer</div>\n            <div class=\"bio\">Creative thinker focused on user experience and design systems.</div>\n        </div>\n\n        <!-- Card 2 -->\n        <div class=\"card\">\n            <div class=\"avatar\">B</div>\n            <div class=\"name\">Bob Smith</div>\n            <div class=\"job-title\">Senior Developer</div>\n            <div class=\"bio\">Building robust solutions with clean, maintainable code.</div>\n        </div>\n\n        <!-- Card 3 -->\n        <div class=\"card\">\n            <div class=\"avatar\">C</div>\n            <div class=\"name\">Carol White</div>\n            <div class=\"job-title\">Marketing Lead</div>\n            <div class=\"bio\">Driving growth through strategic campaigns and data analysis.</div>\n        </div>\n    </div>\n</body>\n</html>\n```",
+   "reasoning_chars": 23206,
+   "tokens": 6687,
+   "prompt_tokens": 318,
+   "chars": 3153,
+   "wall_s": 436.2,
+   "gen_tps": 15.33,
+   "quality_score": 8.5,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": false
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "Here is the Python function `process_grades` with type hints, a docstring, and a test example as requested.\n\n```python\nfrom typing import List, Dict, Any\n\ndef process_grades(grades: List[Dict[str, float]]) -> Dict[str, Any]:\n    \"\"\"\n    Process a list of student grade dictionaries and return a summary.\n\n    Args:\n        grades (List[Dict[str, float]]): A list of dictionaries where each dict \n            contains 'name' (str) and 'score' (float).\n\n    Returns:\n        Dict[str, Any]: A dictionary containing:\n            - avg_score (float): The average score of all students.\n            - top_student (Dict[str, float]): The student with the highest score.\n            - bottom_student (Dict[str, float]): The student with the lowest score.\n    \"\"\"\n    if not grades:\n        return {\n            \"avg_score\": 0.0,\n            \"top_student\": None,\n            \"bottom_student\": None\n        }\n\n    # Extract scores and names for calculation\n    scores = [student['score'] for student in grades]\n    \n    # Calculate average\n    avg_score = sum(scores) / len(scores)\n    \n    # Find highest and lowest scores\n    top_score = max(scores)\n    bottom_score = min(scores)\n    \n    # Find the corresponding students (first occurrence if ties)\n    top_student = next(student for student in grades if student['score'] == top_score)\n    bottom_student = next(student for student in grades if student['score'] == bottom_score)\n\n    return {\n        \"avg_score\": avg_score,\n        \"top_student\": top_student,\n        \"bottom_student\": bottom_student\n    }\n\n# Test example\nif __name__ == \"__main__\":\n    students = [\n        {\"name\": \"Alice\", \"score\": 95},\n        {\"name\": \"Bob\", \"score\": 87},\n        {\"name\": \"Charlie\", \"score\": 92}\n    ]\n    \n    result = process_grades(students)\n    print(\"Average Score:\", result[\"avg_score\"])\n    print(\"Top Student:\", result[\"top_student\"][\"name\"], \"-\", result[\"top_student\"][\"score\"])\n    print(\"Bottom Student:\", result[\"bottom_student\"][\"name\"], \"-\", result[\"bottom_student\"][\"score\"])\n```",
+   "reasoning_chars": 5742,
+   "tokens": 1914,
+   "prompt_tokens": 333,
+   "chars": 2030,
+   "wall_s": 120.3,
+   "gen_tps": 15.91,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "length",
+   "content": "",
+   "reasoning_chars": 60799,
+   "tokens": 24000,
+   "prompt_tokens": 314,
+   "chars": 0,
+   "wall_s": 883.7,
+   "gen_tps": 27.16,
+   "quality_score": 0.5,
+   "quality_checks": {
+    "not_a_poem": true
+   }
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 01:56:23"
+}

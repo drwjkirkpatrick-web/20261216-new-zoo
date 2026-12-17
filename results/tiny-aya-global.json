@@ -1,0 +1,98 @@
+{
+ "model": "tiny-aya-global",
+ "file": "~/models/new-zoo/tiny-aya-global-q4_k_m.gguf",
+ "ctx": 24576,
+ "kv": "q4_0",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 03:52:27",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Profile Cards</title>\n    <style>\n        body {\n            font-family: Arial, sans-serif;\n            margin: 20px;\n        }\n\n        .profile-cards-container {\n            display: flex;\n            gap: 20px;\n            flex-wrap: wrap;\n        }\n\n        .profile-card {\n            width: 200px;\n            height: 300px;\n            background-color: #f5f5f5;\n            border-radius: 10px;\n            padding: 15px;\n            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);\n            transition: transform 0.3s ease, box-shadow 0.3s ease;\n        }\n\n        .profile-card:hover {\n            transform: translateY(-5px);\n            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);\n        }\n\n        .profile-avatar {\n            width: 80px;\n            height: 80px;\n            border-radius: 50%;\n            background-color: #3498db;\n            margin-bottom: 10px;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n        }\n\n        .card-info h3 {\n            margin: 0;\n            color: #333;\n        }\n\n        .card-info p {\n            margin: 5px 0;\n            color: #666;\n        }\n\n        @media (max-width: 768px) {\n            .profile-card {\n                width: 100%;\n                height: auto;\n            }\n        }\n    </style>\n</head>\n<body>\n    <div class=\"profile-cards-container\">\n        <!-- Card 1 -->\n        <div class=\"profile-card\">\n            <div class=\"profile-avatar\">A</div>\n            <h3>John Doe</h3>\n            <p>Software Engineer</p>\n            <p>John is a passionate developer with expertise in JavaScript and React.</p>\n        </div>\n\n        <!-- Card 2 -->\n        <div class=\"profile-card\">\n            <div class=\"profile-avatar\">J</div>\n            <h3>Jane Smith</h3>\n            <p>UI/UX Designer</p>\n            <p>Jane creates beautiful and intuitive user interfaces.</p>\n        </div>\n\n        <!-- Card 3 -->\n        <div class=\"profile-card\">\n            <div class=\"profile-avatar\">M</div>\n            <h3>Michael Brown</h3>\n            <p>Data Scientist</p>\n            <p>Michael specializes in data analysis and machine learning.</p>\n        </div>\n    </div>\n</body>\n</html>\n```",
+   "reasoning_chars": 0,
+   "tokens": 618,
+   "prompt_tokens": 432,
+   "chars": 2377,
+   "wall_s": 32.5,
+   "gen_tps": 19.03,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "\n```python\nfrom typing import List, Dict\n\ndef process_grades(grades: List[Dict[str, float]]) -> Dict[str, object]:\n    \"\"\"\n    Processes a list of grades to calculate the average score, identify the highest and lowest scorers,\n    and return a summary dictionary.\n\n    Args:\n        grades (List[Dict[str, float]]): A list of dictionaries containing 'name' and 'score' keys.\n\n    Returns:\n        Dict[str, object]: A dictionary with keys 'avg_score', 'top_student', and 'bottom_student'.\n                           Each value is the corresponding information.\n    \"\"\"\n    if not grades:\n        return {\n            \"avg_score\": 0.0,\n            \"top_student\": None,\n            \"bottom_student\": None\n        }\n\n    total_score = sum(grade['score'] for grade in grades)\n    avg_score = total_score / len(grades)\n\n    top_student = max(grades, key=lambda x: x['score']) if grades else None\n    bottom_student = min(grades, key=lambda x: x['score']) if grades else None\n\n    return {\n        \"avg_score\": avg_score,\n        \"top_student\": top_student['name'],\n        \"bottom_student\": bottom_student['name']\n    }\n\n# Test Example\nif __name__ == \"__main__\":\n    test_grades = [\n        {\"name\": \"Alice\", \"score\": 85.5},\n        {\"name\": \"Bob\", \"score\": 92.0},\n        {\"name\": \"Charlie\", \"score\": 78.3}\n    ]\n    print(process_grades(test_grades))\n    # Output: {'avg_score': 86.6666666666667, 'top_student': 'Bob', 'bottom_student': 'Charlie'}\n```\n\n**Explanation:**\n\n1. **Function Definition:** The function `process_grades` takes a list of dictionaries (`grades`) as input.\n2. **Input Validation:** It checks if the input list is empty and returns an appropriate summary dictionary in that case.\n3. **Calculations:**\n   - `total_score`: Sums all scores using a generator expression.\n   - `avg_score`: Calculates the average by dividing total score by the number of grades.\n4. **Finding Top and Bottom Scorers:** Uses `max` and `min` with a key function to find the student with the highest and lowest scores, respectively.\n5. **Return Statement:** Returns a dictionary containing the calculated values.\n\n**Key Features:**\n\n- **Type Hints:** Explicit type hints for better code clarity and maintainability.\n- **Docstring:** Comprehensive docstring explaining the function's purpose, arguments, return value, and potential edge cases.\n- **Test Example:** Includes a test example with sample data to demonstrate the function's functionality.\n\nThis fused generation combines the strengths of each previous version, providing a clear, concise, and well-documented solution with type hints and a comprehensive test example.\n",
+   "reasoning_chars": 0,
+   "tokens": 606,
+   "prompt_tokens": 447,
+   "chars": 2620,
+   "wall_s": 31.7,
+   "gen_tps": 19.1,
+   "quality_score": 10.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": true
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "\nThe wind howls fierce, the waves crash high,\nA beacon gleams in stormy sky.\nMy lantern burns, a steady guide,\nThrough darkness deep, where none can hide.\nThe sea roars loud, yet I remain,\nA sentinel of hope and flame.\n",
+   "reasoning_chars": 0,
+   "tokens": 59,
+   "prompt_tokens": 428,
+   "chars": 219,
+   "wall_s": 3.2,
+   "gen_tps": 18.36,
+   "quality_score": 7.5,
+   "quality_checks": {
+    "six_lines": true,
+    "no_preamble": true,
+    "ends_punctuated": true,
+    "imagery_hits": 4,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 03:54:09"
+}

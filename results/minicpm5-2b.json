@@ -1,0 +1,92 @@
+{
+ "model": "minicpm5-2b",
+ "file": "~/models/zoo-v2/models/minicpm5-2b-q4km.gguf",
+ "ctx": 24576,
+ "kv": "q4_0",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 01:23:17",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Profile Cards</title>\n    <style>\n        body {\n            font-family: Arial, sans-serif;\n            margin: 0;\n            padding: 20px;\n            background-color: #f5f5f5;\n        }\n\n        .container {\n            max-width: 1200px;\n            margin: 0 auto;\n        }\n\n        /* Responsive layout */\n        @media (max-width: 768px) {\n            .cards-container {\n                flex-direction: column;\n            }\n        }\n\n        .cards-container {\n            display: flex;\n            flex-wrap: wrap;\n            gap: 20px; /* gap between cards */\n        }\n\n        .profile-card {\n            background-color: #fff;\n            border-radius: 12px;\n            box-shadow: 0 4px 8px rgba(0,0,0,0.1);\n            padding: 25px;\n            width: calc(33.333% - 20px); /* three cards per row */\n            transition: all 0.3s ease;\n        }\n\n        .profile-card:hover {\n            background-color: #f9f9f9;\n            box-shadow: 0 8px 16px rgba(0,0,0,0.2);\n        }\n\n        /* Avatar placeholder */\n        .avatar {\n            width: 80px;\n            height: 80px;\n            border-radius: 50%;\n            margin-bottom: 15px;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            background-color: #e0e0e0;\n            color: #fff;\n        }\n\n        .profile-card h2 {\n            margin: 0 0 10px 0;\n            font-size: 1.5rem;\n        }\n\n        .profile-card p.title {\n            margin: 0 0 15px 0;\n            font-size: 1rem;\n            color: #555;\n        }\n\n        .profile-card p.bio {\n            margin: 0;\n            line-height: 1.4;\n        }\n    </style>\n</head>\n<body>\n<div class=\"container\">\n    <div class=\"cards-container\">\n        <!-- Card 1 -->\n        <div class=\"profile-card\">\n            <div class=\"avatar\">John</div>\n            <h2>John Doe</h2>\n            <p class=\"title\">Software Engineer</p>\n            <p class=\"bio\">Passionate about building scalable solutions.</p>\n        </div>\n\n        <!-- Card 2 -->\n        <div class=\"profile-card\">\n            <div class=\"avatar\">Jane</div>\n            <h2>Jane Smith</h2>\n            <p class=\"title\">UI Designer</p>\n            <p class=\"bio\">Focuses on creating intuitive user experiences.</p>\n        </div>\n\n        <!-- Card 3 -->\n        <div class=\"profile-card\">\n            <div class=\"avatar\">Bob</div>\n            <h2>Bob Johnson</h2>\n            <p class=\"title\">Data Scientist</p>\n            <p class=\"bio\">Expert in data-driven decision making.</p>\n        </div>\n    </div>\n</div>\n</body>\n</html>",
+   "reasoning_chars": 2081,
+   "tokens": 1225,
+   "prompt_tokens": 78,
+   "chars": 2768,
+   "wall_s": 43.7,
+   "gen_tps": 28.01,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "Here is a self\u2011contained implementation that follows the specification, includes type hints and a detailed docstring, and provides an example test case.\n\n```python\nfrom typing import List, Dict, Any\n\n\ndef process_grades(grades: List[Dict[str, Any]]) -> Dict[str, Any]:\n    \"\"\"\n    Calculate the average score and identify the highest\u2011scoring and lowest\u2011scoring students.\n\n    The function expects a list of dictionaries where each dictionary contains at least the keys:\n        - 'name'  : student name (string)\n        - 'score': numeric score (int or float)\n\n    Parameters\n    ----------\n    grades : List[Dict[str, Any]]\n        A non\u2011empty list of grade records. Each record must contain a ``'name'`` and a ``'score'`` key.\n\n    Returns\n    -------\n    Dict[str, Any]\n        A dictionary with three keys:\n            - 'avg_score' : average of all scores (float)\n            - 'top_student' : name of the student with the highest score\n            - 'bottom_student' : name of the student with the lowest score\n\n    Raises\n    ------\n    ValueError\n        If ``grades`` is empty or any entry lacks required keys.\n    \"\"\"\n    if not grades:\n        raise ValueError(\"The list of grade records must contain at least one entry.\")\n\n    # Basic validation \u2013 each dict should have both required keys\n    for idx, entry in enumerate(grades):\n        if 'name' not in entry or 'score' not in entry:\n            raise ValueError(f\"Grade record at index {idx} is missing required keys ('name', 'score').\")\n\n    # Compute average score\n    total_score = sum(entry['score'] for entry in grades)\n    avg_score = total_score / len(grades)\n\n    # Determine top and bottom students (first encountered on ties)\n    top_student = max(grades, key=lambda e: e['score'])['name']\n    bottom_student = min(grades, key=lambda e: e['score'])['name']\n\n    return {\n        'avg_score': avg_score,\n        'top_student': top_student,\n        'bottom_student': bottom_student,\n    }\n\n\n# ----------------------------------------------------------------------\n# Example usage / simple test\n# ----------------------------------------------------------------------\nif __name__ == '__main__':\n    sample_grades = [\n        {'name': 'Alice', 'score': 85},\n        {'name': 'Bob',   'score': 90},\n        {'name': 'Charlie','score': 78}\n    ]\n\n    result = process_grades(sample_grades)\n    print(\"Summary:\", result)\n    # Expected output:\n    # Summary: {'avg_score': 84.333333333333336, 'top_student': 'Bob', 'bottom_student': 'Charlie'}\n```\n\n**Explanation of the code**\n\n* **Type hints** \u2013 `List[Dict[str, Any]]` for the input and `Dict[str, Any]` for the output make the function\u2019s contract explicit.\n* **Docstring** \u2013 Describes what the function does, its parameters, return value, and possible exceptions.\n* **Error handling** \u2013 Raises a clear `ValueError` if the list is empty or any entry lacks required keys.\n* **Average calculation** \u2013 Uses Python's built\u2011in `sum` and division to obtain an accurate average (float).\n* **Top / bottom student detection** \u2013 Leverages `max`/`min` with a key function that compares scores, ensuring O(n) time complexity while keeping the code concise.\n* **Test example** \u2013 The block under `if __name__ == '__main__':` demonstrates how to call the function and prints the resulting summary.  \n\nYou can run this script directly; it will compute the average score for the sample list and print a dictionary containing the average, top\u2011scoring student, and bottom\u2011scoring student.",
+   "reasoning_chars": 5560,
+   "tokens": 2167,
+   "prompt_tokens": 95,
+   "chars": 3488,
+   "wall_s": 80.3,
+   "gen_tps": 27.0,
+   "quality_score": 10.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": true
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "length",
+   "content": "",
+   "reasoning_chars": 68276,
+   "tokens": 24000,
+   "prompt_tokens": 71,
+   "chars": 0,
+   "wall_s": 205.6,
+   "gen_tps": 116.73,
+   "quality_score": 0.5,
+   "quality_checks": {
+    "not_a_poem": true
+   }
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 01:29:21"
+}

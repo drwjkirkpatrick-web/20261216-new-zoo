@@ -39,10 +39,11 @@ ZOO = os.path.expanduser('~/projects/jetson-model-zoo')
 MANIFEST = os.path.join(BASE, 'manifest.json')
 RESULTS = os.path.join(BASE, os.environ.get('REBENCH_RESULTS_DIR', 'results'))
 os.makedirs(RESULTS, exist_ok=True)
-SERVER = os.path.expanduser('~/llama.cpp/build/bin/llama-server')
+SERVER = os.path.expanduser(os.environ.get('REBENCH_SERVER', '~/llama.cpp/build/bin/llama-server'))
 METRICS = os.path.join(ZOO, 'metrics.jsonl')
 PORT = 8090
-PROMPT_IDS = ['html_profiles', 'python_code', 'iambic_pentameter']
+PROMPT_IDS = os.environ.get(
+    'REBENCH_PROMPTS', 'html_profiles,python_code,iambic_pentameter').split(',')
 SAMPLING = {'temperature': 0.0, 'top_k': 20, 'top_p': 0.9, 'repeat_penalty': 1.1}
 LOAD_TIMEOUT = 600
 CAP_S = int(os.environ.get('REBENCH_CAP_S', '900'))   # per-prompt wall clock

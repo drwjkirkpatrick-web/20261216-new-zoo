@@ -1,0 +1,85 @@
+{
+ "model": "qwen2.5-coder-3b",
+ "file": "~/models/new-zoo/qwen2.5-coder-3b.gguf",
+ "ctx": 24576,
+ "kv": "q4_0",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 00:01:17",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```html\n\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"=\"=\"UTF-8\">\n    meta name=\"viewport\"        content content=\"width=device-width, initial-scale=1\">\n>\n>\n    < title=\"Profile Cards\"\n    have style=\"stylesheet\" href=\"styles.css\">\n>\n</head>\n<body>\n\n<div class=\"container\">\n    <div use=\"=\"card\" class=\"profile-card\">\n        <img src=\"avatar1.jpg\" alt=\"Avatar\" class=\"avatar\">\n>\n        <h2>John Doe</h2>\np>Software Engineer</p>\n        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit elit.</p>\n    </div>\n\n    <div use=\"card\"class=\"profile-card\">\n        <img src=\"avatar2.jpg\"alt=\"Avatar\" class=\"avatar\"><h2>Jane Smith<h2><p>Data Scientist<p>\np>Lorem ipsum dolor sit amet,consectetur adipiscing elit.</.</p>\n   div use=\"cardcard\" class=\"profile-card\">\n        <img src=\"avatar3.jpg\" alt=\"Avatar\" class=\"avatar\"><h2>Sam Johnson</h2><p>Project Manager<p><p>Lorem ipsum dolor sit amet,consectetur adipiscing elit.</p>\n</div>\n\n</div>\n\n=\"container\">\n\n<script src=\"script.js\"></script>\n</body>\nhtml>\n```\n\n```css>\nbody>\n   style>\nbody {\n   background-color: #f4f4;\n <margin:00px;\n}\n\n.container-container {\n <display: flex;\n <flex-wrap>: wrap;\n <justify-content>: center;\n <align-items>: center;\n <padding: =\"20px\">\n}\n\n.card {\n display: flex;\n <flex-direction>: column;\n <align-align-self>: center;\n <width>: border-radius: 10px;\n <box>: box-shadow: 0px> <0px> <5px> <5px>;\n <padding>\n < padding: 10px;\n <margin-bottom>: 20px;\n <transition>: background-color . 0300s ease-in-out;\n\n}\n\n.avatar {\n <width>:: 100px;\n <height>: <100px;\n <border-radius>: 50pxpxpx;\n <box-shadow>: <0px> <0px> <5px> <5px>\n}\n\nh2 {\n <font-size>: <24px>;\n <colorcolor>: #333333;\n <text-align>: center;\n <margin-bottom>:: 10px>\n>\n\np>\nfont-size>: <18px>;\n <color>: #6666 66> <text-align>: center:margin-top>: <20px >\n</h2>\np>\np>\n</style>\n</body>\n</html>\n```\n\n```",
+   "reasoning_chars": 0,
+   "tokens": 591,
+   "prompt_tokens": 96,
+   "chars": 1853,
+   "wall_s": 26.9,
+   "gen_tps": 21.93,
+   "quality_score": 5.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": false,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": false,
+    "hover": false,
+    "responsive_media": false,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": false,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```python\ndef\n",
+   "reasoning_chars": 0,
+   "tokens": 6,
+   "prompt_tokens": 111,
+   "chars": 14,
+   "wall_s": 0.4,
+   "gen_tps": 16.03,
+   "quality_score": 0.5,
+   "quality_checks": {
+    "has_code": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "In the tem night's embrace, darkness,\nThe waves crash against the shore\n",
+   "reasoning_chars": 0,
+   "tokens": 17,
+   "prompt_tokens": 92,
+   "chars": 72,
+   "wall_s": 0.9,
+   "gen_tps": 19.88,
+   "quality_score": 0.5,
+   "quality_checks": {
+    "not_a_poem": true
+   }
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 00:02:18"
+}

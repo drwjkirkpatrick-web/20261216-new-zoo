@@ -1,0 +1,41 @@
+{
+ "model": "llada-moe-7b-a1b",
+ "file": "~/models/zoo-v2/models/llada-moe-7b-a1b-q4km.gguf",
+ "ctx": 16384,
+ "kv": "q4_0",
+ "max_tokens": 15700,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 04:46:53",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 15700,
+   "error": "HTTP Error 500: Internal Server Error",
+   "wall_s": null
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 15700,
+   "error": "HTTP Error 500: Internal Server Error",
+   "wall_s": null
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 15700,
+   "error": "HTTP Error 500: Internal Server Error",
+   "wall_s": null
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 8192,
+ "ended": "2026-12-17 04:47:30"
+}

@@ -1,0 +1,92 @@
+{
+ "model": "hermes3-3b-q5",
+ "file": "~/models/new-zoo/hermes3-3b-q5.gguf",
+ "ctx": 24576,
+ "kv": "q4_0",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 00:04:34",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": " here's the HTML code you requested:\n\n```html\n<!DOCTYPeHTML>\n<head>\n  <style>\n    * {\n      box-sizing: border-box;\n    }\n\n    body {\n      display: flex;\n      flex-wrap: wrap;\n      margin: 0;\n      padding: 20px;\n    }\n\n    .profile-card {\n      width: 31.333%;\n      padding: 20px;\n      background-color: #f5f5f5;\n      border-radius: 10px;\n      display: inline-flex;\n      flex-direction: column;\n      align-items: center;\n      text-align: center;\n      transition: transform 0.3s ease-in-out;\n    }\n\n    .profile-card:hover {\n      transform: scale(1.05);\n    }\n\n    @media (max-width: 768px) {\n      .profile-card {\n        width: 100%;\n      }\n    }\n\n    .avatar {\n      width: 100px;\n      height: 100px;\n      border-radius: 50%;\n      background-color: #f0f4f9;\n      margin-bottom: 15px;\n    }\n\n    .name, .job-title, .bio {\n      padding: 10px;\n    }\n\n    .avatar, .name, .job-title, .bio {\n      text-align: left;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"profile-card\">\n    <div class=\"avatar\"></div>\n    <h2 class=\"name\">John Doe</h2>\n    <p class=\"job-title\">Web Developer</p>\n    <p class=\"bio\">Passionate about web design and development. Enjoys creating responsive layouts.</p>\n  </div>\n\n  <div class=\"profile-card\">\n    <div class=\"avatar\"></div>\n    <h2 class=\"name\">Jane Smith</h2>\n    <p class=\"job-title\">Graphic Designer</p>\n    <p class=\"bio\">Creative and skilled in graphic design. Loves to experiment with new techniques.</p>\n  </div>\n\n  <div class=\"profile-card\">\n    <div class=\"avatar\"></div>\n    <h2 class=\"name\">Mark Johnson</h2>\n    <p class=\"job-title\">Project Manager</p>\n    <p class=\"bio\">Organized and results-driven. Excels in leading teams to success.</p>\n  </div>\n</body>\n</html>\n```\n\nThis code will create a responsive profile card layout with hover effects on the cards. The cards stack vertically when viewed on mobile devices.",
+   "reasoning_chars": 0,
+   "tokens": 536,
+   "prompt_tokens": 76,
+   "chars": 1881,
+   "wall_s": 27.8,
+   "gen_tps": 19.25,
+   "quality_score": 8.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": false,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "Here is the $ Python function with comments following the specifications:\n\n```python\nfrom typing import Dict, float\n\ndef process_grades(grades: List[Dict[str, float]]) -> Dict:\n    \"\"\"\n    Processes a list of dictionaries containing student names and scores.\n\n    Args:\n        grades (List[Dict]): A list of dictionaries where each dictionary\n                             contains 'name' and 'score' keys.\n\n    Returns:\n        Dict: A summary dictionary with 'avg_score', 'top_student',\n              and 'bottom_student' keys.\n    \"\n\n    @param grades\n    The input list of student grade dictionaries.\n\n    @return\n    A dictionary containing the average score, top scoring student's name,\n    and bottom scoring student's name.\n\n    */\n    if not grades:\n        return {\"avg_score\": 0, \"top_student\": None, \"bottom_student\": None}\n\n    total_scores = sum(score for _, score in grades)\n    avg_score = total_scores / len(grades)\n\n    top_student = max(grades, key=lambda x: x['score'])['name']\n    bottom_student = min(grades, key=lambda x: x['score'])['name']\n\n    summary = {\n        \"avg_score\": avg_score,\n        \"top_student\": top_student,\n        \"bottom_student\": bottom_test\n    }\n\n    return summary\n```\n\nIn this implementation, `process_grades` function takes a list of dictionaries (`grades`) as input. It calculates the average score by summing all scores and dividing by the number of students. The highest scorer is determined using the `max` function with a key that extracts the 'score' from each dictionary. Similarly, the lowest scorer is found using the `min` function.\n\nFinally, it returns a summary dictionary containing the calculated average score (`avg_score`), top student's name (`top_student`), and bottom student's name (`bottom_student`). The function also handles an empty input list by returning a dictionary with default values for those cases.",
+   "reasoning_chars": 0,
+   "tokens": 407,
+   "prompt_tokens": 91,
+   "chars": 1881,
+   "wall_s": 21.1,
+   "gen_tps": 19.25,
+   "quality_score": 2.5,
+   "quality_checks": {
+    "has_code": true,
+    "parses": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "On dreary night, when tempest's ire\nRages o'er the briny deep,\nA keeper watches, steadfast and sure,\nAs lightning flashes, thunder peals. \nDa-dum, da-dum, his heart doth beat,\nFor safety of the shipwrecked crew.",
+   "reasoning_chars": 0,
+   "tokens": 62,
+   "prompt_tokens": 71,
+   "chars": 211,
+   "wall_s": 3.2,
+   "gen_tps": 19.11,
+   "quality_score": 8.0,
+   "quality_checks": {
+    "six_lines": true,
+    "no_preamble": true,
+    "ends_punctuated": true,
+    "imagery_hits": 4,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 00:06:00"
+}

@@ -1,0 +1,98 @@
+{
+ "model": "botpsy-0.8b",
+ "file": "~/models/new-zoo/botpsy-0.8b-q4_k_m-imat.gguf",
+ "ctx": 24576,
+ "kv": "f16",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 02:16:00",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Profile Cards</title>\n    <style>\n        body { margin: 0; }\n        \n        .container {\n            display: flex;\n            flex-wrap: wrap;\n            gap: 10px;\n            max-width: 600px;\n        }\n\n        .card {\n            background-color: #fff;\n            border-radius: 50%;\n            width: 200px;\n            height: 200px;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            position: relative;\n        }\n\n        .card:hover {\n            transform: scale(1.05);\n        }\n\n        .avatar {\n            width: 80px;\n            height: 80px;\n            background-color: #e0e0e0;\n            border-radius: 50%;\n            position: absolute;\n            top: 5px;\n            left: 5px;\n        }\n\n        .card-1 {\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            background-color: #f4f4f4;\n            border-radius: 50%;\n            width: 200px;\n            height: 200px;\n        }\n\n        .card-1 .avatar {\n            background-image: url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAEAAAAHCPAYAAABhFj3A...\"); // Placeholder for circular avatar\n        }\n    </style>\n</head>\n<body>\n    <div class=\"container\">\n        <!-- Card 1 -->\n        <div class=\"card card-1\">\n            <div class=\"avatar\"></div>\n            <h1>John Doe</h1>\n            <p>Developer</p>\n            <p>Hi there!</p>\n        </div>\n\n        <!-- Card 2 -->\n        <div class=\"card card-2\">\n            <div class=\"avatar\"></div>\n            <h1>Jane Smith</h1>\n            <p>Designer</p>\n            <p>Work</p>\n        </div>\n\n        <!-- Card 3 -->\n        <div class=\"card card-3\">\n            <div class=\"avatar\"></div>\n            <h1>Alex Lee</h1>\n            <p>Manager</p>\n            <p>Role</p>\n        </div>\n    </div>\n</body>\n</html>",
+   "reasoning_chars": 14512,
+   "tokens": 4670,
+   "prompt_tokens": 77,
+   "chars": 1965,
+   "wall_s": 103.2,
+   "gen_tps": 45.24,
+   "quality_score": 8.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": false,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```python\nfrom typing import List, Dict, Optional, Any\n\ndef process_grades(grades: List[Dict[str, float]]) -> Dict[str, Any]:\n    \"\"\"\n    Calculates the average score and identifies top and bottom students from a list of dictionaries.\n\n    Args:\n        grades: A list of dictionaries containing 'name' and 'score'. Each dict must have at least one score value.\n\n    Returns:\n        A summary dictionary with keys for avg_score, top_student (highest), and bottom_student (lowest).\n    \"\"\"\n    if not grades or len(grades) == 0:\n        return {\"avg_score\": 0.0, \"top_student\": None, \"bottom_student\": None}\n\n    # Calculate the average score\n    avg_score = sum(score for score in grades) / len(grades)\n\n    # Find the highest and lowest scores (using a loop over all dicts)\n    max_score = float('-inf')\n    min_score = float('inf')\n\n    for grade in grades:\n        if 'score' in grade:\n            score = grade['score']\n            if score > max_score:\n                max_score = score\n                top_student = grade['name']\n            elif score < min_score:\n                min_score = score\n                bottom_student = grade['name']\n\n    # Handle edge case where no scores exist or all are invalid\n    if not any(score > max_score for score in grades):\n        return {\"avg_score\": avg_score, \"top_student\": None, \"bottom_student\": None}\n\n    return {\n        \"avg_score\": avg_score,\n        \"top_student\": top_student,\n        \"bottom_student\": bottom_student\n    }\n\n# Test Example\nif __name__ == \"__main__\":\n    sample_data = [\n        {\"name\": \"Alice\", \"score\": 90},\n        {\"name\": \"Bob\", \"score\": 50}\n    ]\n\n    result = process_grades(sample_data)\n    \n    print(f\"Average Score: {result['avg_score']:.2f}\")\n    print(f\"Top Student: {result['top_student']}\")\n    print(f\"Bottom Student: {result['bottom_student']}\")\n```",
+   "reasoning_chars": 19736,
+   "tokens": 5492,
+   "prompt_tokens": 92,
+   "chars": 1847,
+   "wall_s": 116.3,
+   "gen_tps": 47.23,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "Da dum da dum da dum da dum da dum it\nDa dum da dum da dum da dum da dum now\nDa dum da dum da dum da dum da dum\nDa dum da dum da dum da dum da dum\nDa dum da dum da dum da dum da dum\nDa dum da dum da dum da dum da dum",
+   "reasoning_chars": 27400,
+   "tokens": 8424,
+   "prompt_tokens": 73,
+   "chars": 216,
+   "wall_s": 189.5,
+   "gen_tps": 44.45,
+   "quality_score": 7.5,
+   "quality_checks": {
+    "six_lines": true,
+    "no_preamble": true,
+    "ends_punctuated": false,
+    "imagery_hits": 0,
+    "imagery": false,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 02:23:20"
+}

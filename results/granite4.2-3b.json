@@ -1,0 +1,98 @@
+{
+ "model": "granite4.2-3b",
+ "file": "~/models/new-zoo/granite-4.2-3b-Q4_K_M.gguf",
+ "ctx": 24576,
+ "kv": "f16",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 00:08:45",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Profile Cards</title>\n  <style>\n    body {\n      font-family: Arial, sans-serif;\n      margin: 0;\n      padding: 20px;\n      background-color: #f9f9f9;\n    }\n\n    .container {\n      display: flex;\n      gap: 30px;\n      justify-content: center;\n      max-width: 1200px;\n      margin: 0 auto;\n    }\n\n    .card {\n      background-color: white;\n      border: 1px solid #ddd;\n      border-radius: 8px;\n      padding: 20px;\n      box-shadow: 0 2px 4px rgba(0,0,0,0.05);\n      transition: box-shadow 0.3s ease;\n    }\n\n    .card:hover {\n      box-shadow: 0 4px 8px rgba(0,0,0,0.1);\n      transform: translateY(-2px);\n    }\n\n    .avatar {\n      width: 50px;\n      height: 50px;\n      background-color: #e0e0e0;\n      border-radius: 50%;\n      display: block;\n      margin-bottom: 10px;\n    }\n\n    .card h3 {\n      margin-top: 0;\n      color: #333;\n    }\n\n    .job-title {\n      font-weight: bold;\n      color: #555;\n      margin-top: 5px;\n    }\n\n    .bio {\n      color: #666;\n      line-height: 1.4;\n      margin-top: 5px;\n    }\n\n    @media (max-width: 768px) {\n      .container {\n        flex-direction: column;\n        align-items: center;\n      }\n    }\n  </style>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"card\">\n      <img src=\"\" alt=\"Avatar\" class=\"avatar\">\n      <h3>Alice Johnson</h3>\n      <p class=\"job-title\">Frontend Developer</p>\n      <p class=\"bio\">Passionate about creating intuitive web experiences.</p>\n    </div>\n\n    <div class=\"card\">\n      <img src=\"\" alt=\"Avatar\" class=\"avatar\">\n      <h3>Bob Smith</h3>\n      <p class=\"job-title\">Backend Engineer</p>\n      <p class=\"bio\">Focuses on scalable and efficient backend solutions.</p>\n    </div>\n\n    <div class=\"card\">\n      <img src=\"\" alt=\"Avatar\" class=\"avatar\">\n      <h3>Carol Davis</h3>\n      <p class=\"job-title\">UX Designer</p>\n      <p class=\"bio\">Specializes in user-centered design and interaction.</p>\n    </div>\n  </div>\n</body>\n</html>",
+   "reasoning_chars": 8127,
+   "tokens": 3103,
+   "prompt_tokens": 82,
+   "chars": 1999,
+   "wall_s": 125.8,
+   "gen_tps": 24.67,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "Here's the complete solution meeting all requirements: type hints included, clear docstring with example, and a runnable test example.\n\n```python\nfrom typing import List, Dict, Union\n\ndef process_grades(students: List[Dict[str, Union[str, float]]]) -> Dict[str, Union[float, str]]:\n    \"\"\"\n    Process a list of grade dictionaries and return summary statistics.\n\n    Args:\n        students (List[Dict[str, Union[str, float]]]): A list of dictionaries, each containing \n            'name' (str) and 'score' (float or int).\n\n    Returns:\n        Dict[str, Union[float, str]]: A dictionary with keys:\n            - avg_score (float): The average score across all students.\n            - top_student (str): The name of the student with the highest score.\n            - bottom_student (str): The name of the student with the lowest score.\n\n    Example:\n        >>> students = [\n        ...     {'name': 'Alice', 'score': 85},\n        ...     {'name': 'Bob', 'score': 92},\n        ...     {'name': 'Charlie', 'score': 78}\n        ... ]\n        >>> process_grades(students)\n        {'avg_score': 85.0, 'top_student': 'Bob', 'bottom_student': 'Charlie'}\n    \"\"\"\n    if not students:\n        return {\n            'avg_score': 0.0,\n            'top_student': None,\n            'bottom_student': None\n        }\n\n    total_score = sum(student['score'] for student in students)\n    avg_score = total_score / len(students)\n\n    top_student = max(students, key=lambda x: x['score'])['name']\n    bottom_student = min(students, key=lambda x: x['score'])['name']\n\n    return {\n        'avg_score': avg_score,\n        'top_student': top_student,\n        'bottom_student': bottom_student\n    }\n\n# Test example (run this to verify the function works)\nif __name__ == \"__main__\":\n    students = [\n        {'name': 'Alice', 'score': 85},\n        {'name': 'Bob', 'score': 92},\n        {'name': 'Charlie', 'score': 78}\n    ]\n\n    result = process_grades(students)\n    print(result)\n    # Expected output: {'avg_score': 85.0, 'top_student': 'Bob', 'bottom_student': 'Charlie'}\n```\n\nThis implementation:\n- Takes a list of dictionaries with 'name' and 'score' keys as specified.\n- Calculates the average score correctly (handles division safely).\n- Finds the highest and lowest scorers using `max()` and `min()`.\n- Returns exactly the required summary dictionary with `avg_score`, `top_student`, and `bottom_student`.\n- Includes full type hints (`List[Dict[str, Union[str, float]]]` \u2192 `Dict[str, Union[float, str]]`).\n- Has a comprehensive docstring with a doctest example that matches the expected output.\n- Provides an explicit test example at the bottom (runs when executed as a script) showing the correct result for the given data.\n\nWhen you run the script, it will print:\n```\n{'avg_score': 85.0, 'top_student': 'Bob', 'bottom_student': 'Charlie'}\n```\n\nThe function also safely handles empty input (returns zeros and None values as documented).",
+   "reasoning_chars": 11461,
+   "tokens": 3903,
+   "prompt_tokens": 100,
+   "chars": 2920,
+   "wall_s": 164.8,
+   "gen_tps": 23.69,
+   "quality_score": 10.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": true
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "Upon the cliffs he watches storm gray high  \nThe keeper stands where gulls cry storm gray deep  \nHe feels the wind howl fierce against stone cold  \nThe lantern glows as rain drums the shore soft  \nHe marks each flash where gulls circle high bright  \nIn silence he trusts the light to guide deep",
+   "reasoning_chars": 21715,
+   "tokens": 7132,
+   "prompt_tokens": 83,
+   "chars": 294,
+   "wall_s": 353.4,
+   "gen_tps": 20.18,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "six_lines": true,
+    "no_preamble": true,
+    "ends_punctuated": false,
+    "imagery_hits": 7,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 00:20:03"
+}

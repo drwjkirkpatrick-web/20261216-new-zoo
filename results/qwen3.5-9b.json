@@ -1,0 +1,93 @@
+{
+ "model": "qwen3.5-9b",
+ "file": "~/models/zoo-v2/models/qwen3.5-9b-q3ks.gguf",
+ "ctx": 24576,
+ "kv": "q4_0",
+ "max_tokens": 8192,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "draft-mtp",
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 05:12:26",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 8192,
+   "finish_reason": "stop",
+   "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Profile Cards</title>\n    <style>\n        :root {\n            --primary-color: #4a90e2;\n            --bg-color: #f4f7f6;\n            --card-bg: #ffffff;\n            --text-main: #333;\n            --text-secondary: #666;\n        }\n\n        body {\n            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n            background-color: var(--bg-color);\n            margin: 0;\n            padding: 40px 20px;\n            display: flex;\n            justify-content: center;\n            min-height: 100vh;\n        }\n\n        .container {\n            width: 100%;\n            max-width: 1200px;\n        }\n\n        /* Flexbox Layout */\n        .card-grid {\n            display: flex;\n            justify-content: center;\n            gap: 30px;\n            align-items: stretch;\n            width: 100%;\n        }\n\n        /* Card Styling */\n        .profile-card {\n            background-color: var(--card-bg);\n            border-radius: 12px;\n            padding: 25px;\n            flex: 1; /* Ensures equal width in row */\n            box-shadow: 0 4px 6px rgba(0,0,0,0.1), 0 8px 12px rgba(0,0,0,0.05);\n            display: flex;\n            flex-direction: column;\n            align-items: center;\n            text-align: center;\n            transition: all 0.3s ease;\n        }\n\n        /* Hover Effects */\n        .profile-card:hover {\n            transform: translateY(-10px);\n            box-shadow: 0 12px 24px rgba(74, 144, 226, 0.25);\n        }\n\n        /* Avatar Styling */\n        .avatar-container {\n            width: 90px;\n            height: 90px;\n            margin-bottom: 15px;\n        }\n\n        .avatar {\n            width: 100%;\n            height: 100%;\n            border-radius: 50%; /* Circular */\n            object-fit: cover;\n            border: 3px solid var(--primary-color);\n        }\n\n        /* Typography */\n        h2.name {\n            margin: 0 0 8px 0;\n            color: var(--text-main);\n            font-size: 1.4rem;\n        }\n\n        p.job-title {\n            margin: 0 0 15px 0;\n            color: var(--primary-color);\n            text-transform: uppercase;\n            font-weight: 600;\n            font-size: 0.85rem;\n            letter-spacing: 1px;\n        }\n\n        p.bio {\n            margin: 0;\n            color: var(--text-secondary);\n            line-height: 1.5;\n            font-size: 0.95rem;\n        }\n\n        /* Responsive Design */\n        @media (max-width: 768px) {\n            .card-grid {\n                flex-direction: column;\n                align-items: center;\n            }\n            \n            body {\n                padding: 20px 10px;\n            }\n\n            .profile-card {\n                width: 100%; /* Full width on mobile */\n                max-width: 350px;\n            }\n        }\n    </style>\n</head>\n<body>\n\n    <div class=\"container\">\n        <div class=\"card-grid\">\n            \n            <!-- Card 1 -->\n            <div class=\"profile-card\">\n                <div class=\"avatar-container\">\n                    <img src=\"https://ui-avatars.com/api/?name=John+Doe&background=random\" alt=\"Avatar\" class=\"avatar\">\n                </div>\n                <h2 class=\"name\">John Doe</h2>\n                <p class=\"job-title\">Senior Developer</p>\n                <p class=\"bio\">Passionate about building scalable web applications and open-source technologies.</p>\n            </div>\n\n            <!-- Card 2 -->\n            <div class=\"profile-card\">\n                <div class=\"avatar-container\">\n                    <img src=\"https://ui-avatars.com/api/?name=Jane+Smith&background=random\" alt=\"Avatar\" class=\"avatar\">\n                </div>\n                <h2 class=\"name\">Jane Smith</h2>\n                <p class=\"job-title\">Product Designer</p>\n                <p class=\"bio\">Creating intuitive and beautiful user experiences for modern digital products.</p>\n            </div>\n\n            <!-- Card 3 -->\n            <div class=\"profile-card\">\n                <div class=\"avatar-container\">\n                    <img src=\"https://ui-avatars.com/api/?name=Alex+Johnson&background=random\" alt=\"Avatar\" class=\"avatar\">\n                </div>\n                <h2 class=\"name\">Alex Johnson</h2>\n                <p class=\"job-title\">Marketing Manager</p>\n                <p class=\"bio\">Driving growth through strategic digital marketing campaigns and brand storytelling.</p>\n            </div>\n\n        </div>\n    </div>\n\n</body>\n</html>",
+   "reasoning_chars": 3848,
+   "tokens": 2319,
+   "prompt_tokens": 77,
+   "chars": 4590,
+   "wall_s": 130.0,
+   "gen_tps": 17.84,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 8192,
+   "finish_reason": "stop",
+   "content": "```python\nfrom typing import List, Dict, Any\n\ndef process_grades(grades: List[Dict[str, Any]]) -> Dict[str, Any]:\n    \"\"\"\n    Process a list of student grade dictionaries to compute statistics.\n\n    Args:\n        grades (List[Dict[str, Any]]): A list of dictionaries where each dictionary \n            contains 'name' (str) and 'score' (float or int).\n\n    Returns:\n        Dict[str, Any]: A summary dictionary containing:\n            - 'avg_score': The average score across all students.\n            - 'top_student': Name of the student with the highest score.\n            - 'bottom_student': Name of the student with the lowest score.\n\n    Raises:\n        ValueError: If the input list is empty or contains invalid entries (missing keys).\n    \"\"\"\n    if not grades:\n        raise ValueError(\"Input list cannot be empty.\")\n\n    # Validate each dictionary has required keys\n    for grade in grades:\n        if 'name' not in grade or 'score' not in grade:\n            raise ValueError(f\"Invalid entry: {grade}. Must contain 'name' and 'score'.\")\n\n    scores = [g['score'] for g in grades]\n    names = [g['name'] for g in grades]\n\n    # Calculate average score\n    avg_score = sum(scores) / len(scores)\n\n    # Find highest scorer (highest score, first occurrence if tied)\n    max_score = max(scores)\n    top_student = next(name for name, score in zip(names, scores) if score == max_score)\n\n    # Find lowest scorer (lowest score, first occurrence if tied)\n    min_score = min(scores)\n    bottom_student = next(name for name, score in zip(names, scores) if score == min_score)\n\n    return {\n        'avg_score': avg_score,\n        'top_student': top_student,\n        'bottom_student': bottom_student\n    }\n\n\n# Test Example\nif __name__ == \"__main__\":\n    test_grades = [\n        {'name': 'Alice', 'score': 85},\n        {'name': 'Bob', 'score': 92},\n        {'name': 'Charlie', 'score': 76},\n        {'name': 'Diana', 'score': 88}\n    ]\n\n    result = process_grades(test_grades)\n    print(\"Average Score:\", result['avg_score'])\n    print(\"Top Student:\", result['top_student'])\n    print(\"Bottom Student:\", result['bottom_student'])\n```",
+   "reasoning_chars": 740,
+   "tokens": 735,
+   "prompt_tokens": 92,
+   "chars": 2130,
+   "wall_s": 41.9,
+   "gen_tps": 17.56,
+   "quality_score": 10.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": true
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 8192,
+   "finish_reason": "length",
+   "content": "",
+   "reasoning_chars": 25316,
+   "tokens": 8192,
+   "prompt_tokens": 73,
+   "chars": 0,
+   "wall_s": 453.5,
+   "gen_tps": 18.07,
+   "quality_score": 0.5,
+   "quality_checks": {
+    "not_a_poem": true
+   }
+  }
+ ],
+ "spec_used": "draft-mtp",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 05:23:33"
+}

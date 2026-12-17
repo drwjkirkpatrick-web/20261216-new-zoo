@@ -120,7 +120,8 @@ def _extract_python(text):
     if m:
         return m.group(1)
     m = _CODE_FENCE_UNCLOSED.search(text or '')  # prose + unterminated fence
-    return m.group(1) if m else (text or '')
+    code = m.group(1) if m else (text or '')
+    return code[:150000]  # bound garbage blobs before ast.parse (MemoryError trap)
 
 
 def _exec_harness(code):
@@ -154,7 +155,7 @@ def score_python_code(text):
     try:
         tree = ast.parse(code)
         checks['parses'] = True
-    except SyntaxError:
+    except (SyntaxError, ValueError, MemoryError, RecursionError):
         checks['parses'] = False
         return {'score': 2.5, 'checks': checks}
     fn = None

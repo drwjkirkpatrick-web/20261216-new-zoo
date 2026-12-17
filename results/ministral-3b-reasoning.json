@@ -1,0 +1,92 @@
+{
+ "model": "ministral-3b-reasoning",
+ "file": "~/models/new-zoo/Ministral-3-3B-Reasoning-2512-Q4_K_M.gguf",
+ "ctx": 24576,
+ "kv": "q4_0",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 00:44:37",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "Here is the complete HTML page with CSS:\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Profile Cards</title>\n    <style>\n        body {\n            font-family: Arial, sans-serif;\n            margin: 0;\n            padding: 20px;\n        }\n\n        .container {\n            display: flex;\n            flex-wrap: wrap;\n            justify-content: space-between;\n            gap: 20px;\n        }\n\n        .card {\n            width: 300px;\n            height: 250px;\n            background: white;\n            border-radius: 10px;\n            padding: 20px;\n            box-shadow: 0 4px 8px rgba(0,0,0,0.1);\n            transition: transform 0.3s, box-shadow 0.3s;\n        }\n\n        .card:hover {\n            transform: translateY(-5px);\n            box-shadow: 0 6px 12px rgba(0,0,0,0.15);\n        }\n\n        .avatar {\n            width: 80px;\n            height: 80px;\n            border-radius: 50%;\n            background-color: #ddd;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            margin-bottom: 20px;\n        }\n\n        .card h3 {\n            margin-top: 0;\n            color: #333;\n        }\n\n        .card p:first-child {\n            font-weight: bold;\n            margin-bottom: 10px;\n        }\n\n        .card p:last-child {\n            color: #666;\n            line-height: 1.4;\n        }\n\n        @media (max-width: 768px) {\n            .container {\n                flex-direction: column;\n                align-items: center;\n            }\n\n            .card {\n                width: 100%;\n                height: auto;\n                margin-bottom: 20px;\n            }\n        }\n    </style>\n</head>\n<body>\n    <div class=\"container\">\n        <div class=\"card\">\n            <div class=\"avatar\">A</div>\n            <h3>John Doe</h3>\n            <p>Software Engineer</p>\n            <p>I love coding and building web applications.</p>\n        </div>\n        <div class=\"card\">\n            <div class=\"avatar\">B</div>\n            <h3>Jane Smith</h3>\n            <p>Graphic Designer</p>\n            <p>I create visually appealing designs for brands.</p>\n        </div>\n        <div class=\"card\">\n            <div class=\"avatar\">C</div>\n            <h3>Mike Johnson</h3>\n            <p>Product Manager</p>\n            <p>I oversee the development of our products and features.</p>\n        </div>\n    </div>\n</body>\n</html>\n```",
+   "reasoning_chars": 7476,
+   "tokens": 2563,
+   "prompt_tokens": 193,
+   "chars": 2513,
+   "wall_s": 105.8,
+   "gen_tps": 24.22,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "The solution to the problem involves creating a function that processes a list of student grades, calculating the average score and identifying the top and bottom scorers. The function must handle the input as a list of dictionaries with 'name' and 'score' keys, where scores can be either integers or floats. The output should be a dictionary containing the average score, the top scorer, and the bottom scorer.\n\nThe approach is as follows:\n1. **Input Validation**: Check if the input list is empty to avoid division by zero and undefined operations.\n2. **Average Calculation**: Sum all scores and divide by the number of students to get the average.\n3. **Identify Top and Bottom Scorers**: Use Python's built-in `max` and `min` functions with a lambda function to find the student with the highest and lowest scores, respectively.\n4. **Return Summary Dictionary**: Construct and return a dictionary with the calculated values.\n\nThe type hints are used to specify that the input is a list of dictionaries with float scores and the output is a dictionary where the average score is a float and the top and bottom students are dictionaries themselves. The docstring provides clear documentation for the function, including an example to demonstrate its usage.\n\nHere is the final code:\n\n```python\nfrom typing import List, Dict, Union\n\ndef process_grades(grades: List[Dict[str, float]]) -> Dict[str, Union[float, Dict]]:\n    \"\"\"\n    Process a list of student grades to calculate average score, top and bottom scorers.\n\n    Args:\n        grades: A list of dictionaries where each dict has 'name' (str) and 'score' (float) keys.\n\n    Returns:\n        A dictionary with the following keys:\n            - avg_score: The average of all scores as a float.\n            - top_student: Dictionary of the student with the highest score.\n            - bottom_student: Dictionary of the student with the lowest score.\n\n    Raises:\n        ValueError: If the input list is empty.\n\n    Example:\n        >>> test_grades = [\n        ...     {'name': 'Alice', 'score': 85.0},\n        ...     {'name': 'Bob', 'score': 90.0},\n        ...     {'name': 'Charlie', 'score': 78.0}\n        ... ]\n        >>> process_grades(test_grades)\n        {'avg_score': 84.33333333333333, 'top_student': {'name': 'Bob', 'score': 90.0}, 'bottom_student': {'name': 'Charlie', 'score': 78.0}}\n    \"\"\"\n    if not grades:\n        raise ValueError(\"The list of grades cannot be empty\")\n\n    total = sum(student['score'] for student in grades)\n    avg_score = total / len(grades)\n\n    top_student = max(grades, key=lambda x: x['score'])\n    bottom_student = min(grades, key=lambda x: x['score'])\n\n    return {\n        'avg_score': avg_score,\n        'top_student': top_student,\n        'bottom_student': bottom_student\n    }\n\n# Test example (can be run directly)\nif __name__ == '__main__':\n    test_grades = [\n        {'name': 'Alice', 'score': 85.0},\n        {'name': 'Bob', 'score': 90.0},\n        {'name': 'Charlie', 'score': 78.0}\n    ]\n    result = process_grades(test_grades)\n    print(result)  # Output: {'avg_score': 84.33333333333333, 'top_student': {'name': 'Bob', 'score': 90.0}, 'bottom_student': {'name': 'Charlie', 'score': 78.0}}\n```\n\nThis code ensures that the function is robust and handles edge cases such as an empty list by raising a `ValueError`. The use of type hints and a detailed docstring with an example provides clarity on the expected input, output, and behavior of the function.",
+   "reasoning_chars": 16148,
+   "tokens": 5006,
+   "prompt_tokens": 210,
+   "chars": 3462,
+   "wall_s": 210.6,
+   "gen_tps": 23.77,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "length",
+   "content": "",
+   "reasoning_chars": 87470,
+   "tokens": 24000,
+   "prompt_tokens": 188,
+   "chars": 0,
+   "wall_s": 557.6,
+   "gen_tps": 43.04,
+   "quality_score": 0.5,
+   "quality_checks": {
+    "not_a_poem": true
+   }
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 00:59:45"
+}

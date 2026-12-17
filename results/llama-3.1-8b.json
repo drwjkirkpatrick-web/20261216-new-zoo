@@ -1,0 +1,98 @@
+{
+ "model": "llama-3.1-8b",
+ "file": "~/models/zoo-v2/models/llama-3.1-8b-q4km.gguf",
+ "ctx": 16384,
+ "kv": "q4_0",
+ "max_tokens": 15700,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 04:35:29",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 15700,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Profile Cards</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n\n<div class=\"container\">\n    <div class=\"card-container\">\n        <div class=\"card\">\n            <img src=\"#\" alt=\"\" class=\"avatar\">\n            <h2 class=\"name\">John Doe</h2>\n            <p class=\"job-title\">Software Developer</p>\n            <p class=\"bio\">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>\n        </div>\n\n        <div class=\"card\">\n            <img src=\"#\" alt=\"\" class=\"avatar\">\n            <h2 class=\"name\">Jane Doe</h2>\n            <p class=\"job-title\">Data Analyst</p>\n            <p class=\"bio\">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>\n        </div>\n\n        <div class=\"card\">\n            <img src=\"#\" alt=\"\" class=\"avatar\">\n            <h2 class=\"name\">Bob Smith</h2>\n            <p class=\"job-title\">Marketing Manager</p>\n            <p class=\"bio\">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>\n        </div>\n    </div>\n</div>\n\n</body>\n</html>\n```\n\nYou will also need the CSS file (`style.css`) to style the HTML:\n\n```css\n.container {\n    max-width: 800px;\n    margin: 40px auto;\n}\n\n.card-container {\n    display: flex;\n    justify-content: space-between;\n    gap: 20px;\n}\n\n.card {\n    background-color: #f7f7f7;\n    padding: 20px;\n    border-radius: 10px;\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);\n    transition: transform 0.3s ease-in-out;\n}\n\n.card:hover {\n    transform: scale(1.05);\n}\n\n.avatar {\n    width: 80px;\n    height: 80px;\n    border-radius: 50%;\n    object-fit: cover;\n    margin-bottom: 10px;\n}\n\n.name {\n    font-size: 18px;\n    font-weight: bold;\n    margin-bottom: 5px;\n}\n\n.job-title {\n    color: #666;\n    font-size: 16px;\n    margin-bottom: 10px;\n}\n\n.bio {\n    color: #999;\n    font-size: 14px;\n    line-height: 1.5;\n}\n\n@media (max-width: 768px) {\n    .card-container {\n        flex-direction: column;\n    }\n}\n```",
+   "reasoning_chars": 0,
+   "tokens": 634,
+   "prompt_tokens": 102,
+   "chars": 2244,
+   "wall_s": 48.9,
+   "gen_tps": 12.97,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": false
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 15700,
+   "finish_reason": "stop",
+   "content": "```python\ndef process_grades(grades: list[dict[str, float]]) -> dict:\n    \"\"\"\n    Process a list of student grades.\n\n    Args:\n        grades (list[dict[str, float]]): A list of dictionaries containing 'name' and 'score' keys.\n\n    Returns:\n        dict: A dictionary with average score, top scorer, and bottom scorer.\n    \"\"\"\n\n    # Check if the input list is empty\n    if not grades:\n        raise ValueError(\"Input list cannot be empty\")\n\n    # Calculate the average score\n    total_score = sum(student['score'] for student in grades)\n    avg_score = total_score / len(grades)\n\n    # Find the highest scorer\n    top_student = max(grades, key=lambda x: x['score'])\n\n    # Find the lowest scorer\n    bottom_student = min(grades, key=lambda x: x['score'])\n\n    # Create a summary dictionary\n    summary = {\n        'avg_score': avg_score,\n        'top_student': top_student['name'],\n        'bottom_student': bottom_student['name']\n    }\n\n    return summary\n\n\n# Test example\nif __name__ == \"__main__\":\n    grades = [\n        {'name': 'Alice', 'score': 90},\n        {'name': 'Bob', 'score': 85},\n        {'name': 'Charlie', 'score': 95},\n        {'name': 'David', 'score': 80}\n    ]\n\n    summary = process_grades(grades)\n    print(summary)\n\n```\n\nThis function takes a list of dictionaries as input, calculates the average score by summing all scores and dividing by the number of students. It finds the highest scorer using the built-in `max` function with a lambda function to select the 'score' key from each dictionary. Similarly, it finds the lowest scorer using the `min` function.\n\nThe function returns a summary dictionary containing the average score, top scorer's name, and bottom scorer's name.\n\nIn the test example, we create a list of four students with different scores and pass this list to the `process_grades` function. The output will be a dictionary showing the average score (87.5), the top scorer ('Charlie'), and the bottom scorer ('David').",
+   "reasoning_chars": 0,
+   "tokens": 460,
+   "prompt_tokens": 117,
+   "chars": 1961,
+   "wall_s": 38.7,
+   "gen_tps": 11.9,
+   "quality_score": 10.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": true
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 15700,
+   "finish_reason": "stop",
+   "content": "Darkness gathers, waves crash strong\nStormy winds howl through the night's length\nRain pounds against the lighthouse wall\nFierce gusts threaten to shake its strength\nThe keeper stands, a steadfast form\nWeathering tempests in his watch",
+   "reasoning_chars": 0,
+   "tokens": 54,
+   "prompt_tokens": 97,
+   "chars": 234,
+   "wall_s": 4.7,
+   "gen_tps": 11.6,
+   "quality_score": 6.0,
+   "quality_checks": {
+    "six_lines": true,
+    "no_preamble": true,
+    "ends_punctuated": false,
+    "imagery_hits": 6,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 16384,
+ "ended": "2026-12-17 04:37:38"
+}

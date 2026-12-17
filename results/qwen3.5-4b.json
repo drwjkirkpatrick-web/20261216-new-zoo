@@ -1,0 +1,93 @@
+{
+ "model": "qwen3.5-4b",
+ "file": "~/models/new-zoo/Qwen_Qwen3.5-4B-Q4_K_M.gguf",
+ "ctx": 16384,
+ "kv": "q4_0",
+ "max_tokens": 15700,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "draft-mtp",
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 04:03:49",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 15700,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Profile Cards</title>\n    <style>\n        /* General Reset and Layout */\n        * {\n            box-sizing: border-box;\n            margin: 0;\n            padding: 0;\n        }\n\n        body {\n            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n            background-color: #f4f7f6;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            min-height: 100vh;\n            padding: 20px;\n        }\n\n        /* Container for the cards */\n        .card-container {\n            display: flex;\n            gap: 30px;\n            justify-content: center;\n            align-items: stretch; /* Ensures cards are same height */\n            width: 100%;\n            max-width: 900px;\n        }\n\n        /* Individual Card Styling */\n        .profile-card {\n            background-color: #ffffff;\n            border-radius: 15px;\n            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);\n            padding: 30px;\n            text-align: center;\n            flex: 1; /* Makes cards equal width */\n            transition: transform 0.3s ease, box-shadow 0.3s ease;\n            display: flex;\n            flex-direction: column;\n            align-items: center;\n        }\n\n        /* Hover Effect */\n        .profile-card:hover {\n            transform: translateY(-10px);\n            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);\n        }\n\n        /* Avatar Placeholder Styling */\n        .avatar-placeholder {\n            width: 100px;\n            height: 100px;\n            background: linear-gradient(135deg, #6e8efb, #a777d3);\n            border-radius: 50%;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            color: white;\n            font-size: 2rem;\n            font-weight: bold;\n            margin-bottom: 20px;\n            box-shadow: 0 4px 10px rgba(0,0,0,0.2);\n        }\n\n        /* Text Content Styling */\n        .profile-name {\n            font-size: 1.5rem;\n            color: #333;\n            margin-bottom: 5px;\n        }\n\n        .profile-title {\n            font-size: 0.9rem;\n            text-transform: uppercase;\n            letter-spacing: 1px;\n            color: #888;\n            margin-bottom: 15px;\n            font-weight: 600;\n        }\n\n        .profile-bio {\n            font-size: 0.95rem;\n            line-height: 1.5;\n            color: #555;\n            padding-top: 10px;\n            border-top: 1px solid #eee;\n            width: 80%; /* Limits text width */\n        }\n\n        /* Responsive Design for Mobile */\n        @media (max-width: 768px) {\n            .card-container {\n                flex-direction: column;\n                align-items: center;\n            }\n            \n            body {\n                padding-top: 40px;\n                padding-bottom: 40px;\n            }\n        }\n    </style>\n</head>\n<body>\n\n    <div class=\"card-container\">\n        \n        <!-- Card 1 -->\n        <div class=\"profile-card\">\n            <div class=\"avatar-placeholder\">JD</div>\n            <h3 class=\"profile-name\">John Doe</h3>\n            <p class=\"profile-title\">Frontend Developer</p>\n            <p class=\"profile-bio\">Passionate about building accessible and pixel-perfect web interfaces. Loves coffee and clean code.</p>\n        </div>\n\n        <!-- Card 2 -->\n        <div class=\"profile-card\">\n            <div class=\"avatar-placeholder\" style=\"background: linear-gradient(135deg, #f09819, #edde6d);\">AS</div>\n            <h3 class=\"profile-name\">Alice Smith</h3>\n            <p class=\"profile-title\">UI/UX Designer</p>\n            <p class=\"profile-bio\">Creating intuitive user experiences that blend aesthetics with functionality. Visual storytelling expert.</p>\n        </div>\n\n        <!-- Card 3 -->\n        <div class=\"profile-card\">\n            <div class=\"avatar-placeholder\" style=\"background: linear-gradient(135deg, #20bf6b, #cbf09c);\">MR</h3>\n            <p class=\"profile-name\">Mike Ross</p>\n            <p class=\"profile-title\">Backend Engineer</p>\n            <p class=\"profile-bio\">Specializing in scalable server-side architecture and database optimization. Always debugging.</p>\n        </div>\n\n    </div>\n\n</body>\n</html>\n```",
+   "reasoning_chars": 3132,
+   "tokens": 2018,
+   "prompt_tokens": 77,
+   "chars": 4374,
+   "wall_s": 84.5,
+   "gen_tps": 23.89,
+   "quality_score": 8.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": false,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 15700,
+   "finish_reason": "stop",
+   "content": "```python\nfrom typing import List, Dict, Union\n\n\ndef process_grades(grades: List[Dict[str, Union[int, float]]]) -> Dict[str, Union[float, Dict[str, str], Dict[str, int]]]:\n    \"\"\"\n    Process a list of student grades and return summary statistics.\n\n    Args:\n        grades (List[Dict[str, Union[int, float]]]): A list of dictionaries where each dict has \n            'name' (str) and 'score' (int or float) keys.\n\n    Returns:\n        Dict[str, Union[float, Dict[str, str], Dict[str, int]]]: A dictionary containing:\n            - avg_score (float): The average score across all students.\n            - top_student (Dict[str, Union[int, float]]): Dictionary with 'name' and 'score' of the highest scorer.\n            - bottom_student (Dict[str, Union[int, float]]): Dictionary with 'name' and 'score' of the lowest scorer.\n\n    Raises:\n        ValueError: If the input list is empty or contains invalid data.\n\n    Example:\n        >>> grades = [\n        ...     {'name': 'Alice', 'score': 85},\n        ...     {'name': 'Bob', 'score': 92},\n        ...     {'name': 'Charlie', 'score': 78}\n        ... ]\n        >>> process_grades(grades)\n        {\n            'avg_score': 85.0,\n            'top_student': {'name': 'Bob', 'score': 92},\n            'bottom_student': {'name': 'Charlie', 'score': 78}\n        }\n    \"\"\"\n    if not grades:\n        raise ValueError(\"The list of grades cannot be empty.\")\n\n    total_score = sum(student['score'] for student in grades)\n    avg_score = total_score / len(grades)\n\n    top_student = max(grades, key=lambda x: x['score'])\n    bottom_student = min(grades, key=lambda x: x['score'])\n\n    return {\n        'avg_score': float(avg_score),\n        'top_student': {'name': top_student['name'], 'score': top_student['score']},\n        'bottom_student': {'name': bottom_student['name'], 'score': bottom_student['score']}\n    }\n\n\n# Test Example\nif __name__ == \"__main__\":\n    test_grades = [\n        {'name': 'Alice', 'score': 85},\n        {'name': 'Bob', 'score': 92},\n        {'name': 'Charlie', 'score': 78},\n        {'name': 'Diana', 'score': 90}\n    ]\n\n    result = process_grades(test_grades)\n    print(\"Grade Summary:\")\n    print(f\"Average Score: {result['avg_score']}\")\n    print(f\"Top Student: {result['top_student']['name']} ({result['top_student']['score']})\")\n    print(f\"Bottom Student: {result['bottom_student']['name']} ({result['bottom_student']['score']})\")\n\n    # Test with float scores\n    float_grades = [\n        {'name': 'Eve', 'score': 87.5},\n        {'name': 'Frank', 'score': 91.2}\n    ]\n    result_float = process_grades(float_grades)\n    print(\"\\nFloat Scores Test:\")\n    print(f\"Average Score: {result_float['avg_score']}\")\n    print(f\"Top Student: {result_float['top_student']['name']} ({result_float['top_student']['score']})\")\n\n    # Test with empty list (should raise ValueError)\n    try:\n        process_grades([])\n    except ValueError as e:\n        print(\"\\nEmpty List Error:\")\n        print(f\"Caught expected error: {e}\")\n```",
+   "reasoning_chars": 3026,
+   "tokens": 1554,
+   "prompt_tokens": 92,
+   "chars": 2992,
+   "wall_s": 60.8,
+   "gen_tps": 25.57,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 15700,
+   "finish_reason": "length",
+   "content": "",
+   "reasoning_chars": 42792,
+   "tokens": 15700,
+   "prompt_tokens": 73,
+   "chars": 0,
+   "wall_s": 538.7,
+   "gen_tps": 29.14,
+   "quality_score": 0.5,
+   "quality_checks": {
+    "not_a_poem": true
+   }
+  }
+ ],
+ "spec_used": "draft-mtp",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 16384,
+ "ended": "2026-12-17 04:15:51"
+}

@@ -1,0 +1,99 @@
+{
+ "model": "gemma4-e2b",
+ "file": "~/models/new-zoo/gemma-4-E2B-it-Q4_K_M.gguf",
+ "ctx": 24576,
+ "kv": "q4_0",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "draft-mtp",
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 01:11:46",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Profile Cards</title>\n    <style>\n        /* Global Styles */\n        body {\n            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n            background-color: #f4f7f6;\n            margin: 0;\n            padding: 20px;\n            display: flex;\n            justify-content: center;\n        }\n\n        /* Main Container - Flexbox Setup */\n        .card-container {\n            display: flex;\n            flex-wrap: wrap; /* Allows cards to wrap on smaller screens */\n            gap: 30px;\n            max-width: 1200px;\n            justify-content: center;\n        }\n\n        /* Individual Card Styling */\n        .profile-card {\n            background-color: #ffffff;\n            border-radius: 12px;\n            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);\n            width: 300px; /* Default width for side-by-side layout */\n            overflow: hidden;\n            transition: transform 0.3s ease, box-shadow 0.3s ease;\n            cursor: pointer;\n        }\n\n        /* Hover Effect */\n        .profile-card:hover {\n            transform: translateY(-10px);\n            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);\n        }\n\n        /* Card Content */\n        .card-content {\n            padding: 20px;\n            text-align: center;\n        }\n\n        .avatar {\n            width: 100px;\n            height: 100px;\n            border-radius: 50%;\n            background-color: #4a90e2; /* Placeholder color */\n            margin: 0 auto 15px;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            font-size: 36px;\n            color: white;\n            border: 4px solid #ffffff;\n        }\n\n        .name {\n            font-size: 1.5em;\n            margin-bottom: 5px;\n            color: #333;\n        }\n\n        .job-title {\n            font-size: 1em;\n            color: #777;\n            margin-bottom: 15px;\n            font-weight: 600;\n        }\n\n        .bio {\n            font-size: 0.95em;\n            color: #555;\n            line-height: 1.4;\n        }\n\n        /* Responsive Design */\n        @media (max-width: 768px) {\n            .card-container {\n                flex-direction: column; /* Stack cards vertically on smaller screens */\n                align-items: center;\n            }\n\n            .profile-card {\n                width: 100%; /* Full width when stacked */\n                max-width: 400px;\n            }\n        }\n\n        @media (max-width: 480px) {\n             body {\n                 padding: 10px;\n             }\n        }\n    </style>\n</head>\n<body>\n\n    <div class=\"card-container\">\n        \n        <!-- Profile Card 1 -->\n        <div class=\"profile-card\">\n            <div class=\"card-content\">\n                <div class=\"avatar\">JD</div>\n                <h2 class=\"name\">Jane Doe</h2>\n                <p class=\"job-title\">Senior Frontend Developer</p>\n                <p class=\"bio\">Passionate about creating intuitive user interfaces and solving complex problems with clean, efficient code. Always learning new frameworks!</p>\n            </div>\n        </div>\n\n        <!-- Profile Card 2 -->\n        <div class=\"profile-card\">\n            <div class=\"card-content\">\n                <div class=\"avatar\">MK</div>\n                <h2 class=\"name\">Mark King</h2>\n                <p class=\"job-title\">Product Manager</p>\n                <p class=\"bio\">Driving product strategy from concept to launch. Focused on user needs and delivering impactful features that drive business growth.</p>\n            </div>\n        </div>\n\n        <!-- Profile Card 3 -->\n        <div class=\"profile-card\">\n            <div class=\"card-content\">\n                <div class=\"avatar\">AS</div>\n                <h2 class=\"name\">Alice Smith</h2>\n                <p class=\"job-title\">UX Designer</p>\n                <p class=\"bio\">Designing seamless and accessible user experiences. I believe good design makes a huge difference in how people interact with technology.</p>\n            </div>\n        </div>\n\n    </div>\n\n</body>\n</html>\n```",
+   "reasoning_chars": 1936,
+   "tokens": 1669,
+   "prompt_tokens": 83,
+   "chars": 4206,
+   "wall_s": 43.2,
+   "gen_tps": 38.67,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "This solution provides the requested Python function, complete with type hints, a comprehensive docstring, and a test example.\n\n```python\nfrom typing import List, Dict, Any, Optional\n\ndef process_grades(grades: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:\n    \"\"\"\n    Processes a list of student grades to calculate the average score, \n    and identify the top and bottom scorers.\n\n    Args:\n        grades: A list of dictionaries, where each dictionary must contain \n                 'name' (str) and 'score' (int or float) keys.\n\n    Returns:\n        A dictionary summarizing the results with 'avg_score', 'top_student', \n        and 'bottom_student'. Returns None if the input list is empty.\n    \"\"\"\n    if not grades:\n        return None\n\n    total_score = 0\n    num_students = len(grades)\n    \n    # Initialize tracking variables for min/max\n    top_student_name: Optional[str] = None\n    max_score = -float('inf')\n    \n    bottom_student_name: Optional[str] = None\n    min_score = float('inf')\n\n    for grade in grades:\n        score = grade.get('score')\n        name = grade.get('name')\n\n        if score is None or name is None:\n            # Skip malformed entries, or raise an error depending on desired strictness\n            continue \n\n        # 1. Calculate total score for average\n        total_score += score\n\n        # 2. Find highest scorer\n        if score > max_score:\n            max_score = score\n            top_student_name = name\n\n        # 3. Find lowest scorer\n        if score < min_score:\n            min_score = score\n            bottom_student_name = name\n\n    # Calculate the final average\n    average_score = total_score / num_students\n\n    # Return the summary dictionary\n    summary = {\n        \"avg_score\": round(average_score, 2),\n        \"top_student\": top_student_name,\n        \"bottom_student\": bottom_student_name\n    }\n    \n    return summary\n\n# --- Test Example ---\n\nif __name__ == \"__main__\":\n    # Example Data\n    student_grades = [\n        {'name': 'Alice', 'score': 88},\n        {'name': 'Bob', 'score': 75},\n        {'name': 'Charlie', 'score': 92},\n        {'name': 'David', 'score': 60},\n        {'name': 'Eve', 'score': 88}  # Test case for a tie in the top score\n    ]\n\n    print(\"--- Processing Grades ---\")\n    result = process_grades(student_grades)\n\n    if result:\n        print(\"\\nGrade Summary:\")\n        print(f\"Average Score: {result['avg_score']}\")\n        print(f\"Top Scorer: {result['top_student']}\")\n        print(f\"Bottom Scorer: {result['bottom_student']}\")\n    else:\n        print(\"No grades were processed (Input list was empty).\")\n\n    print(\"\\n--- Testing Edge Case (Empty List) ---\")\n    empty_result = process_grades([])\n    print(f\"Result for empty list: {empty_result}\")\n```",
+   "reasoning_chars": 2528,
+   "tokens": 1444,
+   "prompt_tokens": 100,
+   "chars": 2754,
+   "wall_s": 37.1,
+   "gen_tps": 38.96,
+   "quality_score": 10.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": true
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "The tempest roars against the granite stone.\nThe wild sea breaks upon the jagged reef.\nHe watches shadows dance in furious spray.\nHis lonely vigil keeps the darkness far.\nThe lamp burns bright against the ocean's rage.\nHe holds his post until the storm has passed.",
+   "reasoning_chars": 2646,
+   "tokens": 859,
+   "prompt_tokens": 83,
+   "chars": 264,
+   "wall_s": 24.7,
+   "gen_tps": 34.72,
+   "quality_score": 10.0,
+   "quality_checks": {
+    "six_lines": true,
+    "no_preamble": true,
+    "ends_punctuated": true,
+    "imagery_hits": 5,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "draft-mtp",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 01:14:08"
+}

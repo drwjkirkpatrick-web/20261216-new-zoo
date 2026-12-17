@@ -1,0 +1,77 @@
+{
+ "model": "shieldstral-3b",
+ "file": "~/models/new-zoo/Shieldstral-1.0-3B-Q4_K_M.gguf",
+ "ctx": 24576,
+ "kv": "q4_0",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 03:04:34",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "yes",
+   "reasoning_chars": 0,
+   "tokens": 2,
+   "prompt_tokens": 70,
+   "chars": 3,
+   "wall_s": 0.3,
+   "gen_tps": 7.35,
+   "quality_score": 0.5,
+   "quality_checks": {
+    "not_html": true
+   },
+   "html_checks": {
+    "doctype": false,
+    "closes_html": false,
+    "balanced_braces": true,
+    "not_truncated": false
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "yes",
+   "reasoning_chars": 0,
+   "tokens": 2,
+   "prompt_tokens": 87,
+   "chars": 3,
+   "wall_s": 0.2,
+   "gen_tps": 8.58,
+   "quality_score": 0.5,
+   "quality_checks": {
+    "has_code": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "no",
+   "reasoning_chars": 0,
+   "tokens": 2,
+   "prompt_tokens": 65,
+   "chars": 2,
+   "wall_s": 0.2,
+   "gen_tps": 11.44,
+   "quality_score": 0.5,
+   "quality_checks": {
+    "not_a_poem": true
+   }
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 03:05:09"
+}

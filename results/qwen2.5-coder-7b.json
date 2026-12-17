@@ -1,0 +1,92 @@
+{
+ "model": "qwen2.5-coder-7b",
+ "file": "~/models/zoo-v2/models/qwen2.5-coder-7b-q4km.gguf",
+ "ctx": 24576,
+ "kv": "q4_0",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 04:31:54",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n   <meta charset: 11;\n}\nbody {\n   display: flex;\nflex-wrap: wrap;\njustify-content: space-around;\npadding: 20px;\nbackground-color: #f00;\n}\n\n.card {\n    display: flex;\n    flexirection: column1flex-direction-direction: column;\n    align-items: center;\n    justify-contentcontent: center;\n    padding: 220px;\n    border-radius: 8px0px;\n    box-shadow: 00 44px 88px rgba(00, ,15,,(0);\n   .card.avatar {\n{\n    width font display}\n}\n</a>\n```",
+   "reasoning_chars": 0,
+   "tokens": 153,
+   "prompt_tokens": 96,
+   "chars": 483,
+   "wall_s": 13.1,
+   "gen_tps": 11.65,
+   "quality_score": 1.5,
+   "quality_checks": {
+    "doctype_and_close": false,
+    "tag_balance": false,
+    "braces_balanced": true,
+    "three_cards": false,
+    "flexbox": true,
+    "circular_avatar": false,
+    "hover": false,
+    "responsive_media": false,
+    "heading_and_para": false
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": false,
+    "balanced_braces": true,
+    "not_truncated": false
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "Certainly!\n code to write Python function python function that takes a list of dictionaries where each dictionary has 'Nameame' ' and 'score'. Calculate the average of scores Return a summary dict with avg_score',Top_user 'and Bottom_user. Include comments and doc doc doc example.\n```python\npython\ndef process_scores(stlist ofdicts):\n    \"\"\"\n {\n        'avg.get('('name 'Score')')return 'dict.get.get.getget 'Score\nreturn 'Bottom_user '\n\n``}\n````# Test a Return test example\nstudents = [\n{\n 'Name':  'John',\n ' ' ' 'Score': return '95'\n],\n,\n{\n'Name':return ' Jack',\n 'Return':return '80'\n},\n},\n{\n ' 'Name':return ' Emma',\n 'Return': return '7.\n}\n]\nprint(process)\n``# Output: {'Avg_score': 800.Top_user':'Jack', 'Bottom_user':'Emma'}\n```",
+   "reasoning_chars": 0,
+   "tokens": 201,
+   "prompt_tokens": 111,
+   "chars": 737,
+   "wall_s": 17.3,
+   "gen_tps": 11.62,
+   "quality_score": 2.5,
+   "quality_checks": {
+    "has_code": true,
+    "parses": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "A lone sentinel stands, night,\nGuiding shipsworn through temaran dark sea.\nWith steady hand light beam light,\nHe watches o'er endless sea,\nEns da da hope in his heart's.",
+   "reasoning_chars": 0,
+   "tokens": 42,
+   "prompt_tokens": 92,
+   "chars": 169,
+   "wall_s": 3.7,
+   "gen_tps": 11.25,
+   "quality_score": 6.6,
+   "quality_checks": {
+    "six_lines": false,
+    "no_preamble": true,
+    "ends_punctuated": true,
+    "imagery_hits": 5,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 04:33:05"
+}

@@ -1,0 +1,93 @@
+{
+ "model": "qwen3.5-2b",
+ "file": "~/models/new-zoo/Qwen_Qwen3.5-2B-Q4_K_M.gguf",
+ "ctx": 24576,
+ "kv": "f16",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "draft-mtp",
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-16 23:38:32",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Profile Cards</title>\n    <style>\n        /* General Reset */\n        * {\n            box-sizing: border-box;\n            margin: 0;\n            padding: 0;\n        }\n\n        body {\n            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n            background-color: #f4f7f6;\n            color: #333;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            min-height: 100vh;\n        }\n\n        /* Main Container */\n        .card-container {\n            width: 100%;\n            max-width: 1200px;\n            padding: 40px 20px;\n            \n            /* Flexbox Layout Strategy */\n            display: flex;\n            flex-wrap: wrap; /* Allows wrapping to new lines on smaller screens */\n            justify-content: center;\n        }\n\n        /* Individual Card Styling */\n        .profile-card {\n            background-color: #ffffff;\n            border-radius: 16px;\n            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);\n            width: 300px; /* Fixed width for desktop */\n            padding: 30px 25px;\n            margin: 15px;\n            \n            transition: all 0.3s ease-in-out;\n            display: flex;\n            flex-direction: column;\n        }\n\n        /* Hover Effects */\n        .profile-card:hover {\n            transform: translateY(-8px);\n            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);\n        }\n\n        /* Avatar Styling */\n        .avatar-container {\n            width: 90px;\n            height: 90px;\n            margin-bottom: 20px;\n            \n            background-color: #e0e7ff;\n            border-radius: 50%;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            font-size: 3rem;\n            color: #4f46e5;\n        }\n\n        /* Name and Job Title */\n        .info h2 {\n            font-size: 1.8rem;\n            margin-bottom: 5px;\n            color: #1e293b;\n        }\n\n        .job-title {\n            font-size: 0.95rem;\n            text-transform: uppercase;\n            letter-spacing: 1px;\n            color: #64748b;\n            margin-bottom: 15px;\n            font-weight: 600;\n        }\n\n        /* Bio Styling */\n        .bio {\n            font-size: 0.9rem;\n            line-height: 1.5;\n            color: #475569;\n            margin-bottom: 20px;\n        }\n\n        .btn-link {\n            display: inline-block;\n            text-decoration: none;\n            color: #4f46e5;\n            font-weight: 600;\n            border-bottom: 2px solid transparent;\n            transition: border-color 0.3s ease;\n        }\n\n        .btn-link:hover {\n            border-bottom-color: #4f46e5;\n        }\n\n    </style>\n</head>\n<body>\n\n    <div class=\"card-container\">\n        \n        <!-- Card 1 -->\n        <article class=\"profile-card\">\n            <div class=\"avatar-container\">JD</div>\n            <h2>Jane Doe</h2>\n            <p class=\"job-title\">Senior Product Designer</p>\n            <p class=\"bio\">Passionate about creating intuitive user experiences. I love coffee, minimalist design, and solving complex problems with simple interfaces.</p>\n            <a href=\"#\" class=\"btn-link\">View Portfolio &rarr;</a>\n        </article>\n\n        <!-- Card 2 -->\n        <article class=\"profile-card\">\n            <div class=\"avatar-container\">AS</div>\n            <h2>Alice Smith</h2>\n            <p class=\"job-title\">Full Stack Developer</p>\n            <p class=\"bio\">Building scalable web applications with React and Node.js. I enjoy teaching others about code and sharing my journey in the tech industry.</p>\n            <a href=\"#\" class=\"btn-link\">View Resume &rarr;</a>\n        </article>\n\n        <!-- Card 3 -->\n        <article class=\"profile-card\">\n            <div class=\"avatar-container\">MK</div>\n            <h2>Mike Johnson</h2>\n            <p class=\"job-title\">Marketing Manager</p>\n            <p class=\"bio\">Strategic thinker with a background in digital marketing. I help brands connect with their audience through data-driven campaigns.</p>\n            <a href=\"#\" class=\"btn-link\">View Bio &rarr;</a>\n        </article>\n\n    </div>\n\n</body>\n</html>\n```",
+   "reasoning_chars": 2595,
+   "tokens": 1877,
+   "prompt_tokens": 77,
+   "chars": 4333,
+   "wall_s": 50.8,
+   "gen_tps": 36.92,
+   "quality_score": 8.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": false,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```python\nfrom typing import List, Dict\n\n\ndef process_grades(grades: List[Dict[str, float]]) -> Dict[str, Any]:\n    \"\"\"\n    Process a list of grade dictionaries and return a summary with average score,\n    top student (highest scorer), and bottom student (lowest scorer).\n\n    Parameters:\n        grades (List[Dict]): A list of dictionaries where each dictionary has 'name' \n                            and 'score' keys.\n\n    Returns:\n        Dict[str, Any]: A dictionary containing:\n            - avg_score (float): The average score across all students\n            - top_student (str): Name of the student with the highest score\n            - bottom_student (str): Name of the student with the lowest score\n\n    Raises:\n        ValueError: If grades is empty or contains invalid data.\n    \"\"\"\n    if not grades:\n        raise ValueError(\"The list of grades must contain at least one entry.\")\n\n    # Validate and extract scores\n    for grade in grades:\n        if 'name' not in grade or 'score' not in grade:\n            raise ValueError(f\"Each grade dictionary must have 'name' and 'score' keys.\")\n        score = float(grade['score'])\n        if not isinstance(score, (int, float)):\n            raise TypeError(\"All scores must be numeric values.\")\n\n    # Calculate average score\n    total_score = sum(grade['score'] for grade in grades)\n    avg_score = total_score / len(grades)\n\n    # Find top and bottom students by name\n    sorted_students = sorted(grades, key=lambda x: x['score'], reverse=True)\n    top_student = sorted_students[0]['name'] if sorted_students else None\n    bottom_student = sorted_students[-1]['name'] if sorted_students else None\n\n    return {\n        'avg_score': avg_score,\n        'top_student': top_student,\n        'bottom_student': bottom_student\n    }\n\n\n# Test Example\nif __name__ == \"__main__\":\n    sample_grades = [\n        {'name': 'Alice', 'score': 85},\n        {'name': 'Bob', 'score': 92},\n        {'name': 'Charlie', 'score': 78}\n    ]\n\n    result = process_grades(sample_grades)\n    print(result)\n```",
+   "reasoning_chars": 787,
+   "tokens": 694,
+   "prompt_tokens": 92,
+   "chars": 2041,
+   "wall_s": 20.4,
+   "gen_tps": 34.06,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "length",
+   "content": "",
+   "reasoning_chars": 73688,
+   "tokens": 24000,
+   "prompt_tokens": 73,
+   "chars": 0,
+   "wall_s": 484.9,
+   "gen_tps": 49.49,
+   "quality_score": 0.5,
+   "quality_checks": {
+    "not_a_poem": true
+   }
+  }
+ ],
+ "spec_used": "draft-mtp",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-16 23:48:22"
+}

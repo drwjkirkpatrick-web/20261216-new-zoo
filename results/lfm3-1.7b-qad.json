@@ -1,0 +1,98 @@
+{
+ "model": "lfm3-1.7b-qad",
+ "file": "~/models/new-zoo/LFM3-1.7B-QAD-Q4_0.gguf",
+ "ctx": 24576,
+ "kv": "f16",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 02:23:20",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Profile Cards</title>\n<style>\n  * { box-sizing: border-box; margin: 0; padding: 0; }\n  body {\n    font-family: Arial, Helvetica, sans-serif;\n    background-color: #f4f7f6;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    min-height: 100vh;\n    padding: 20px;\n  }\n  \n  .profile-cards {\n    display: flex;\n    gap: 30px;\n  }\n\n  @media (max-width: 600px) {\n    .profile-cards {\n      flex-direction: column;\n      align-items: center;\n    }\n    .card {\n      margin-bottom: 25px;\n    }\n  }\n\n  .card {\n    background: #fff;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 2px 5px rgba(0,0,0,0.1);\n    text-align: center;\n    flex: 1; /* equal width on desktop */\n  }\n\n  .avatar {\n    width: 100px;\n    height: 100px;\n    border-radius: 50%;\n    background-color: #4a90e2;\n    margin-bottom: 10px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    font-size: 40px;\n  }\n\n  .name {\n    font-size: 1.2em;\n    color: #333;\n    margin: 5px 0 0;\n  }\n\n  .job-title {\n    font-size: 0.9em;\n    color: #666;\n    margin: 5px 0 0;\n  }\n\n  .bio {\n    font-size: 0.95em;\n    line-height: 1.4;\n    margin: 0;\n  }\n\n  /* Hover effect */\n  .card:hover {\n    transform: translateY(-5px);\n    box-shadow: 0 8px 20px rgba(0,0,0,0.2);\n  }\n</style>\n</head>\n<body>\n\n<div class=\"profile-cards\">\n  <div class=\"card\">\n    <div class=\"avatar\">A</div>\n    <div class=\"name\">Alice Johnson</div>\n    <div class=\"job-title\">Software Engineer</div>\n    <div class=\"bio\">Passionate about clean code and innovative solutions. Looking for a challenge at this company.</div>\n  </div>\n  <div class=\"card\">\n    <div class=\"avatar\">B</div>\n    <div class=\"name\">Bob Smith</div>\n    <div class=\"job-title\">Product Manager</div>\n    <div class=\"bio\">Experienced in leading cross-functional teams and driving product strategy. Seeking to grow in a dynamic environment.</div>\n  </div>\n  <div class=\"card\">\n    <div class=\"avatar\">C</div>\n    <div class=\"name\">Carol Williams</div>\n    <div class=\"job-title\">Designer</div>\n    <div class=\"bio\">Creative mind with a focus on user experience and visual design. Eager to collaborate on brand projects.</div>\n  </div>\n</div>\n\n</body>\n</html>\n```",
+   "reasoning_chars": 19890,
+   "tokens": 6208,
+   "prompt_tokens": 79,
+   "chars": 2288,
+   "wall_s": 102.9,
+   "gen_tps": 60.34,
+   "quality_score": 8.5,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": false
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "**Solution**\n\n```python\nfrom typing import List, Dict, Any\n\ndef process_grades(grades: List[Dict[str, Any]]) -> Dict[str, Any]:\n    \"\"\"\n    Process a list of grade dictionaries.\n\n    Parameters:\n        grades: A list of dictionaries. Each dictionary must contain the keys\n                 'name' (str) and 'score' (numeric). Example entry:\n                    {'name': 'Alice', 'score': 85}\n\n    Returns:\n        A dictionary with three keys:\n            - 'avg_score': float, the average of all scores in *grades*.\n            - 'top_student': str, name of the student who has the highest score.\n            - 'bottom_student': str, name of the student who has the lowest score.\n\n    If *grades* is empty, returns a dictionary with avg_score 0.0 and both names as None.\n    \"\"\"\n    # Handle the edge case of an empty list\n    if not grades:\n        return {\n            'avg_score': 0.0,\n            'top_student': None,\n            'bottom_student': None\n        }\n\n    # Calculate average score\n    total = sum(grade['score'] for grade in grades)\n    avg_score = total / len(grades)\n\n    # Find the student with the highest and lowest scores\n    top_student = max(grades, key=lambda d: d['score'])['name']\n    bottom_student = min(grades, key=lambda d: d['score'])['name']\n\n    return {\n        'avg_score': avg_score,\n        'top_student': top_student,\n        'bottom_student': bottom_student\n    }\n\n\n# ----------------------------------------------------------------------\n# Test example\nif __name__ == \"__main__\":\n    sample_grades = [\n        {'name': 'Alice',   'score': 85},\n        {'name': 'Bob',     'score': 90},\n        {'name': 'Charlie', 'score': 78},\n        {'name': 'Diana',   'score': 92}\n    ]\n\n    result = process_grades(sample_grades)\n    print(result)  # Expected output: {'avg_score': 86.25, 'top_student': 'Diana', 'bottom_student': 'Charlie'}\n```\n\n**Explanation**\n\n1. **Average score** \u2013 We sum all `score` values and divide by the number of entries (`len(grades)`).  \n2. **Top / Bottom student** \u2013 Using Python\u2019s built\u2011in `max`/`min` with a custom key (`d['score']`) gives us the dictionary whose `'score'` is highest or lowest; we then extract its `'name'`.  \n3. The function returns a plain dictionary containing exactly the three requested keys: `avg_score`, `top_student`, and `bottom_student`.  \n\nThe test block demonstrates typical usage with four sample records and prints the resulting summary.",
+   "reasoning_chars": 6509,
+   "tokens": 2336,
+   "prompt_tokens": 96,
+   "chars": 2434,
+   "wall_s": 51.0,
+   "gen_tps": 45.78,
+   "quality_score": 10.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": true
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "He stands by sea as gales roar loud now still  \nDark clouds rise high up the sea now still today  \nHe sees the light in fog and rain now still  \nThe keeper watches waves when thunder roars  \nHe lifts his gaze at dark clouds that rage now  \nThe light shines bright while stormy winds howl loud",
+   "reasoning_chars": 65576,
+   "tokens": 19784,
+   "prompt_tokens": 71,
+   "chars": 292,
+   "wall_s": 481.6,
+   "gen_tps": 41.08,
+   "quality_score": 8.5,
+   "quality_checks": {
+    "six_lines": true,
+    "no_preamble": true,
+    "ends_punctuated": false,
+    "imagery_hits": 9,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 02:34:26"
+}

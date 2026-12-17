@@ -1,0 +1,98 @@
+{
+ "model": "phi4-mini",
+ "file": "~/models/new-zoo/Phi-4-mini-instruct.Q4_K_M.gguf",
+ "ctx": 16384,
+ "kv": "q4_0",
+ "max_tokens": 15700,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 00:31:22",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 15700,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Profile Cards</title>\n<style>\n  body {\n    margin: 0;\n    padding: 20px;\n    display: flex;\n    justify-content: center;\n    align-items: start;\n    min-height: 100vh;\n    background-color: #f4f4f4;\n    font-family: Arial, sans-serif;\n  }\n  \n  .profile-card {\n    margin: 10px;\n    padding: 20px;\n    border-radius: 15px;\n    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);\n    transition: transform 0.3s ease-in-out;\n  }\n  \n  .profile-card:hover {\n    transform: translateY(-10px);\n  }\n\n  .avatar {\n    width: 100px;\n    height: 100px;\n    border-radius: 50%;\n    background-color: #eaeaea; /* Placeholder for avatar */\n  }\n  \n  .name, .job-title, .bio {\n    margin-top: 15px;\n  }\n  \n  @media (max-width: 600px) {\n    body {\n      flex-direction: column;\n    }\n\n    .profile-card {\n      width: auto;\n      max-width: none; /* Allow cards to grow in mobile view */\n    }\n  }\n</style>\n</head>\n<body>\n\n<div class=\"profile-cards\">\n  <div class=\"profile-card\" id=\"card1\">\n    <img src=\"https://via.placeholder.com/100.png?text=Avatar+John&font=Arial\" alt=\"Profile Card 1 Avatar\" class=\"avatar\">\n    <h2 class=\"name\">John Doe</h2>\n    <p class=\"job-title\">Software Engineer</p>\n    <p class=\"bio\">Passionate coder with a knack for solving complex problems.</p>\n  </div>\n\n  <div class=\"profile-card\" id=\"card2\">\n    <img src=\"https://via.placeholder.com/100.png?text=Avatar+Jane&font=Arial\" alt=\"Profile Card 2 Avatar\" class=\"avatar\">\n    <h2 class=\"name\">Jane Smith</h2>\n    <p class=\"job-title\">Graphic Designer</p>\n    <p class=\"bio\">Creative mind with a love for visual storytelling.</p>\n  </div>\n\n  <div class=\"profile-card\" id=\"card3\">\n    <img src=\"https://via.placeholder.com/100.png?text=Avatar+Dave&font=Arial\" alt=\"Profile Card 3 Avatar\" class=\"avatar\">\n    <h2 class=\"name\">Dave Wilson</h2>\n    <p class=\"job-title\">Project Manager</p>\n    <p class=\"bio\">Experienced in leading teams to success.</p>\n  </div>\n\n</div>\n\n</body>\n</html>\n```",
+   "reasoning_chars": 0,
+   "tokens": 636,
+   "prompt_tokens": 70,
+   "chars": 2087,
+   "wall_s": 29.3,
+   "gen_tps": 21.71,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 15700,
+   "finish_reason": "stop",
+   "content": "Certainly! Below is an implementation of `process_grades` function as per your requirements:\n\n```python\nfrom typing import List, Dict\n\ndef process_grades(grades: List[Dict[str, int]]) -> Dict[str, any]:\n    \"\"\"\n    Processes the list of student grades to calculate average score and identify top and bottom students.\n\n    Parameters:\n    - grades (List[Dict[str, int]]): A list where each element is a dictionary with 'name' as key for student's name\n                         and value being their respective scores. \n\n    Returns:\n    Dict: Summary containing the following keys -\n        avg_score : Average score of all student(s).\n        top_student : Name of the highest scoring student.\n        bottom_student : Name of the lowest scoring student.\n\n    Example usage:\n\n    >>> grades = [{'name': 'Alice', 'score': 90}, {'name': 'Bob', 'score': 80}, {'name': 'Charlie', 'score': 95}]\n    >>> process_grades(grades)\n    {\n        \"avg_score\": 88.33333333333333,\n        \"top_student\": \"Charlie\",\n        \"bottom_student\": \"Bob\"\n    }\n    \"\"\"\n    \n    if not grades:\n        return {\"avg_score\": None, \"top_student\": None, \"bottom_student\": None}\n\n    total_scores = sum(item['score'] for item in grades)\n    avg_score = round(total_scores / len(grades), 2)\n\n    top_student = max(grades, key=lambda x: x['score'])[\"name\"]\n    bottom_student = min(grades, key=lambda x: x['score'])[\"name\"]\n\n    return {\n        \"avg_score\": avg_score,\n        \"top_student\": top_student,\n        \"bottom_student\": bottom_student\n    }\n\n# Test example:\nif __name__ == \"__main__\":\n    grades_example = [{'name': 'Alice', 'score': 90}, {'name': 'Bob', 'score': 80}, {'name': 'Charlie', 'score': 95}]\n    print(process_grades(grades_example))\n```\n\nThis function takes a list of dictionaries where each dictionary contains the name and score for students. It calculates:\n- The average (`avg_score`) by summing up all scores divided by their count.\n- Identifies `top_student` as having the highest score using max with key argument set to lambda x: x['score'] which returns only student names based on scoring criteria (highest).\n- Finds out who is considered a `bottom_student`, similarly, but this time it uses min.\n\nThe function then constructs and returns a summary dictionary containing these calculated values. The test example provided at the bottom demonstrates how you can use this function with an input list of dictionaries representing students' names along with their scores to get insights like average score as well as top and lowest scoring student(s).",
+   "reasoning_chars": 0,
+   "tokens": 584,
+   "prompt_tokens": 85,
+   "chars": 2550,
+   "wall_s": 26.2,
+   "gen_tps": 22.33,
+   "quality_score": 10.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": true
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 15700,
+   "finish_reason": "stop",
+   "content": "Upon this rock, he stands alone and watches night,\n\nThe waves crash fierce as thunder's roar resounds.\n\nHis heart beats strong against storm\u2019s relentless might;\n\nA beacon bright in tempestuous fights.\n\nThrough lightning flashes stark his vigil keeps\u2014\n\nAgainst dark tides that threaten to sweep him off shore.\n\nIn solitude with the sea so vast.",
+   "reasoning_chars": 0,
+   "tokens": 68,
+   "prompt_tokens": 64,
+   "chars": 343,
+   "wall_s": 3.1,
+   "gen_tps": 21.68,
+   "quality_score": 8.0,
+   "quality_checks": {
+    "six_lines": false,
+    "no_preamble": true,
+    "ends_punctuated": true,
+    "imagery_hits": 9,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 16384,
+ "ended": "2026-12-17 00:32:55"
+}

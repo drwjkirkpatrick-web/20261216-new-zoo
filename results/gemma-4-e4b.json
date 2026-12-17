@@ -1,0 +1,99 @@
+{
+ "model": "gemma-4-e4b",
+ "file": "~/models/zoo-v2/models/gemma-4-e4b-qat-q40.gguf",
+ "ctx": 24576,
+ "kv": "f16",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "draft-mtp",
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 01:29:21",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Profile Cards</title>\n    <style>\n        /* Global Reset and Body Styling */\n        body {\n            font-family: 'Arial', sans-serif;\n            background-color: #f4f7f6;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            min-height: 100vh;\n            margin: 0;\n            padding: 20px;\n        }\n\n        /* Container for the cards (Flexbox implementation) */\n        .card-container {\n            display: flex;\n            flex-wrap: wrap; /* Allows wrapping if screen is too narrow, though media query handles stacking */\n            gap: 30px;\n            justify-content: center;\n            max-width: 1200px;\n        }\n\n        /* Individual Card Styling */\n        .profile-card {\n            background-color: #ffffff;\n            border-radius: 15px;\n            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);\n            padding: 30px;\n            width: 320px; /* Fixed width for desktop view */\n            text-align: center;\n            transition: transform 0.3s ease, box-shadow 0.3s ease;\n        }\n\n        /* Hover Effect */\n        .profile-card:hover {\n            transform: translateY(-10px); /* Lifts the card up */\n            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); /* Deeper shadow on hover */\n        }\n\n        /* Avatar Styling (Circular Placeholder) */\n        .avatar {\n            width: 120px;\n            height: 120px;\n            background-color: #e0e0e0;\n            border-radius: 50%; /* Makes it circular */\n            margin: 0 auto 20px;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            font-size: 48px;\n            color: #777;\n        }\n\n        /* Text Styling */\n        .name {\n            margin: 10px 0 5px;\n            font-size: 1.6em;\n            color: #333;\n        }\n\n        .job-title {\n            margin: 0 0 20px;\n            font-size: 1em;\n            color: #7a9dff; /* A nice accent color */\n            text-transform: uppercase;\n            letter-spacing: 1px;\n        }\n\n        .bio {\n            line-height: 1.6;\n            color: #555;\n            font-size: 0.95em;\n        }\n\n        /* Responsiveness (Mobile View) */\n        @media (max-width: 768px) {\n            body {\n                padding: 10px;\n            }\n            \n            .card-container {\n                flex-direction: column; /* Stacks cards vertically on small screens */\n                align-items: center;\n            }\n\n            .profile-card {\n                width: 90%; /* Takes up most of the screen width on mobile */\n                max-width: 400px;\n            }\n        }\n    </style>\n</head>\n<body>\n\n    <div class=\"card-container\">\n\n        <!-- Card 1 -->\n        <div class=\"profile-card\">\n            <div class=\"avatar\">JD</div>\n            <h2 class=\"name\">Jane Doe</h2>\n            <p class=\"job-title\">Senior Developer</p>\n            <p class=\"bio\">Passionate about building scalable web applications and clean, efficient code. I thrive in collaborative environments.</p>\n        </div>\n\n        <!-- Card 2 -->\n        <div class=\"profile-card\">\n            <div class=\"avatar\">AS</div>\n            <h2 class=\"name\">Alex Smith</h2>\n            <p class=\"job-title\">UX Designer</p>\n            <p class=\"bio\">Focuses on creating intuitive and beautiful user experiences. Dedicated to making technology accessible to everyone.</p>\n        </div>\n\n        <!-- Card 3 -->\n        <div class=\"profile-card\">\n            <div class=\"avatar\">MK</div>\n            <h2 class=\"name\">Michael King</h2>\n            <p class=\"job-title\">Product Manager</p>\n            <p class=\"bio\">Bridging the gap between business needs and technical solutions. I love turning complex ideas into simple, effective products.</p>\n        </div>\n\n    </div>\n\n</body>\n</html>\n```",
+   "reasoning_chars": 1163,
+   "tokens": 1440,
+   "prompt_tokens": 83,
+   "chars": 4024,
+   "wall_s": 48.2,
+   "gen_tps": 29.87,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "This solution provides the requested Python function with type hinting, a detailed docstring, and a runnable test case.\n\n```python\nfrom typing import List, Dict, Any\n\ndef process_grades(grades: List[Dict[str, Any]]) -> Dict[str, Any]:\n    \"\"\"\n    Processes a list of student grade dictionaries to calculate statistics \n    and identify top/bottom performers.\n\n    Args:\n        grades (List[Dict[str, Any]]): A list where each dictionary must contain \n                                      'name' (str) and 'score' (float or int).\n\n    Returns:\n        Dict[str, Any]: A summary dictionary containing the average score, \n                        the name of the top student, and the name of the bottom student.\n                        If the input list is empty, returns default values.\n\n    Example:\n        >>> students = [\n        ...     {'name': 'Alice', 'score': 95},\n        ...     {'name': 'Bob', 'score': 78},\n        ...     {'name': 'Charlie', 'score': 92}\n        ... ]\n        >>> process_grades(students)\n        {'avg_score': 88.33333333333333, 'top_student': 'Alice', 'bottom_student': 'Bob'}\n    \"\"\"\n    if not grades:\n        return {\n            'avg_score': 0.0,\n            'top_student': None,\n            'bottom_student': None\n        }\n\n    # 1) Calculate the average score\n    total_score = sum(grade['score'] for grade in grades)\n    average_score = total_score / len(grades)\n\n    # 2) Find the highest and lowest scorers\n    # We use the 'key' argument to tell max/min to compare based on the 'score' value.\n    top_student = max(grades, key=lambda x: x['score'])\n    bottom_student = min(grades, key=lambda x: x['score'])\n\n    # 3) Return a summary dict (returning just the name for clarity in the summary)\n    return {\n        'avg_score': round(average_score, 2),  # Rounding for cleaner output\n        'top_student': top_student['name'],\n        'bottom_student': bottom_student['name']\n    }\n\n# --- Test Example ---\nif __name__ == \"__main__\":\n    test_grades = [\n        {'name': 'Alice', 'score': 95},\n        {'name': 'Bob', 'score': 78},\n        {'name': 'Charlie', 'score': 92},\n        {'name': 'Diana', 'score': 60}\n    ]\n\n    print(\"--- Running Test Case ---\")\n    summary = process_grades(test_grades)\n    \n    # Expected Average: (95 + 78 + 92 + 60) / 4 = 325 / 4 = 81.25\n    # Expected Top: Alice (95)\n    # Expected Bottom: Diana (60)\n\n    print(f\"Input Grades: {test_grades}\")\n    print(\"\\n--- Summary Results ---\")\n    for key, value in summary.items():\n        print(f\"{key.replace('_', ' ').title()}: {value}\")\n\n    # Test edge case: Empty list\n    empty_summary = process_grades([])\n    print(\"\\n--- Testing Empty List Edge Case ---\")\n    print(f\"Empty Summary: {empty_summary}\")\n```",
+   "reasoning_chars": 918,
+   "tokens": 1022,
+   "prompt_tokens": 100,
+   "chars": 2732,
+   "wall_s": 36.1,
+   "gen_tps": 28.33,
+   "quality_score": 10.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": true
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "The keeper stands and watches from his tower,\nThe angry waves crash hard against the stone.\nHe tends the lamp that cuts across the night,\nA howling wind begins to fiercely blow.\nHe sees the ships that struggle on the sea,\nAnd waits until the morning light appears.",
+   "reasoning_chars": 1752,
+   "tokens": 608,
+   "prompt_tokens": 83,
+   "chars": 264,
+   "wall_s": 23.2,
+   "gen_tps": 26.2,
+   "quality_score": 10.0,
+   "quality_checks": {
+    "six_lines": true,
+    "no_preamble": true,
+    "ends_punctuated": true,
+    "imagery_hits": 8,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "draft-mtp",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 01:31:49"
+}

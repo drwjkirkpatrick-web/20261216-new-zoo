@@ -1,0 +1,98 @@
+{
+ "model": "phi3-3.8b",
+ "file": "~/models/new-zoo/phi3-3.8b.gguf",
+ "ctx": 16384,
+ "kv": "q4_0",
+ "max_tokens": 15700,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 00:29:49",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 15700,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Profile Cards with Flexbox and Hover Effects</title>\n    <style>\n        body { font-family: Arial, sans-serif; }\n        .profile-cards { display: flex; justify-content: center; gap: 20px; padding: 1rem; max-width: 600px; margin: auto; }\n        @media (max-width: 768px) { .profile-cards { flex-direction: column; align-items: center; }\n        body { text-align: left; padding-left: 2rem; }\n        .card { width: 100%; max-width: 300px; margin: auto; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); transition: transform 0.3s ease-in-out; }\n        .card:hover { transform: translateY(-5px); }\n    </style>\n</head>\n<body>\n    <div class=\"profile-cards\">\n        <div class=\"card\" style=\"background-color: #f8f9fa;\">\n            <img src=\"placeholder.jpg\" alt=\"Avatar\" width=\"100px\" height=\"100px\" />\n            <h2>Jane Doe</h2>\n            <p class=\"job\">Software Developer</p>\n            <p class=\"bio\">Experienced software developer with a passion for creating user-friendly applications.</p>\n        </div>\n        <div class=\"card\" style=\"background-color: #f1946F;\">\n            <img src=\"placeholder.jpg\" alt=\"Avatar\" width=\"100px\" height=\"100px\" />\n            <h2>John Smith</h2>\n            <p class=\"job\">Senior Developer with expertise in full-stack JavaScript.</p>\n            <p class=\"bio\">Over 5 years of experience working on large-scale web projects and leading teams.</p>\n        </div>\n        <div class=\"card\" style=\"background-color: #46B886;\">\n            <img src=\"placeholder.jpg\" alt=\"Avatar\" width=\"100px\" height=\"100px\" />\n            <h2>Alex Johnson</h2>\n            <p class=\"job\">Graphic Designer with a flair for UI/UX design.</p>\n            <p class=\"bio\">Specializes in creating visually appealing and user-centric designs.</p>\n        </div>\n    </div>\n</body>\n</html>\n```",
+   "reasoning_chars": 0,
+   "tokens": 646,
+   "prompt_tokens": 80,
+   "chars": 1896,
+   "wall_s": 28.7,
+   "gen_tps": 22.5,
+   "quality_score": 7.5,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": false,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": false,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": false,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 15700,
+   "finish_reason": "stop",
+   "content": "```python\nfrom typing import List, Dict, Any, Tuple\n\ndef process_grades(students: List[Dict[str, Any]]) -> Dict[str, Union[float, str]]:\n    \"\"\"\n    Processes a list of student grades and returns the average score, highest scorer, and lowest scorer.\n\n    Arthyides each dictionary in the input list with 'name' as keys for students and their scores under 'score'. Calculates the average score across all students, \n    identifies the top (highest scoring student) and bottom (lowest scoring student), then returns a summary dict containing these details.\n\n    Parameters:\n    - students (List[Dict[str, Any]): A list of dictionaries with 'name' as keys for each student and their corresponding scores under 'score'.\n\n    Returns:\n    - Dict[str, Union[float, str]: A dictionary containing the average score ('avg_score'), highest scorer (top_student), \n      and lowest scorer (bottom_student) with respective names.\n\n    Example usage:\n    >>> students = [{'name': 'Alice', 'score': 85}, {'name': 'Bob', 'score': 90}, {'name': 'Charlie', 'score': 72}]\n    >>> process_grades(students)\n    {'avg_score': 82.33, 'top_student': 'Bob', 'bottom_student': 'Charlie'}\n    \"\"\"\n    \n    if not students:\n        return {\"error\": \"The input list is empty.\"}\n\n    total_points = sum(student['score'] for student in students)\n    avg_score = total_points / len(students)\n\n    top_student = max(students, key=lambda x:x['score'])['name']\n    bottom_student = min(students, key=lambda x:x['score'])['name']\n\n    return {\n        \"avg_score\": round(total_points / len(students), 2) if students else float('nan'),\n        \"top_student\": top_student,\n        \"bottom_student\": bottom_student\n    }\n\n# Test example:\nif __name__ == \"__main__\":\n    students = [{'name': 'Alice', 'score': 85}, {'name': 'Bob', 'score': 90}, {'name': 'Charlie', 'score': 72}]\n    print(process_grades(students))\n```",
+   "reasoning_chars": 0,
+   "tokens": 576,
+   "prompt_tokens": 101,
+   "chars": 1877,
+   "wall_s": 25.2,
+   "gen_tps": 22.9,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 15700,
+   "finish_reason": "stop",
+   "content": "Beneath the tempest's wrath, I stand firm and tall in my tower high,  \nThe waves crash fierce as fearsome beasts beneath me roar; they cry,   \nMy light cut through darkness like a steadfast knight so bold,    \nGuiding lost ships with hopeful eyes to sky.     \nThrough gusts that howl and wind'thunderous screams I sigh,  \nIn solitude my heart does pound in fear; it lies   \nAs stormy night cloaks the sea\u2019s vast expanse wide.",
+   "reasoning_chars": 0,
+   "tokens": 127,
+   "prompt_tokens": 83,
+   "chars": 425,
+   "wall_s": 4.9,
+   "gen_tps": 25.86,
+   "quality_score": 6.5,
+   "quality_checks": {
+    "six_lines": false,
+    "no_preamble": true,
+    "ends_punctuated": true,
+    "imagery_hits": 7,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 16384,
+ "ended": "2026-12-17 00:31:22"
+}

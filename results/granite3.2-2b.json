@@ -1,0 +1,98 @@
+{
+ "model": "granite3.2-2b",
+ "file": "~/models/new-zoo/granite3.2-2b.gguf",
+ "ctx": 24576,
+ "kv": "f16",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-16 23:48:22",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <style>\n    body {\n      font-family: Arial, sans-serif;\n      margin: 0;\n      padding: 20px;\n    }\n\n    .profile-card {\n      display: flex;\n      align-items: center;\n      border: 1px solid #ddd;\n      border-radius: 5px;\n      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);\n      width: calc(33.33% - 16px); /* Adjust for padding */\n    }\n\n    .profile-card img {\n      width: 50px;\n      height: 50px;\n      border-radius: 50%;\n      object-fit: cover;\n    }\n\n    .profile-card h2,\n    .profile-card p {\n      margin: 0;\n      padding: 10px;\n    }\n\n    .profile-card:hover {\n      transform: scale(1.05);\n      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);\n    }\n\n    @media (max-width: 768px) {\n      .profile-card {\n        width: calc(100%); /* Stack vertically on mobile */\n        margin-bottom: 20px; /* Add bottom spacing for stacking */\n      }\n    }\n  </style>\n</head>\n<body>\n\n<div class=\"container\">\n  <div class=\"profile-card\">\n    <img src=\"https://via.placeholder.com/50\" alt=\"Avatar 1\">\n    <h2>John Doe</h2>\n    <p>Software Engineer</p>\n    <p>Passionate about coding and solving complex problems.</p>\n  </div>\n\n  <div class=\"profile-card\">\n    <img src=\"https://via.placeholder.com/50\" alt=\"Avatar 2\">\n    <h2>Jane Smith</h2>\n    <p>Data Analyst</p>\n    <p>Expert in data interpretation and visualization.</p>\n  </div>\n\n  <div class=\"profile-card\">\n    <img src=\"https://via.placeholder.com/50\" alt=\"Avatar 3\">\n    <h2>Emily Johnson</h2>\n    <p>UX Designer</p>\n    <p>Creates intuitive and delightful user experiences.</p>\n  </div>\n</div>\n\n</body>\n</html>\n```\n\nThis HTML file includes a CSS style block for styling the profile cards. The cards are displayed side by side using flexbox, with each card having an avatar image, name, job title, and short bio. A hover effect is added to the cards when they're moused over. For mobile devices, the cards stack vertically due to media queries in the CSS.",
+   "reasoning_chars": 0,
+   "tokens": 680,
+   "prompt_tokens": 127,
+   "chars": 2060,
+   "wall_s": 23.2,
+   "gen_tps": 29.35,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": false
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```python\nfrom typing import List, Dict, Tuple\n\ndef process_grades(grades: List[Dict[str, float]]) -> Dict[str, float]:\n    \"\"\"\n    This function takes a list of dictionaries representing student grades and returns a summary dictionary containing the average score, \n    the name of the top scorer, and the name of the bottom scorer.\n\n    :param grades: A list of dictionaries where each dict has 'name' (string) and 'score' (float) keys.\n    :return: A dictionary with keys 'avg_score', 'top_student', and 'bottom_student'.\n    \"\"\"\n    if not grades:\n        return {'error': 'Input list is empty'}\n\n    total_scores = [grade['score'] for grade in grades]\n    avg_score = sum(total_scores) / len(total_scores)\n\n    top_student = max(grades, key=lambda x: x['score'])\n    bottom_student = min(grades, key=lambda x: x['score'])\n\n    return {\n        'avg_score': avg_score,\n        'top_student': top_student['name'],\n        'bottom_student': bottom_student['name']\n    }\n\n# Test example\ntest_grades = [\n    {'name': 'Alice', 'score': 85.0},\n    {'name': 'Bob', 'score': 92.5},\n    {'name': 'Charlie', 'score': 78.0},\n    {'name': 'David', 'score': 98.5}\n]\n\nprint(process_grades(test_grades))\n```\n\nThis Python function, `process_grades`, takes a list of dictionaries as input where each dictionary represents a student with keys 'name' and 'score'. It calculates the average score, identifies the top scorer (student with the highest score), and finds the bottom scorer (student with the lowest score). The function returns a summary dictionary containing these three pieces of information:\n\n- `avg_score`: The mean value of all scores.\n- `top_student`: The name of the student with the highest score.\n- `bottom_student`: The name of the student with the lowest score.\n\nThe test example demonstrates how to use this function with a sample list of grades, and it prints out the summary dictionary for verification purposes.",
+   "reasoning_chars": 0,
+   "tokens": 515,
+   "prompt_tokens": 145,
+   "chars": 1922,
+   "wall_s": 17.6,
+   "gen_tps": 29.33,
+   "quality_score": 10.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": true
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "The lighthouse keeper, on his tower's height,\nWatches tempest's fury from afar.\nHis eyes, like lanterns, burn with light,\nAs storm-tossed waves against the bar.\n\nDa-DUM da-DUM da-DUM da-DUM da-DUM\nHe stands, unyielding, in the gale's embrace.\nThe sea, a wild and restless sprite,\nIn his care, he keeps its fury at bay.\n\nDa-DUM da-DUM da-DUM da-DUM da-DUM",
+   "reasoning_chars": 0,
+   "tokens": 137,
+   "prompt_tokens": 135,
+   "chars": 354,
+   "wall_s": 4.7,
+   "gen_tps": 28.92,
+   "quality_score": 6.5,
+   "quality_checks": {
+    "six_lines": false,
+    "no_preamble": true,
+    "ends_punctuated": false,
+    "imagery_hits": 8,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-16 23:49:41"
+}

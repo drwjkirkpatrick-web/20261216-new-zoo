@@ -1,0 +1,92 @@
+{
+ "model": "qwen2.5-3b",
+ "file": "~/models/new-zoo/qwen2.5-3b.gguf",
+ "ctx": 24576,
+ "kv": "q4_0",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-16 23:59:52",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <titlelink href=\"https//www.w3school.com/css\" />\n<title=\" style=\"text-align:center;\">\n    <style>\n        body {fontbackground:#f0f0;padding:1em;margin:0;font-family:\"Helvetica Neue\",sans-serif;}\n}\n        .container {display:flex;flex-direction:row;justify-content:space-between;align-items:center;stretch;max-width:960px;margin:auto;padding:2px;border-bottom:1pxsolid;background:#fff;height:180px;}\n}\n        .card {width:33.%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;}\n}\n        .avatar {border-radius:50%;background:#ccc;width:100px;height:100px;border:2pxsolid#fff;margin-bottom:10em;}\n        .name {font-size:16px;font-weight:bold;color:#33;text-align:center;padding:0 4px;transition:transform:.3s;transition-transform:none;}\n        .job{position:absolute;top-5%;left-50%;width:20px;height:20px;background-image:url(https://via.placeholder.com/2/b/cd/1);background-size:background-repeat:nono-repeat;background-position:center center;transition-transform:.3s;}\n        .title {font-size:16px;font-weight:bold;color:#33;text-align:center;padding:4px 0;}\n        .bioo {font-size:18px;font-style:italic;color:#999;text-align:center;padding:2px 0;}\n    </style>\n</head>\n<body>\n<div class=\"container\">\n    <divclass=\"card\">\n        <divclass>.avatar><imgsrc=\"https://via.placeholder.com/30x30.png></div>\n        <divdiv>.name>John Doe</div>\n        <divdiv>.title>Software Engineer</div>\n        <divdiv>.bio>I am a software engineer with 5 years of experience.</div>\n    </div>\n   <divdiv>.card>\n    <divdiv>.avatar><imgsrc=\"https://via.placeholder.com/30x30\"></div>\n        <divdiv>.name> Jane Doe</div>\n \n        <divdiv>.title>Product Manager</div>\n        <divdiv>.bio>I am a product manager with 5 years of experience.</div>\n    </div>\n  \n\n<divdiv>.card>\n    <divdiv>.avatar><imgsrc=\"https://via.placeholder.com/30x30\"></div>\n>\n    <divdiv>.name>John Smith</div>\n        <divdiv>.title>Data Scientist</div>\n        <divdiv>.bio>I am adat scientist with 5 years of experience.</></div>\n    </div>\n</div>\n</div>\n</body>\n</html>\n```\nThis is the HTML structure for three profile cardscards sideside by. Each card hasa circular avatar, a name, a job title and a short bio.The layout uses are done using flexbox,Hover effects on the cards\nThe page is responsive so cards stack vertically on mobile devices",
+   "reasoning_chars": 0,
+   "tokens": 692,
+   "prompt_tokens": 96,
+   "chars": 2454,
+   "wall_s": 31.9,
+   "gen_tps": 21.71,
+   "quality_score": 3.5,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": false,
+    "braces_balanced": false,
+    "three_cards": false,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": false,
+    "responsive_media": false,
+    "heading_and_para": false
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": false,
+    "not_truncated": false
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "Spacer\n Qwen\n\nHere is a Python function `process_grades` that meets your requirements. It takes a list of dictionaries as input where each dictionary has 'name' and 'score' keys. The function function calculates the average score, finds the highest and lowest scoring scor holder, and returns a summary dictionary dictionary with avg score, top student, and bottom student.\n\n```python\nfrom typing import List, Dict\n\ndef process_grades( (grades: List[Dict[str str]]) -> Dict[str, Union]:\n    # Calculate the average score\n    total_score = 0\n    num_students = len(grades)\n    for grade in grades:\n        total += grade['score]\n \n    avg_avg_score = total_score / num_students\n\n    # Find the highest and lowest scorers\n    top_student = None bottom student = None\n    max_score = -inf\n    min_score = inf\n  # Initialize with infinity values\n    for grade in grades:\n        if grade['score'] > max:\n            max, = grade['score']\n            top student = grade['name'\n        if if grade['score'] < min:\n            min = grade['score']\n            bottom student = grade['name']\n\n    return {\n        'avg_score': avg_score,\n        'top_student': top student,\n        'bottom_student': bottom student\n}\n````` \n\nHere is a test example:\n\n```python\ngrades = [\n    {'name': 'Alice', 'score': : 85},\n},\n    {'name': 'Bob', ' score':  90 },\n    {'name': 'Charlie', ' score':: 75},\n    {'name': 'David', ' score': 60}\n]\n\nprint(process_grades(grades))\n```\n\nThis should output something like:\n\n```python\n{\n'avg_score': 80.0,\n'top student\n",
+   "reasoning_chars": 0,
+   "tokens": 389,
+   "prompt_tokens": 111,
+   "chars": 1536,
+   "wall_s": 17.7,
+   "gen_tps": 22.03,
+   "quality_score": 2.5,
+   "quality_checks": {
+    "has_code": true,
+    "parses": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "Da light atop stone,  \nTides rage wild and deep,  \nNight cloaks in gloom,  \nGuard by keeper stern,  \nBeasts flee to shelter,  \nLighthouse stands un.",
+   "reasoning_chars": 0,
+   "tokens": 41,
+   "prompt_tokens": 92,
+   "chars": 148,
+   "wall_s": 1.9,
+   "gen_tps": 21.16,
+   "quality_score": 7.0,
+   "quality_checks": {
+    "six_lines": true,
+    "no_preamble": true,
+    "ends_punctuated": true,
+    "imagery_hits": 4,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 00:01:17"
+}

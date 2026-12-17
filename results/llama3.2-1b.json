@@ -1,0 +1,98 @@
+{
+ "model": "llama3.2-1b",
+ "file": "~/models/new-zoo/Llama-3.2-1B-Instruct.Q4_K_M.gguf",
+ "ctx": 32768,
+ "kv": "f16",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-16 23:31:00",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Profile Cards</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n    <div class=\"container\">\n        <div class=\"card-container\">\n            <div class=\"card\">\n                <div class=\"avatar\"></div>\n                <h2>John Doe</h2>\n                <p>Software Engineer at Google</p>\n                <p>2020 - Present</p>\n            </div>\n            <div class=\"card\">\n                <div class=\"avatar\"></div>\n                <h2>Jane Smith</h2>\n                <p>Marketing Manager at Amazon</p>\n                <p>2018 - 2021</p>\n            </div>\n            <div class=\"card\">\n                <div class=\"avatar\"></div>\n                <h2>Bob Brown</h2>\n                <p>Product Manager at Microsoft</p>\n                <p>2015 - 2019</p>\n            </div>\n        </div>\n    </div>\n\n    <script src=\"script.js\"></script>\n</body>\n</html>\n```\n\n```css\n/* style.css */\n\n.container {\n    display: flex;\n    justify-content: space-between;\n}\n\n.card-container {\n    width: 300px;\n    margin-right: 20px;\n}\n\n.card {\n    background-color: #f7f7f7;\n    padding: 10px;\n    border-radius: 5px;\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);\n    display: flex;\n    justify-content: space-between;\n}\n\n.card .avatar {\n    width: 50%;\n    height: 40px;\n    border-radius: 50%;\n    margin-right: 10px;\n    background-color: #ccc;\n    cursor: pointer;\n}\n\n.card h2, .card p {\n    font-size: 16px;\n    color: #333;\n}\n\n.card:hover {\n    transform: translateY(-5px);\n}\n```\n\n```javascript\n// script.js\n\nconst cards = document.querySelectorAll('.card');\n\ncards.forEach((card) => {\n    card.addEventListener('mouseover', () => {\n        card.classList.add('hover');\n    });\n\n    card.addEventListener('mouseout', () => {\n        card.classList.remove('hover');\n    });\n});\n```\n\nThis code creates a simple profile card layout with three cards side by side. Each card has an avatar, name, job title, and short bio. The hover effect is applied when the mouse hovers over each card. The layout is responsive and works well on mobile devices.",
+   "reasoning_chars": 0,
+   "tokens": 582,
+   "prompt_tokens": 102,
+   "chars": 2209,
+   "wall_s": 12.2,
+   "gen_tps": 47.64,
+   "quality_score": 8.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": false,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": false
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```python\nfrom typing import List, Dict\n\ndef process_grades(grades: List[Dict[str, int]]) -> Dict[str, float]:\n    \"\"\"\n    This function processes a list of grades, calculates the average score,\n    finds the highest and lowest scorers, and returns a summary dictionary.\n\n    Args:\n        grades (List[Dict[str, int]]): A list of dictionaries containing 'name' and 'score'.\n\n    Returns:\n        Dict[str, float]: A dictionary with avg_score, top_student, and bottom_student.\n    \"\"\"\n\n    # Initialize variables to store the sum of scores, count of students, highest score,\n    # lowest score, and average score\n    total_score = 0\n    student_count = 0\n    highest_score = 0\n    lowest_score = float('inf')  # Initialize with positive infinity\n    avg_score = 0\n\n    # Iterate over each grade in the list\n    for grade in grades:\n        # Add the score to the total\n        total_score += grade['score']\n        \n        # Increment the student count\n        student_count += 1\n        \n        # Update highest and lowest scores if necessary\n        if grade['score'] > highest_score:\n            highest_score = grade['score']\n        if grade['score'] < lowest_score:\n            lowest_score = grade['score']\n\n    # Calculate the average score\n    avg_score = total_score / student_count\n\n    # Create a summary dictionary with the required information\n    summary = {\n        'avg_score': avg_score,\n        'top_student': grades[student_count - 1]['name'],\n        'bottom_student': grades[0]['name']\n    }\n\n    return summary\n\n\n# Test example\ngrades = [\n    {'name': 'Alice', 'score': 90},\n    {'name': 'Bob', 'score': 85},\n    {'name': 'Charlie', 'score': 95},\n    {'name': 'David', 'score': 80}\n]\n\nprint(process_grades(grades))\n```\n\nThis Python function `process_grades` takes a list of dictionaries as input, where each dictionary contains the student's name and score. It calculates the average score by summing all scores and dividing by the number of students.\n\nThe function then finds the highest and lowest scorers by updating these values if necessary. Finally, it returns a summary dictionary containing the average score, top student, and bottom student.\n\nIn the test example, we create a list of dictionaries representing grades for four students. The `process_grades` function is called with this list as input, and the resulting summary dictionary is printed to the console.",
+   "reasoning_chars": 0,
+   "tokens": 541,
+   "prompt_tokens": 117,
+   "chars": 2398,
+   "wall_s": 11.1,
+   "gen_tps": 48.87,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "Through tempests dark, I stand and gaze\nThe waves crash strong upon the shore\nA lighthouse beam cuts through the haze\nAs stormy winds their fury pour\nThe keeper's heart beats with each roar\nAnd darkness falls in endless night",
+   "reasoning_chars": 0,
+   "tokens": 52,
+   "prompt_tokens": 97,
+   "chars": 225,
+   "wall_s": 1.1,
+   "gen_tps": 45.76,
+   "quality_score": 6.5,
+   "quality_checks": {
+    "six_lines": true,
+    "no_preamble": true,
+    "ends_punctuated": false,
+    "imagery_hits": 7,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "ngram-mod",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 32768,
+ "ended": "2026-12-16 23:31:55"
+}

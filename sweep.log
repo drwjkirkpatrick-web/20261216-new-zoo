@@ -1,0 +1,295 @@
+=== [1] gemma3-1b ctx=32768 kv=f16 mt=24000 spec=ngram-mod (free 5013MB) ===
+[gemma3-1b] html_profiles fin=stop tok=548 tps=37.83 q=5.0
+[gemma3-1b] python_code fin=stop tok=608 tps=38.21 q=9.0
+[gemma3-1b] iambic_pentameter fin=stop tok=67 tps=34.1 q=10.0
+[gemma3-1b] model done
+=== [2] llama3.2-1b ctx=32768 kv=f16 mt=24000 spec=ngram-mod (free 5030MB) ===
+[llama3.2-1b] html_profiles fin=stop tok=582 tps=47.64 q=8.0
+[llama3.2-1b] python_code fin=stop tok=541 tps=48.87 q=9.0
+[llama3.2-1b] iambic_pentameter fin=stop tok=52 tps=45.76 q=6.5
+[llama3.2-1b] model done
+=== [3] deepseek-r1-1.5b ctx=24576 kv=f16 mt=24000 spec=ngram-mod (free 5024MB) ===
+[deepseek-r1-1.5b] html_profiles fin=stop tok=1634 tps=34.82 q=9.0
+[deepseek-r1-1.5b] python_code fin=stop tok=1166 tps=34.2 q=7.0
+[deepseek-r1-1.5b] iambic_pentameter fin=length tok=24000 tps=170.69 q=0.5
+[deepseek-r1-1.5b] model done
+=== [4] qwen3-1.7b ctx=24576 kv=f16 mt=24000 spec=ngram-mod (free 5018MB) ===
+[qwen3-1.7b] html_profiles fin=stop tok=1228 tps=34.55 q=9.0
+[qwen3-1.7b] python_code fin=stop tok=2221 tps=38.16 q=8.0
+[qwen3-1.7b] iambic_pentameter fin=stop tok=562 tps=35.27 q=7.5
+[qwen3-1.7b] model done
+=== [5] qwen3.5-2b ctx=24576 kv=f16 mt=24000 spec=draft-mtp (free 5017MB) ===
+[qwen3.5-2b] html_profiles fin=stop tok=1877 tps=36.92 q=8.0
+[qwen3.5-2b] python_code fin=stop tok=694 tps=34.06 q=9.0
+[qwen3.5-2b] iambic_pentameter fin=length tok=24000 tps=49.49 q=0.5
+[qwen3.5-2b] model done
+=== [6] granite3.2-2b ctx=24576 kv=f16 mt=24000 spec=ngram-mod (free 4943MB) ===
+[granite3.2-2b] html_profiles fin=stop tok=680 tps=29.35 q=9.0
+[granite3.2-2b] python_code fin=stop tok=515 tps=29.33 q=10.0
+[granite3.2-2b] iambic_pentameter fin=stop tok=137 tps=28.92 q=6.5
+[granite3.2-2b] model done
+=== [7] gemma2-2b ctx=24576 kv=f16 mt=24000 spec=ngram-mod (free 4960MB) ===
+[gemma2-2b] html_profiles fin=stop tok=734 tps=24.36 q=8.0
+[gemma2-2b] python_code fin=stop tok=820 tps=24.49 q=9.0
+[gemma2-2b] iambic_pentameter fin=stop tok=74 tps=24.21 q=10.0
+[gemma2-2b] model done
+=== [8] stablelm-zephyr ctx=4096 kv=f16 mt=3600 spec=ngram-mod (free 4960MB) ===
+[stablelm-zephyr] html_profiles fin=stop tok=802 tps=32.94 q=9.0
+[stablelm-zephyr] python_code fin=stop tok=471 tps=27.98 q=9.0
+[stablelm-zephyr] iambic_pentameter fin=stop tok=68 tps=28.04 q=10.0
+[stablelm-zephyr] model done
+=== [9] lfm2.5-2.6b ctx=24576 kv=f16 mt=24000 spec=ngram-mod (free 4963MB) ===
+[lfm2.5-2.6b] html_profiles fin=stop tok=3121 tps=35.04 q=8.5
+[lfm2.5-2.6b] python_code fin=stop tok=2428 tps=30.97 q=9.0
+[lfm2.5-2.6b] iambic_pentameter fin=stop tok=6136 tps=26.57 q=7.0
+[lfm2.5-2.6b] model done
+=== [10] qwen2.5-3b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4934MB) ===
+[qwen2.5-3b] html_profiles fin=stop tok=692 tps=21.71 q=3.5
+[qwen2.5-3b] python_code fin=stop tok=389 tps=22.03 q=2.5
+[qwen2.5-3b] iambic_pentameter fin=stop tok=41 tps=21.16 q=7.0
+[qwen2.5-3b] model done
+=== [11] qwen2.5-coder-3b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4945MB) ===
+[qwen2.5-coder-3b] html_profiles fin=stop tok=591 tps=21.93 q=5.0
+[qwen2.5-coder-3b] python_code fin=stop tok=6 tps=16.03 q=0.5
+[qwen2.5-coder-3b] iambic_pentameter fin=stop tok=17 tps=19.88 q=0.5
+[qwen2.5-coder-3b] model done
+=== [12] llama3.2-3b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4945MB) ===
+[llama3.2-3b] html_profiles fin=stop tok=347 tps=25.46 q=5.0
+[llama3.2-3b] python_code fin=stop tok=415 tps=22.49 q=9.0
+[llama3.2-3b] iambic_pentameter fin=stop tok=63 tps=22.16 q=9.0
+[llama3.2-3b] model done
+=== [13] llama3.2-3b-new ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4959MB) ===
+[llama3.2-3b-new] html_profiles fin=stop tok=392 tps=26.74 q=5.0
+[llama3.2-3b-new] python_code fin=stop tok=365 tps=22.35 q=8.0
+[llama3.2-3b-new] iambic_pentameter fin=stop tok=56 tps=21.88 q=8.5
+[llama3.2-3b-new] model done
+=== [14] hermes3-3b-q4 ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4960MB) ===
+[skip] hermes3-3b-q4 (already done)
+=== [15] hermes3-3b-q5 ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4960MB) ===
+[hermes3-3b-q5] html_profiles fin=stop tok=536 tps=19.25 q=8.0
+[hermes3-3b-q5] python_code fin=stop tok=407 tps=19.25 q=2.5
+[hermes3-3b-q5] iambic_pentameter fin=stop tok=62 tps=19.11 q=8.0
+[hermes3-3b-q5] model done
+=== [16] granite4-3b ctx=24576 kv=f16 mt=24000 spec=ngram-mod (free 4952MB) ===
+[granite4-3b] html_profiles fin=stop tok=705 tps=24.28 q=8.0
+[granite4-3b] python_code fin=stop tok=366 tps=20.03 q=9.0
+[granite4-3b] iambic_pentameter fin=stop tok=74 tps=19.61 q=9.5
+[granite4-3b] model done
+=== [17] granite4.1-3b ctx=24576 kv=f16 mt=24000 spec=ngram-mod (free 4959MB) ===
+[granite4.1-3b] html_profiles fin=stop tok=497 tps=19.9 q=8.0
+[granite4.1-3b] python_code fin=stop tok=342 tps=19.96 q=10.0
+[granite4.1-3b] iambic_pentameter fin=stop tok=61 tps=19.34 q=10.0
+[granite4.1-3b] model done
+=== [18] granite4.2-3b ctx=24576 kv=f16 mt=24000 spec=ngram-mod (free 4959MB) ===
+[granite4.2-3b] html_profiles fin=stop tok=3103 tps=24.67 q=9.0
+[granite4.2-3b] python_code fin=stop tok=3903 tps=23.69 q=10.0
+[granite4.2-3b] iambic_pentameter fin=stop tok=7132 tps=20.18 q=9.0
+[granite4.2-3b] model done
+=== [19] smollm3 ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4958MB) ===
+[smollm3] html_profiles fin=stop tok=1699 tps=21.97 q=7.5
+[smollm3] python_code fin=stop tok=2261 tps=22.52 q=10.0
+[smollm3] iambic_pentameter fin=length tok=24000 tps=64.04 q=0.5
+[smollm3] model done
+=== [20] phi3-3.8b ctx=16384 kv=q4_0 mt=15700 spec=ngram-mod (free 4889MB) ===
+[phi3-3.8b] html_profiles fin=stop tok=646 tps=22.5 q=7.5
+[phi3-3.8b] python_code fin=stop tok=576 tps=22.9 q=9.0
+[phi3-3.8b] iambic_pentameter fin=stop tok=127 tps=25.86 q=6.5
+[phi3-3.8b] model done
+=== [21] phi4-mini ctx=16384 kv=q4_0 mt=15700 spec=ngram-mod (free 4854MB) ===
+[phi4-mini] html_profiles fin=stop tok=636 tps=21.71 q=9.0
+[phi4-mini] python_code fin=stop tok=584 tps=22.33 q=10.0
+[phi4-mini] iambic_pentameter fin=stop tok=68 tps=21.68 q=8.0
+[phi4-mini] model done
+=== [22] smallthinker-3b ctx=16384 kv=q4_0 mt=15700 spec=ngram-mod (free 4863MB) ===
+[smallthinker-3b] html_profiles fin=stop tok=616 tps=21.8 q=0.5
+[smallthinker-3b] python_code fin=stop tok=2393 tps=20.9 q=2.5
+[smallthinker-3b] iambic_pentameter fin=stop tok=5621 tps=40.28 q=3.0
+[smallthinker-3b] model done
+=== [23] ministral-3b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4874MB) ===
+[ministral-3b] html_profiles fin=stop tok=5736 tps=72.93 q=2.5
+[ministral-3b] python_code fin=stop tok=10209 tps=102.41 q=6.0
+[ministral-3b] iambic_pentameter fin=stop tok=9457 tps=54.41 q=4.5
+[ministral-3b] model done
+=== [24] ministral-3b-reasoning ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4872MB) ===
+[ministral-3b-reasoning] html_profiles fin=stop tok=2563 tps=24.22 q=9.0
+[ministral-3b-reasoning] python_code fin=stop tok=5006 tps=23.77 q=9.0
+[ministral-3b-reasoning] iambic_pentameter fin=length tok=24000 tps=43.04 q=0.5
+[ministral-3b-reasoning] model done
+=== [25] deepseek-r1-7b ctx=24576 kv=q4_0 mt=8192 spec=ngram-mod (free 4875MB) ===
+[deepseek-r1-7b] html_profiles fin=length tok=8192 tps=39.12 q=0.5
+[deepseek-r1-7b] python_code fin=length tok=8192 tps=20.57 q=None
+[deepseek-r1-7b] iambic_pentameter fin=length tok=8192 tps=103.71 q=0.5
+[deepseek-r1-7b] model done
+=== [26] gemma4-e2b ctx=24576 kv=q4_0 mt=24000 spec=draft-mtp (free 4870MB) ===
+[gemma4-e2b] html_profiles fin=stop tok=1669 tps=38.67 q=9.0
+[gemma4-e2b] python_code fin=stop tok=1444 tps=38.96 q=10.0
+[gemma4-e2b] iambic_pentameter fin=stop tok=859 tps=34.72 q=10.0
+[gemma4-e2b] model done
+=== [27] gemma3n-e2b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4865MB) ===
+[gemma3n-e2b] html_profiles fin=stop tok=896 tps=26.39 q=9.0
+[gemma3n-e2b] python_code fin=stop tok=1259 tps=26.21 q=9.0
+[gemma3n-e2b] iambic_pentameter fin=stop tok=65 tps=24.36 q=10.0
+[gemma3n-e2b] model done
+=== [28] granite-3.0-2b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4864MB) ===
+[granite-3.0-2b] html_profiles fin=stop tok=515 tps=27.95 q=8.0
+[granite-3.0-2b] python_code fin=stop tok=475 tps=28.38 q=8.0
+[granite-3.0-2b] iambic_pentameter fin=stop tok=169 tps=28.21 q=8.0
+[granite-3.0-2b] model done
+=== [29] codegemma-2b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4811MB) ===
+[codegemma-2b] html_profiles fin=stop tok=767 tps=67.15 q=0.5
+[codegemma-2b] python_code fin=stop tok=40 tps=27.9 q=2.5
+[codegemma-2b] iambic_pentameter fin=stop tok=48 tps=28.51 q=0.5
+[codegemma-2b] model done
+=== [30] starcoder2-3b ctx=24576 kv=q4_0 mt=8192 spec=ngram-mod (free 4797MB) ===
+[starcoder2-3b] html_profiles fin=length tok=8192 tps=204.47 q=0.5
+[starcoder2-3b] python_code fin=length tok=8192 tps=234.81 q=2.5
+[starcoder2-3b] iambic_pentameter fin=length tok=8192 tps=224.47 q=2.5
+[starcoder2-3b] model done
+=== [31] orca-mini-3b ctx=4096 kv=f16 mt=3600 spec=ngram-mod (free 4869MB) ===
+[orca-mini-3b] html_profiles fin=stop tok=435 tps=6.58 q=4.5
+[orca-mini-3b] python_code fin=stop tok=330 tps=5.86 q=2.5
+[orca-mini-3b] iambic_pentameter fin=stop tok=63 tps=6.59 q=5.0
+[orca-mini-3b] model done
+=== [32] minicpm5-2b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4862MB) ===
+[minicpm5-2b] html_profiles fin=stop tok=1225 tps=28.01 q=9.0
+[minicpm5-2b] python_code fin=stop tok=2167 tps=27.0 q=10.0
+[minicpm5-2b] iambic_pentameter fin=length tok=24000 tps=116.73 q=0.5
+[minicpm5-2b] model done
+=== [33] gemma-4-e4b ctx=24576 kv=f16 mt=24000 spec=draft-mtp (free 4850MB) ===
+[gemma-4-e4b] html_profiles fin=stop tok=1440 tps=29.87 q=9.0
+[gemma-4-e4b] python_code fin=stop tok=1022 tps=28.33 q=10.0
+[gemma-4-e4b] iambic_pentameter fin=stop tok=608 tps=26.2 q=10.0
+[gemma-4-e4b] model done
+=== [34] agents-a1-4b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4923MB) ===
+[agents-a1-4b] html_profiles fin=stop tok=6687 tps=15.33 q=8.5
+[agents-a1-4b] python_code fin=stop tok=1914 tps=15.91 q=9.0
+[agents-a1-4b] iambic_pentameter fin=length tok=24000 tps=27.16 q=0.5
+[agents-a1-4b] model done
+=== [35] aion-2.3b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4885MB) ===
+[aion-2.3b] spec=ngram-mod failed to load -> bare
+[aion-2.3b] spec=bare failed to load -> bare
+[aion-2.3b] LOAD FAILED (all attempts)
+=== [36] neohorse-1-4b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4878MB) ===
+[neohorse-1-4b] html_profiles fin=stop tok=2274 tps=15.87 q=9.0
+[neohorse-1-4b] python_code fin=stop tok=796 tps=15.82 q=9.0
+[neohorse-1-4b] iambic_pentameter fin=capped tok=12940 tps=14.38 q=0.5
+[neohorse-1-4b] model done
+=== [37] botpsy-0.8b ctx=24576 kv=f16 mt=24000 spec=ngram-mod (free 4877MB) ===
+[botpsy-0.8b] html_profiles fin=stop tok=4670 tps=45.24 q=8.0
+[botpsy-0.8b] python_code fin=stop tok=5492 tps=47.23 q=9.0
+[botpsy-0.8b] iambic_pentameter fin=stop tok=8424 tps=44.45 q=7.5
+[botpsy-0.8b] model done
+=== [38] lfm3-1.7b-qad ctx=24576 kv=f16 mt=24000 spec=ngram-mod (free 4868MB) ===
+[lfm3-1.7b-qad] html_profiles fin=stop tok=6208 tps=60.34 q=8.5
+[lfm3-1.7b-qad] python_code fin=stop tok=2336 tps=45.78 q=10.0
+[lfm3-1.7b-qad] iambic_pentameter fin=stop tok=19784 tps=41.08 q=8.5
+[lfm3-1.7b-qad] model done
+=== [39] spark-x2.5-4b ctx=24576 kv=q8_0 mt=24000 spec=ngram-mod (free 4859MB) ===
+[spark-x2.5-4b] html_profiles fin=stop tok=3502 tps=21.19 q=9.0
+[spark-x2.5-4b] python_code fin=stop tok=940 tps=20.21 q=9.0
+[spark-x2.5-4b] iambic_pentameter fin=length tok=24000 tps=37.2 q=0.5
+[spark-x2.5-4b] model done
+=== [40] spark-x2.6-4b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4885MB) ===
+[spark-x2.6-4b] html_profiles fin=stop tok=2584 tps=28.49 q=8.5
+[spark-x2.6-4b] python_code fin=stop tok=2241 tps=22.04 q=10.0
+[spark-x2.6-4b] iambic_pentameter fin=length tok=24000 tps=84.11 q=0.5
+[spark-x2.6-4b] model done
+=== [41] rwkv7-2.9b ctx=24576 kv=f16 mt=8192 spec=ngram-mod (free 4868MB) ===
+[rwkv7-2.9b] html_profiles fin=length tok=8192 tps=240.57 q=0.5
+[rwkv7-2.9b] python_code fin=length tok=8192 tps=258.17 q=2.5
+[rwkv7-2.9b] iambic_pentameter fin=length tok=8192 tps=271.02 q=1.5
+[rwkv7-2.9b] model done
+=== [42] lythri-4b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4878MB) ===
+[lythri-4b] html_profiles fin=stop tok=2262 tps=20.08 q=6.5
+[lythri-4b] python_code fin=stop tok=2572 tps=23.04 q=9.0
+[lythri-4b] iambic_pentameter fin=stop tok=226 tps=20.5 q=4.0
+[lythri-4b] model done
+=== [43] shieldstral-3b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4893MB) ===
+[shieldstral-3b] html_profiles fin=stop tok=2 tps=7.35 q=0.5
+[shieldstral-3b] python_code fin=stop tok=2 tps=8.58 q=0.5
+[shieldstral-3b] iambic_pentameter fin=stop tok=2 tps=11.44 q=0.5
+[shieldstral-3b] model done
+=== [44] vibethinker-3b ctx=24576 kv=q4_0 mt=8192 spec=ngram-mod (free 4892MB) ===
+[vibethinker-3b] html_profiles fin=length tok=8192 tps=145.66 q=0.5
+[vibethinker-3b] python_code fin=length tok=8192 tps=104.45 q=2.5
+[vibethinker-3b] iambic_pentameter fin=length tok=8192 tps=193.47 q=0.5
+[vibethinker-3b] model done
+=== [45] nanbeige-4.2-3b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4894MB) ===
+[nanbeige-4.2-3b] html_profiles fin=stop tok=6402 tps=9.13 q=6.5
+[nanbeige-4.2-3b] python_code fin=stop tok=7423 tps=9.29 q=9.0
+[nanbeige-4.2-3b] iambic_pentameter fin=stop tok=6701 tps=9.11 q=3.5
+[nanbeige-4.2-3b] model done
+=== [46] nemotron-3-nano-4b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4903MB) ===
+[nemotron-3-nano-4b] html_profiles fin=stop tok=897 tps=22.07 q=8.5
+[nemotron-3-nano-4b] python_code fin=stop tok=961 tps=22.31 q=10.0
+[nemotron-3-nano-4b] iambic_pentameter fin=stop tok=5483 tps=22.82 q=8.0
+[nemotron-3-nano-4b] model done
+=== [47] tiny-aya-global ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4870MB) ===
+[tiny-aya-global] html_profiles fin=stop tok=618 tps=19.03 q=9.0
+[tiny-aya-global] python_code fin=stop tok=606 tps=19.1 q=10.0
+[tiny-aya-global] iambic_pentameter fin=stop tok=59 tps=18.36 q=7.5
+[tiny-aya-global] model done
+=== [48] qwen3-4b ctx=16384 kv=q4_0 mt=15700 spec=ngram-mod (free 4847MB) ===
+[qwen3-4b] html_profiles fin=stop tok=2186 tps=16.24 q=9.0
+[qwen3-4b] python_code fin=stop tok=3835 tps=15.41 q=9.0
+[qwen3-4b] iambic_pentameter fin=stop tok=2933 tps=17.98 q=7.0
+[qwen3-4b] model done
+=== [49] qwen3.5-4b ctx=16384 kv=q4_0 mt=15700 spec=draft-mtp (free 4854MB) ===
+[qwen3.5-4b] html_profiles fin=stop tok=2018 tps=23.89 q=8.0
+[qwen3.5-4b] python_code fin=stop tok=1554 tps=25.57 q=9.0
+[qwen3.5-4b] iambic_pentameter fin=length tok=15700 tps=29.14 q=0.5
+[qwen3.5-4b] model done
+=== [50] qwen2.5-7b ctx=24576 kv=q4_0 mt=8192 spec=ngram-mod (free 4874MB) ===
+[qwen2.5-7b] html_profiles fin=length tok=8192 tps=10.44 q=1.5
+[qwen2.5-7b] python_code fin=stop tok=2 tps=5.37 q=0.5
+[qwen2.5-7b] iambic_pentameter fin=length tok=8192 tps=58.07 q=2.5
+[qwen2.5-7b] model done
+=== [51] qwen2.5-coder-7b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4895MB) ===
+[qwen2.5-coder-7b] html_profiles fin=stop tok=153 tps=11.65 q=1.5
+[qwen2.5-coder-7b] python_code fin=stop tok=201 tps=11.62 q=2.5
+[qwen2.5-coder-7b] iambic_pentameter fin=stop tok=42 tps=11.25 q=6.6
+[qwen2.5-coder-7b] model done
+=== [52] mistral-7b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4907MB) ===
+[mistral-7b] html_profiles fin=stop tok=843 tps=13.64 q=9.0
+[mistral-7b] python_code fin=stop tok=501 tps=13.01 q=8.0
+[mistral-7b] iambic_pentameter fin=stop tok=82 tps=12.8 q=9.5
+[mistral-7b] model done
+=== [53] llama-3.1-8b ctx=16384 kv=q4_0 mt=15700 spec=ngram-mod (free 4936MB) ===
+[llama-3.1-8b] html_profiles fin=stop tok=634 tps=12.97 q=9.0
+[llama-3.1-8b] python_code fin=stop tok=460 tps=11.9 q=10.0
+[llama-3.1-8b] iambic_pentameter fin=stop tok=54 tps=11.6 q=6.0
+[llama-3.1-8b] model done
+=== [54] deepseek-r1-distill-llama-8b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4994MB) ===
+[deepseek-r1-distill-llama-8b] html_profiles fin=stop tok=1082 tps=15.42 q=8.5
+[deepseek-r1-distill-llama-8b] python_code fin=stop tok=1064 tps=14.77 q=8.0
+[deepseek-r1-distill-llama-8b] iambic_pentameter fin=length tok=24000 tps=63.52 q=0.5
+[deepseek-r1-distill-llama-8b] model done
+=== [55] llada-moe-7b-a1b ctx=16384 kv=q4_0 mt=15700 spec=ngram-mod (free 4985MB) ===
+[llada-moe-7b-a1b] html_profiles fin=None tok=None tps=None q=None
+[llada-moe-7b-a1b] python_code fin=None tok=None tps=None q=None
+[llada-moe-7b-a1b] iambic_pentameter fin=None tok=None tps=None q=None
+[llada-moe-7b-a1b] model done
+=== [56] granite-4.2-8b ctx=16384 kv=q4_0 mt=15700 spec=ngram-mod (free 4979MB) ===
+[granite-4.2-8b] html_profiles fin=stop tok=3297 tps=11.61 q=9.0
+[granite-4.2-8b] python_code fin=stop tok=2528 tps=9.3 q=2.5
+[granite-4.2-8b] iambic_pentameter fin=capped tok=7436 tps=8.26 q=0.5
+[granite-4.2-8b] model done
+=== [57] qwen3.5-9b ctx=24576 kv=q4_0 mt=8192 spec=draft-mtp (free 4966MB) ===
+[qwen3.5-9b] html_profiles fin=stop tok=2319 tps=17.84 q=9.0
+[qwen3.5-9b] python_code fin=stop tok=735 tps=17.56 q=10.0
+[qwen3.5-9b] iambic_pentameter fin=length tok=8192 tps=18.07 q=0.5
+[qwen3.5-9b] model done
+=== [58] ornith-1.0-9b ctx=24576 kv=q4_0 mt=8192 spec=ngram-mod (free 5103MB) ===
+[ornith-1.0-9b] spec=ngram-mod failed to load -> bare
+[ornith-1.0-9b] spec=bare failed to load -> bare
+[ornith-1.0-9b] LOAD FAILED (all attempts)
+=== [59] ornith-1.5-9b ctx=24576 kv=q4_0 mt=8192 spec=ngram-mod (free 5103MB) ===
+[ornith-1.5-9b] html_profiles fin=stop tok=1223 tps=9.61 q=8.0
+[ornith-1.5-9b] python_code fin=stop tok=2048 tps=11.08 q=9.0
+[ornith-1.5-9b] iambic_pentameter fin=length tok=8192 tps=9.62 q=0.5
+[ornith-1.5-9b] model done
+=== [60] olala-mini-7a1b ctx=16384 kv=q4_0 mt=15700 spec=ngram-mod (free 4923MB) ===
+[olala-mini-7a1b] spec=ngram-mod failed to load -> bare
+[olala-mini-7a1b] spec=bare failed to load -> bare
+[olala-mini-7a1b] LOAD FAILED (all attempts)
+ALL DONE (60 models this invocation)

@@ -1,0 +1,25 @@
+{
+ "model": "olala-mini-7a1b",
+ "file": "~/models/new-zoo/Olala-v1.0-mini-7A1B-q5_k_m.gguf",
+ "ctx": 16384,
+ "kv": "q4_0",
+ "max_tokens": 15700,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "ngram-mod",
+  "bare"
+ ],
+ "started": "2026-12-17 05:44:21",
+ "prompts": [],
+ "error": "server failed to load on all spec attempts",
+ "spec_failures": [
+  {
+   "spec": "ngram-mod",
+   "how": "exited"
+  },
+  {
+   "spec": "bare",
+   "how": "exited"
+  }
+ ]
+}
