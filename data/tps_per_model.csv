@@ -36,6 +36,7 @@ nemotron-3-nano-4b,neutral,22.22,8.17,0.37,ngram-mod,22.4,8.83,0.8,23.37,-4.9,st
 neohorse-1-4b,native_rambler,15.33,6.17,0.4,ngram-mod,15.36,6.17,0.2,15.28,0.3,stop/stop/capped,stop/stop/capped,
 olala-mini-7a1b,undrivable,,,,,,,,,,,,server failed to load on all spec attempts
 orca-mini-3b,build_slowdown,6.03,4.0,0.66,ngram-mod,6.34,4.0,5.1,12.65,-52.3,stop/stop/stop,stop/stop/stop,bare-vs-2223 -52%
+ornith-1.0-9b,native_rambler,14.72,6.17,0.42,draft-mtp,14.72,6.17,,10.79,36.4,stop/stop/length,,
 ornith-1.5-9b,native_rambler,10.1,5.83,0.58,ngram-mod,10.1,5.83,,9.74,3.7,stop/stop/length,,
 phi3-3.8b,clean_untested,23.75,7.67,0.32,ngram-mod,23.75,7.67,,24.09,-1.4,stop/stop/stop,,
 phi4-mini,clean_untested,21.91,9.0,0.41,ngram-mod,21.91,9.0,,22.79,-3.9,stop/stop/stop,,

@@ -1,3 +1,6 @@
 === [1] ornith-1.0-9b ctx=24576 kv=q4_0 mt=8192 spec=draft-mtp (free 4931MB) ===
 [ornith-1.0-9b] html_profiles fin=stop tok=1220 tps=16.68 q=8.0
 [ornith-1.0-9b] python_code fin=stop tok=1157 tps=15.19 q=10.0
+[ornith-1.0-9b] iambic_pentameter fin=length tok=8192 tps=12.28 q=0.5
+[ornith-1.0-9b] model done
+ALL DONE (1 models this invocation)

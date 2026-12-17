@@ -59,6 +59,7 @@ def place_labels(ax, pts, texts, renderer):
     position with least bbox overlap against existing labels + all points."""
     fig = ax.figure
     placed = []
+    placed_boxes = []
     point_xy = [(p[0], p[1]) for p in pts]
     for (x, y), text in zip(pts, texts):
         best, best_bad = None, None
@@ -68,7 +69,7 @@ def place_labels(ax, pts, texts, renderer):
             fig.canvas.draw()
             box = t.get_window_extent(renderer=renderer)
             bad = 0
-            for ob in placed:
+            for ob in placed_boxes:
                 if box.overlaps(ob):
                     bad += box.width * box.height / 1e6
             px0, py0 = ax.transData.transform((x, y))
@@ -88,7 +89,24 @@ def place_labels(ax, pts, texts, renderer):
                 t.remove()
             if best_bad == 0:
                 break
-        placed.append(best.get_window_extent(renderer=renderer))
+        placed.append(best)
+        placed_boxes.append(best.get_window_extent(renderer=renderer))
+    return placed
+
+
+def resolve_overlaps(placed, renderer):
+    """Deterministic pass: for any pair of label bboxes that overlap, nudge
+    the later label downward in 12px steps until clear (max 8 steps)."""
+    boxes = [t.get_window_extent(renderer=renderer) for t in placed]
+    moved = 0
+    for i in range(len(placed)):
+        for _ in range(8):
+            if not any(boxes[i].overlaps(boxes[j]) for j in range(len(placed)) if j != i):
+                break
+            t = placed[i]
+            t.xyann = (t.xyann[0], t.xyann[1] - 12)
+            moved += 1
+            boxes[i] = t.get_window_extent(renderer=renderer)
     return placed
 
 
@@ -120,6 +138,8 @@ def render(rows, out_png, title, subtitle):
     texts = [r['model'] for r in rows if r['model'] in pick]
     renderer = fig.canvas.get_renderer()
     place_labels(ax, pts, texts, renderer)
+    fig.canvas.draw()
+    resolve_overlaps(ax.texts, renderer)
 
     ax.set_xlabel('honest decode speed — bare t/s, llama.cpp e2dd959d (build 3030), no spec', fontsize=11)
     ax.set_ylabel('average programmatic quality (0-10, 3 prompts)', fontsize=11)

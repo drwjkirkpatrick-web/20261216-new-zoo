@@ -13,6 +13,9 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
+DROP_SPEC = {'ngram_induced', 'ngram_unstable', 'native_rambler', 'mtp_native',
+             'new_rambler'}  # spec numbers here only accelerate ramble loops
+
 C_ORIG = '#d0d0d0'
 C_2223 = '#9db8d6'
 C_3030 = '#2e6fb0'
@@ -58,22 +61,27 @@ def render(rows, out_png):
                 r['b22'], height=0.24, color=C_2223, zorder=2)
         y30 = i + 0.135 if r['orig'] is not None else i + 0.15
         ax.barh(y30, r['b30'], height=0.24, color=C_3030, zorder=3)
-        if r['spec'] is not None:
+        show_spec = r['spec'] if (r['spec'] is not None and r['bucket'] not in DROP_SPEC) else None
+        if show_spec is not None:
             ax.plot(r['spec'], y30, marker='D', ms=4.5, mfc=C_SPEC,
                     mec='white', ls='none', zorder=4)
         d = (r['b30'] / r['b22'] - 1) * 100
-        ax.text(max(r['b30'], r['b22'], r['orig'] or 0, r['spec'] or 0) + 0.3, i,
+        ax.text(max(r['b30'], r['b22'], r['orig'] or 0, show_spec or 0) + 0.3, i,
                 '%+.0f%%' % d, va='center', fontsize=7,
                 color='#2e7d32' if d >= 0 else '#b71c1c')
-    xmax = max(max(r['b30'], r['b22'], r['orig'] or 0, r['spec'] or 0) for r in rows) * 1.13
+    xmax = max(max(r['b30'], r['b22'], r['orig'] or 0,
+                   (r['spec'] or 0) if r['bucket'] not in DROP_SPEC else 0) for r in rows) * 1.15
     ax.set_xlim(0, xmax)
     ax.set_xlabel('tokens/sec (avg of 3 prompts)', fontsize=11)
     fig.text(0.15, 0.975, 'llama.cpp build evolution on the Jetson zoo',
              fontsize=13, fontweight='bold', va='top')
     fig.text(0.15, 0.945,
-             'light gray = original batch (build ~1626) · light blue = build 2223 · '
-             'bold blue = build 3030 honest (bare) · ◆ = 3030 with spec decoding',
+             'light gray = original batch (~build 1626) · light blue = build 2223 · '
+             'bold blue = build 3030 honest (bare) · ◆ = real spec-decoding speed',
              fontsize=10, va='top')
+    fig.text(0.06, 0.008,
+             '◆ withheld where spec only accelerates ramble loops (rwkv7, starcoder2, vibethinker, deepseek-r1 family, qwen3.5 poems, …) — those numbers are loop inflation, not speed « data: build_evolution.csv',
+             fontsize=7.5, color='dimgray', va='bottom')
     ax.grid(axis='x', alpha=0.25, zorder=0)
     fig.savefig(out_png)
     print('wrote %s (%d models)' % (out_png, n))

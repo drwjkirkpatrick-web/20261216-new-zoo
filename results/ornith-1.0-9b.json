@@ -66,10 +66,28 @@
     "example_usage": true,
     "runs_correct": true
    }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 8192,
+   "finish_reason": "length",
+   "content": "",
+   "reasoning_chars": 24779,
+   "tokens": 8192,
+   "prompt_tokens": 73,
+   "chars": 0,
+   "wall_s": 667.2,
+   "gen_tps": 12.28,
+   "quality_score": 0.5,
+   "quality_checks": {
+    "not_a_poem": true
+   }
   }
  ],
  "spec_used": "draft-mtp",
  "spec_failures": [],
  "alloc_failures": 0,
- "n_ctx_served": 24576
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 13:06:35"
 }
