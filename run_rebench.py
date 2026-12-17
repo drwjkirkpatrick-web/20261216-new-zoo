@@ -318,6 +318,7 @@ def run_model(entry):
     if not healthy:
         rec['error'] = 'server failed to load on all spec attempts'
         rec['spec_failures'] = spec_fails
+        rec['log_tail'] = open(log_path).read()[-2000:]
         with open(out_path, 'w') as f:
             json.dump(rec, f, indent=1)
         print('[%s] LOAD FAILED (all attempts)' % alias, flush=True)
