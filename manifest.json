@@ -694,10 +694,11 @@
   "max_tokens": 8192,
   "group": "new",
   "spec": {
-   "type": "ngram-mod"
+   "type": "draft-mtp"
   },
   "max_tokens_orig": 24000,
-  "clamp_reason": "rambler: finish=length on >=1 prompt in rebench-418fe97b"
+  "clamp_reason": "rambler: finish=length on >=1 prompt in rebench-418fe97b",
+  "spec_note": "embedded MTP promoted from ngram-mod via llama-gguf nextn probe"
  },
  {
   "alias": "ornith-1.0-9b",
