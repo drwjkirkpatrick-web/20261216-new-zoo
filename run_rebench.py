@@ -37,7 +37,7 @@ import urllib.request
 BASE = os.path.dirname(os.path.abspath(__file__))
 ZOO = os.path.expanduser('~/projects/jetson-model-zoo')
 MANIFEST = os.path.join(BASE, 'manifest.json')
-RESULTS = os.path.join(BASE, 'results')
+RESULTS = os.path.join(BASE, os.environ.get('REBENCH_RESULTS_DIR', 'results'))
 os.makedirs(RESULTS, exist_ok=True)
 SERVER = os.path.expanduser('~/llama.cpp/build/bin/llama-server')
 METRICS = os.path.join(ZOO, 'metrics.jsonl')
@@ -81,7 +81,10 @@ def spec_argv(spec):
 
 
 def spec_attempts(entry):
-    """Fallback chain: manifest spec -> ngram-mod -> bare."""
+    """Fallback chain: manifest spec -> ngram-mod -> bare.
+    REBENCH_SPEC=off forces bare-only (A/B retest path)."""
+    if os.environ.get('REBENCH_SPEC') == 'off':
+        return [None]
     plan = []
     want = entry.get('spec')
     if want:
