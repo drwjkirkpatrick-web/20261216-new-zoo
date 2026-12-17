@@ -54,7 +54,7 @@ Honest t/s = the bare (no-spec) number where the A/B measured it, else the clean
 
 ![Build evolution](output/build_evolution.png)
 
-`data/build_evolution.csv` feeds the evolution chart (original build-1626 batch → 2223 rebench → this cycle, bare). The ◆ markers show where spec decoding pushed beyond the bare bar — read them against the verdict table below, because some diamonds are loop-inflation, not speed.
+`data/build_evolution.csv` feeds the evolution chart (original build-1626 batch → 2223 rebench → this cycle, bare). The ◆ markers show real spec-decoding speeds; diamonds are **withheld where spec only accelerates ramble loops** (loop inflation ≠ speed — the verdict table below names them).
 
 ### what spec decoding actually did (28 models A/B-verified)
 
