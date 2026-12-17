@@ -1,0 +1,4 @@
+rank,model,params,quant,quality,honest_tps,strength
+1,very-long-model-name-widget-2026x,4B eff,QAT Q4_0,9.67,17.06,dummy strength text that wraps to two lines when the column width forces it onto a second short line
+3,bad-row,QF,abc,,corrupt
+2,fast-one,1.7B,Q4_0,9.0,43.45,short strength

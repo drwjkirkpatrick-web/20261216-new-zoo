@@ -1,0 +1,11 @@
+rank,model,params,quant,quality,honest_tps,strength
+1,gemma-4-e4b,4B eff,QAT Q4_0,9.67,17.06,"Google Gemma 4 edge flagship (Apr 2026): natively multimodal text/audio/vision/video, 128K ctx, agentic edge skills"
+2,gemma4-e2b,2.3B eff,Q4_K_M,9.5,22.78,"Gemma 4 small edge: multimodal text+image+audio in, up to 256K ctx, 140+ languages, low-latency on-device"
+3,lfm3-1.7b-qad,1.7B,Q4_0 QAD,9.33,43.45,"Liquid AI agent model: 256K ctx, native tool calling; QAD = distilled onto the Q4_0 grid during training (not post-rounded)"
+4,stablelm-zephyr,3B,Q4_0,9.33,29.65,Stability AI instruction-tuned Zephyr-7B-lineage 3B for edge assistants; 4K ctx
+5,gemma3n-e2b,2B eff (5.4B total),Q4_K_M,9.33,25.65,"Gemma 3n on-device model: MatFormer nested scaling + Per-Layer Embedding caching, multimodal audio/image/text"
+6,granite4.2-3b,3B,Q4_K_M,9.33,22.85,"IBM dense reasoning model: built-in CoT thinking modes, reasoning-augmented tool calling, Apache 2.0"
+7,granite4.1-3b,3B,Q4_K_M,9.33,19.73,"IBM 15T-token pretrain, up to 512K long context, curated LLM-as-judge SFT; tool calling + instruction following"
+8,ministral-3b-reasoning,3B,Q4_K_M,9.33,18.73,Mistral reasoning post-trained variant: math/coding reasoning; vision-capable tiny dense model
+9,phi4-mini,3.8B,Q4_K_M,9.0,21.91,Microsoft reasoning-dense synthetic data + SFT/DPO; outperforms larger models in reasoning
+10,granite4-3b,3B,Q4_K_M,8.83,21.31,"IBM Granite 4: hybrid Mamba-2/transformer + MoE family — 70% lower memory, 2x inference claims"

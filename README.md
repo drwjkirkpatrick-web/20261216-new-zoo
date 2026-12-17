@@ -80,12 +80,19 @@ Speed-of-garbage caveat: ngram sweep numbers for rwkv7 (241–271 t/s), starcode
 - 8 models clamped to `max_tokens` 8192 (`clamp_reason` in manifest): worst-case burn dropped ~70% (rwkv7 63 min → ~2 min).
 - 900 s streaming wall-clock cap (`REBENCH_CAP_S`) with t/s from the partial SSE stream (`finish=capped`).
 
+### top 10 leaderboard (average programmatic quality, speed tie-break)
+
+![Top 10 leaderboard](output/top10_leaderboard.png)
+
+Data: `data/top10_models.csv` (rank, model, params, quant, quality, honest t/s, vendor-sourced strength). Notable: the top 8 are all quality ≥ 9.3, and two of them (lfm3-1.7b-qad 43.5 t/s, stablelm-zephyr 29.7 t/s) are simultaneously the fastest *clean* models — the speed race and the quality race partially overlap this cycle.
+
 ### reproduce / extend
 
 `python3 ab_classify.py` → `data/tps_per_model.csv` + bucket report
 `python3 prepare_evolution_csv.py` → `data/build_evolution.csv`
 `python3 charts/render_quality_speed.py data/tps_per_model.csv output/quality_vs_speed.png`
 `python3 charts/render_build_evolution.py data/build_evolution.csv output/build_evolution.png`
+`python3 charts/render_top10.py data/top10_models.csv output/top10_leaderboard.png`
 
 ### queued next actions
 
