@@ -1,101 +1,93 @@
-# 20261216-new-zoo
+# 20261216-new-zoo — Jetson model zoo honest rebench, llama.cpp `e2dd959d` (b3030)
 
-**Full Jetson Model Zoo re-bench against llama.cpp `e2dd959d` (~build 3030, pulled 2026-12-16, 207 commits from 2823/2ce91a90)** — this cycle adds two upgrades over the [build-2223 rebench](../jetson-model-zoo/rebench-418fe97b/): **speculative decoding everywhere it is supported**, and **fully programmatic quality scoring**. 60 models × 3 timed prompts on a Jetson Orin Nano 8 GB (GDM off).
+[![license](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+![platform](https://img.shields.io/badge/platform-Jetson%20Orin%20Nano%208GB-1565c0)
+![llama.cpp](https://img.shields.io/badge/llama.cpp-e2dd959d%20%28b3030%29-2f86d6)
+![models](https://img.shields.io/badge/models-57%2F60%20quality--scored-7fb4e3)
+![python](https://img.shields.io/badge/python-3.10%20stdlib-blue)
 
-## What's new in this cycle
+**60-model Jetson Orin Nano 8 GB re-bench against llama.cpp `e2dd959d` (build 3030, pulled 2026-12-16, 207 commits from 2823).** Two upgrades over the [build-2223 rebench](../jetson-model-zoo/rebench-418fe97b/): **speculative decoding everywhere it is supported with a bare A/B to price it honestly**, and **fully programmatic quality scoring**. No LLM judges, no hand-picked cherry rows — every number on this page is reproducible from `results/*.json`.
 
-1. **Spec decoding per model** (fastest available recipe, user directive):
-   - `draft-mtp` (embedded nextn head): **qwen3.5-2b, qwen3.5-4b**
-   - `draft-mtp` (separate MTP draft): **gemma4-e2b** (98 MB draft), **gemma-4-e4b** (57 MB draft)
-   - `ngram-mod` (zero-VRAM, n-match 24 / n-min 48 / n-max 64): the other 56 models
-   - On any load failure the driver falls back `spec → ngram-mod → bare` and records the chain (`spec_used`, `spec_failures`).
-   - Sampling stays greedy (temp 0.0, top_k 20, top_p 0.9, rp 1.1). Spec decoding is lossless against the target distribution, so generated content — and therefore quality scores — stay comparable with prior cycles. **t/s deltas vs build 2223 on enabled models mix build gains with spec gains**; for the pure build-vs-build regression verdict use the Granite 4.0-3B `llama-bench` parity number (see below).
-2. **Streaming with a per-prompt wall-clock cap** (default 900 s, `REBENCH_CAP_S`): the previous sweep burned **12.95 h of 16.94 h (76%)** on `finish=length` rambling. A non-stopper's t/s is fully measurable from a partial stream, so at the cap the driver aborts, counts tokens from SSE deltas, and records `finish=capped`.
-3. **Rambler clamps**: the 8 worst burners (deepseek-r1-7b 121 min, qwen2.5-7b 94, vibethinker-3b 83, rwkv7-2.9b 63, ornith-1.5-9b 44, ornith-1.0-9b 40, starcoder2-3b 40, qwen3.5-9b 39 in the 2223 cycle) run at `max_tokens 8192` (`max_tokens_orig` preserved in the manifest).
-4. **Quality scoring, all-programmatic** (`scoring.py`, 0–10 per prompt — details in the module docstring):
-   - *html_profiles*: doctype/close, tag balance (stdlib parser), brace balance, ≥3 cards, flexbox, circular avatar, `:hover`, `@media`, heading+paragraph structure. Legacy 4-check set still recorded.
-   - *python_code*: AST parse, `process_grades` defined, summary-dict keys, type hints, docstring, example usage — plus an **actual subprocess execution** that verifies avg/top/bottom on sample data.
-   - *iambic_pentameter*: exactly 6 lines, no preamble, 9–11 syllables per line (vowel-group count — stress is not auto-validated), terminal punctuation, storm/sea imagery, scope sanity. The `finish` field carries the truncation/rambling signal; the quality score intentionally does not duplicate it.
+---
 
-## Post-rebuild gates (run order)
+## Top 10 leaderboard — average programmatic quality (0–10), speed tie-break
 
-1. Granite 4.0-3B Q4_K_M `llama-bench -p 512 -n 128` parity vs the recorded band (tg128 ≈ 22.1 ± 0.04 across builds 2706–2823; below ~21.5 = real regression) + zero `failed to allocate` lines.
-2. Embedded-MTP probe (`llama-gguf` on every manifest model): discover any `nextn_predict_layers > 0` additions and promote them from ngram-mod to `draft-mtp` before the sweep.
-3. Smoke: granite4.0-3b (f16) + hermes3-3b-q4 (q4_0) — expect `alloc_failures=0`, `finish=stop`, HTML checks pass — plus one forced cap (`REBENCH_CAP_S=30`) to exercise the abort path.
-4. Full sweep as tracked background job (~7–8 h projected, down from ~17 h).
+[![Top 10 leaderboard](output/top10_leaderboard.png)](output/top10_leaderboard.png)
 
-## Files
+Data: [`data/top10_models.csv`](data/top10_models.csv) (rank, model, params, quant, quality, honest t/s, vendor-sourced strength). Notable: the **top 8 all score ≥ 9.3**, and two of them (lfm3-1.7b-qad at 43.5 t/s, stablelm-zephyr at 29.7) are simultaneously the fastest *clean* models — speed and quality partially converge this cycle.
 
-- `manifest.json` — 60 entries: file, ctx, KV type, max_tokens (+clamps), spec config
-- `run_rebench.py` — driver (streaming + cap, spec fallback chain, quality scoring, systemd-run uncapped servers, GPU-release waits, incremental saves, resume)
-- `scoring.py` — programmatic scorers + `--selftest`
-- `compare_results.py` — 3-way join vs original `all_scores.csv` and the 2223 rebench → `comparison.csv`
-- `results/` — per-model JSON, one per model, saved after every prompt
+---
 
-## Reproduce
-
-```bash
-/usr/bin/python3.10 scoring.py --selftest
-/usr/bin/python3.10 run_rebench.py --list            # review the plan
-/usr/bin/python3.10 run_rebench.py --only granite4.0-3b   # single model
-/usr/bin/python3.10 run_rebench.py                    # full resumable sweep
-/usr/bin/python3.10 compare_results.py                # after the sweep
-```
-
-## Findings
-
-Roster: **60 model entries; 57 benched** (aion-2.3b + olala-mini-7a1b arch-unsupported, llada-moe-7b-a1b undrivable via causal API). Every row carries per-prompt t/s, tokens, finish reason, and a programmatic quality score (0–10); sweep + A/B terminated cleanly (zero OOM / alloc failures across all non-arch blockers).
-
-### honest speeds — build 3030 (`e2dd959d`)
+## Honest speeds across the full zoo
 
 ![Quality vs honest decode speed](output/quality_vs_speed.png)
 
-Honest t/s = the bare (no-spec) number where the A/B measured it, else the clean sweep number. Bucket colors come from a 3-way attribution (**2223-bare × 3030-bare × 3030-spec**): see `data/tps_per_model.csv` (per-model honest t/s, quality, **craft index = quality ÷ t/s**, spec delta, 2223 delta, finish reasons, notes).
+**Honest t/s** = the bare (no-spec) number where the A/B measured it, else a sweep number with a clean stop. Points are bucket-colored by a 3-way attribution (**2223-bare × 3030-bare × 3030-spec**). Per-model table with **craft index = quality ÷ t/s**: [`data/tps_per_model.csv`](data/tps_per_model.csv).
 
 ![Build evolution](output/build_evolution.png)
 
-`data/build_evolution.csv` feeds the evolution chart (original build-1626 batch → 2223 rebench → this cycle, bare). The ◆ markers show real spec-decoding speeds; diamonds are **withheld where spec only accelerates ramble loops** (loop inflation ≠ speed — the verdict table below names them).
+Build-vs-build, bare only (original ~b1626 batch → 2223 → this cycle): [`data/build_evolution.csv`](data/build_evolution.csv). The ◆ diamonds mark **real** measured spec speeds — withheld where spec only accelerates ramble loops (loop inflation ≠ speed).
 
-### what spec decoding actually did (28 models A/B-verified)
+---
+
+## What spec decoding actually did (28 A/B-verified models)
 
 | verdict | models | mechanism |
 | --- | --- | --- |
-| **draft-mtp = clean wins** | qwen3.5-4b +78% · gemma-4-e4b +65% · gemma4-e2b +64% · qwen3.5-9b +63% · qwen3.5-2b +34% · ornith-1.0-9b-IQ3_M (+36% honest vs 2223, loads reliably) | embedded/nextn heads on top of greedy — quality distribution and output shape hold (poem token counts 859 vs 694 on e2b; small wiggle, same report) |
-| **ngram-mod real gains** | ministral-3b +269% (text identical ±1 tok) · lfm3-1.7b-qad +14% · codegemma-2b +44% (trash-for-trash, base coder doesn't do HTML either way) | cache works on repetitive formats when the model is coherent |
-| **ngram-mod INDUCTION — the one genuine spec hazard** | ministral-3b-reasoning · deepseek-r1-distill-llama-8b | bare stops at 1,279/1,485 tokens (byte-identical to 2223); under ngram it loops to 24K — acceptance feeds the think-tag ramble attractor |
-| **ngram-mod unstable** | deepseek-r1-1.5b | oscillates: stops@622 on 2223 *and* 3030-bare, rambles on 2823-bin and 3030-ngram → treat as induction-prone |
-| **ngram-mod neutral** | orca-mini-3b · gemma3-1b · gemma2-2b · botpsy-0.8b · shieldstral-3b · minicpm5-2b (+135% number is honest-vs-sweep parity on shared rambles) | identical outputs; speed delta <8% |
-| **native ramblers** — do this everywhere | qwen3.5-2b/4b/9b poems · smollm3 · spark-x2.5/2.6 · agents-a1-4b · neohorse-1-4b · smallthinker-3b · rwkv7-2.9b · starcoder2-3b · vibethinker-3b · deepseek-r1-7b · qwen2.5-7b · ornith-1.5-9b · granite-4.2-8b poem | rambled bare in rebench-418fe97b too → **not build drift, not spec's fault**; the 8K clamps and 900 s cap are the correct and only containment |
+| **draft-mtp = clean wins** | qwen3.5-4b +78% · gemma-4-e4b +65% · gemma4-e2b +64% · qwen3.5-9b +63% · qwen3.5-2b +34% · ornith-1.0-9b-IQ3_M (+36% honest vs 2223) | embedded/nextn heads on top of greedy; output shape and quality hold |
+| **ngram-mod real gains** | ministral-3b +269% (poem 9,457 vs 9,334, same report) · lfm3-1.7b-qad +14% · codegemma-2b +44% | cache pays on repetitive formats when the model is coherent |
+| **ngram-mod INDUCTION — the one genuine spec hazard** | ministral-3b-reasoning · deepseek-r1-distill-llama-8b | bare stops at 1,279/1,485 tokens (ministral case byte-identical to 2223); under ngram it loops to 24K — acceptance feeds the think-tag ramble attractor |
+| **ngram-mod unstable** | deepseek-r1-1.5b | stops@622 on 2223 *and* 3030-bare, rambles on 2823-bin and 3030-ngram → induction-prone |
+| **ngram-mod neutral** | orca-mini-3b · gemma3-1b · gemma2-2b · botpsy-0.8b · shieldstral-3b · minicpm5-2b | identical outputs; speed delta <8% |
+| **native ramblers** | qwen3.5-2b/4b/9b poems · smollm3 · spark-x2.5/2.6 · agents-a1-4b · neohorse-1-4b · smallthinker-3b · rwkv7-2.9b · starcoder2-3b · vibethinker-3b · deepseek-r1-7b · qwen2.5-7b · ornith-1.5-9b · granite-4.2-8b poem | rambled bare in rebench-418fe97b too → **not build drift, not spec's fault**; clamps + cap are the correct containment |
 
-Speed-of-garbage caveat: ngram sweep numbers for rwkv7 (241–271 t/s), starcoder2 (204–224), vibethinker (104–193), deepseek-r1-7b (21–104) are echo-chamber acceleration — honest bars are 19.5, 24.2, 18.7, 11.8 t/s. The chart carries both; the **craft index uses honest only**.
+**Speed-of-garbage caveat**: ngram sweep numbers for rwkv7 (241–271 t/s), starcoder2 (204–224), vibethinker (104–193), deepseek-r1-7b (21–104) are echo-chamber acceleration — the honest bars are 19.5, 24.2, 18.7 and 11.8 t/s. The craft index uses honest only.
 
-### build-3030 sharp edges (bare-vs-2223, no spec)
+---
 
-- **−52% orca-mini-3b** (12.6 → 6.0), −15% gemma3-1b (43.5 → 36.9), −11% gemma2-2b (27.1 → 24.3), −8.4% botpsy-0.8b (48.7 → 44.6). Small/head_dim-100-ish archs regressed; candidates for an upstream report with commit-range bisection in `2ce91a90..e2dd959d`.
-- Wins (bare, build alone): minicpm5-2b +54% · ministral-3b-reasoning +41% · smollm3 +38% · lfm2.5-2.6b +34% · neohorse-1-4b +32% · plus 27 models that didn't run on 2223 at all (nemotron_h, qwen35 family, tiny-aya, …) — build 3030 is a big net win.
-- `ornith-1.0-9b` Q4_K_M (5.24 GiB) confirmed an NvMap fragmentation trap again this cycle → swapped to `Ornith-1.0-9B-MTP-IQ3_M.gguf` (4.35 GiB): loads reliably, +36.4% honest over its 2223 row, plus an embedded nextn head → `draft-mtp` for free.
+## Build-3030 sharp edges (bare-vs-2223, no spec in the loop)
 
-### ramble control summary (both validated)
+- **−52% orca-mini-3b** (12.6 → 6.0) · −15% gemma3-1b (43.5 → 36.9) · −11% gemma2-2b (27.1 → 24.3) · −8.4% botpsy-0.8b (48.7 → 44.6): small thick-headed archs regressed — upstream-report candidates with bisection range `2ce91a90..e2dd959d`.
+- **Bare build wins**: minicpm5-2b +54% · ministral-3b-reasoning +41% · smollm3 +38% · lfm2.5-2.6b +34% · neohorse-1-4b +32% · plus **27 models that didn't run on 2223 at all** (nemotron_h, qwen35 family, tiny-aya, …) — build 3030 is a big net win.
+- **ornith-1.0-9b**: Q4_K_M (5.24 GiB) re-triggered the NvMap fragmentation trap → swapped to `Ornith-1.0-9B-MTP-IQ3_M.gguf` (4.35 GiB): loads reliably, **+36.4% honest** over 2223, and carries an embedded nextn head → `draft-mtp` for free.
 
-- 8 models clamped to `max_tokens` 8192 (`clamp_reason` in manifest): worst-case burn dropped ~70% (rwkv7 63 min → ~2 min).
-- 900 s streaming wall-clock cap (`REBENCH_CAP_S`) with t/s from the partial SSE stream (`finish=capped`).
+---
 
-### top 10 leaderboard (average programmatic quality, speed tie-break)
+## How it was measured
 
-![Top 10 leaderboard](output/top10_leaderboard.png)
+- **Recipe**: greedy sampling (temp 0.0, top_k 20, top_p 0.9, rp 1.1), 3 prompts (`html_profiles`, `python_code`, `iambic_pentameter`), per-model ctx/KV from `manifest.json`, one server at a time with GPU-release waits.
+- **Spec plan**: `draft-mtp` wherever a head exists (embedded `nextn_predict_layers` via `llama-gguf` probe, or separate MTP draft GGUF); `ngram-mod` (n-match 24 / n-min 48 / n-max 64, zero VRAM) for the rest; fallback `spec → ngram-mod → bare` recorded per run.
+- **Ramble control** (both validated): 8 worst burners clamped to `max_tokens 8192` (~70% worst-case wall-time cut) and a 900 s streaming cap (`REBENCH_CAP_S`) that computes t/s from partial SSE streams (`finish=capped`) — the prior cycle's 13 h of ramble-burn cannot recur.
+- **Quality scoring** (`scoring.py`, 0–10/prompt, all-programmatic): HTML structure checks (stdlib parser), Python AST + a real subprocess execution of `process_grades` on sample data, and per-line syllable counting for the pentameter prompt. `finish` carries the behavioral signal; score does not duplicate it.
+- **Gates before the sweep**: Granite tg128 21.86 ± 0.09 (parity vs the 22.1 band), embedded-MTP probe sweep (found qwen3.5-9b's head — promoted), smokes on granite4-3b / hermes3-3b / the forced cap path.
+- **Roster result**: 60 entries; **57 benched** (aion-2.3b + olala-mini-7a1b arch-unsupported, llada-moe-7b-a1b undrivable via the causal API). Zero OOM/alloc failures across all non-arch blockers.
 
-Data: `data/top10_models.csv` (rank, model, params, quant, quality, honest t/s, vendor-sourced strength). Notable: the top 8 are all quality ≥ 9.3, and two of them (lfm3-1.7b-qad 43.5 t/s, stablelm-zephyr 29.7 t/s) are simultaneously the fastest *clean* models — the speed race and the quality race partially overlap this cycle.
+## Files
 
-### reproduce / extend
+- `manifest.json` — 60 entries: file, ctx, KV type, max_tokens (+clamps with reasons), spec config
+- `run_rebench.py` — streaming driver: cap, spec fallback chain, quality scoring, incremental saves, resume
+- `scoring.py` — programmatic scorers + `--selftest` · `ab_classify.py` — 3-way attribution → `data/tps_per_model.csv`
+- `ab_run.sh` — the A/B phases (S/L/M/X) that priced all the deltas in this README
+- `charts/` — four CSV→PNG renderers (Agg, `/usr/bin/python3.10`); `results*/` — per-model JSON incl. A/B arms
 
-`python3 ab_classify.py` → `data/tps_per_model.csv` + bucket report
-`python3 prepare_evolution_csv.py` → `data/build_evolution.csv`
-`python3 charts/render_quality_speed.py data/tps_per_model.csv output/quality_vs_speed.png`
-`python3 charts/render_build_evolution.py data/build_evolution.csv output/build_evolution.png`
-`python3 charts/render_top10.py data/top10_models.csv output/top10_leaderboard.png`
+## Reproduce / extend
 
-### queued next actions
+```bash
+/usr/bin/python3.10 scoring.py --selftest
+/usr/bin/python3.10 run_rebench.py                    # full resumable sweep (env: REBENCH_SPEC/CAP_S/RESULTS_DIR)
+/usr/bin/python3.10 ab_classify.py                    # 3-way attribution → data/tps_per_model.csv
+/usr/bin/python3.10 prepare_evolution_csv.py          # → data/build_evolution.csv
+/usr/bin/python3.10 charts/render_quality_speed.py    data/tps_per_model.csv  output/quality_vs_speed.png
+/usr/bin/python3.10 charts/render_build_evolution.py  data/build_evolution.csv output/build_evolution.png
+/usr/bin/python3.10 charts/render_top10.py            data/top10_models.csv   output/top10_leaderboard.png
+```
 
-1. Upstream consultation candidate: orca/gemma3/gemma2/botpsy bare regressions with bisection in `2ce91a90..e2dd959d`.
-2. Qwen3.5/Nemotron-H *family-wide* poetry rambling — native across builds; worth a chat-template/tokenizer probe (not a llama.cpp bug per se).
+## Queued next actions
+
+1. Upstream consultation candidate: orca/gemma3/gemma2/botpsy bare regressions — bisect in `2ce91a90..e2dd959d`.
+2. Qwen3.5 / Nemotron-H family-wide poetry rambling — native across builds; chat-template/tokenizer probe territory.
 3. HF org upload after the pass-lifetime experiment.
+
+## License
+
+[GNU General Public License v3](LICENSE) — same as upstream `jetson-model-zoo`.
