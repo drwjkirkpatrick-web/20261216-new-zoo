@@ -1,0 +1,91 @@
+{
+ "model": "spark-x2.5-4b",
+ "file": "~/models/new-zoo/Spark-X2.5-4B-Q4_K_M.gguf",
+ "ctx": 24576,
+ "kv": "q8_0",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "bare"
+ ],
+ "started": "2026-12-17 06:51:03",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Profile Cards</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\n            min-height: 100vh;\n            padding: 40px 20px;\n        }\n\n        .container {\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            gap: 30px;\n            flex-wrap: wrap;\n        }\n\n        .card {\n            width: 300px;\n            height: 420px;\n            background: white;\n            border-radius: 24px;\n            padding: 35px 30px;\n            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);\n            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);\n            display: flex;\n            flex-direction: column;\n            align-items: center;\n            position: relative;\n            overflow: hidden;\n        }\n\n        .card::before {\n            content: '';\n            position: absolute;\n            top: 0;\n            left: 0;\n            right: 0;\n            height: 4px;\n            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);\n            border-radius: 24px 24px 0 0;\n            opacity: 0;\n            transition: opacity 0.4s ease;\n        }\n\n        .card:hover::before {\n            opacity: 1;\n        }\n\n        .card:hover {\n            transform: translateY(-12px);\n            box-shadow: 0 25px 55px rgba(0, 0, 0, 0.25);\n            border-radius: 28px;\n        }\n\n        .avatar {\n            width: 130px;\n            height: 130px;\n            border-radius: 50%;\n            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);\n            margin-bottom: 28px;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            font-size: 52px;\n            font-weight: 700;\n            color: white;\n            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.35);\n            position: relative;\n            overflow: hidden;\n        }\n\n        .avatar::after {\n            content: '';\n            position: absolute;\n            top: 10%;\n            left: 15%;\n            width: 30%;\n            height: 30%;\n            background: rgba(255, 255, 255, 0.2);\n            border-radius: 50%;\n            animation: pulse 3s ease-in-out infinite;\n        }\n\n        @keyframes pulse {\n            0%, 100% { transform: scale(1); opacity: 0.5; }\n            50% { transform: scale(1.2); opacity: 0.2; }\n        }\n\n        .card h3 {\n            font-size: 26px;\n            color: #2d3436;\n            margin-bottom: 10px;\n            font-weight: 700;\n            letter-spacing: -0.5px;\n        }\n\n        .card .job-title {\n            font-size: 17px;\n            color: #667eea;\n            margin-bottom: 20px;\n            font-weight: 600;\n            padding: 8px 16px;\n            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);\n            border-radius: 30px;\n            display: inline-block;\n        }\n\n        .card .bio {\n            font-size: 14.5px;\n            color: #636e72;\n            text-align: center;\n            line-height: 1.7;\n            flex-grow: 1;\n            padding: 0 10px;\n        }\n\n        .card .bio::after {\n            content: '';\n            display: block;\n            width: 40px;\n            height: 2px;\n            background: linear-gradient(90deg, #667eea, #f093fb);\n            margin: 18px auto 0;\n            border-radius: 2px;\n        }\n\n        @media (max-width: 768px) {\n            .container {\n                flex-direction: column;\n                align-items: center;\n                padding: 20px 10px;\n            }\n\n            .card {\n                width: 100%;\n                max-width: 380px;\n                height: auto;\n                padding: 30px 25px;\n            }\n\n            .card:hover {\n                transform: translateY(-8px);\n            }\n\n            .avatar {\n                width: 110px;\n                height: 110px;\n                font-size: 44px;\n                margin-bottom: 22px;\n            }\n\n            .card h3 {\n                font-size: 22px;\n            }\n\n            .card .job-title {\n                font-size: 15px;\n                padding: 6px 14px;\n            }\n\n            .card .bio {\n                font-size: 13.5px;\n            }\n        }\n\n        @media (max-width: 480px) {\n            body {\n                padding: 20px 15px;\n            }\n\n            .card {\n                padding: 25px 20px;\n            }\n\n            .avatar {\n                width: 95px;\n                height: 95px;\n                font-size: 38px;\n                margin-bottom: 18px;\n            }\n\n            .card h3 {\n                font-size: 20px;\n            }\n\n            .card .job-title {\n                font-size: 14px;\n            }\n\n            .card .bio {\n                font-size: 12.5px;\n            }\n        }\n    </style>\n</head>\n<body>\n    <div class=\"container\">\n        <div class=\"card\">\n            <div class=\"avatar\">JD</div>\n            <h3>John Doe</h3>\n            <p class=\"job-title\">Senior Developer</p>\n            <p class=\"bio\">Passionate about building scalable web applications and turning complex problems into elegant, user-friendly solutions.</p>\n        </div>\n\n        <div class=\"card\">\n            <div class=\"avatar\">AS</div>\n            <h3>Alice Smith</h3>\n            <p class=\"job-title\">UI/UX Designer</p>\n            <p class=\"bio\">Creating beautiful, intuitive interfaces that enhance user experience and drive meaningful engagement.</p>\n        </div>\n\n        <div class=\"card\">\n            <div class=\"avatar\">BM</div>\n            <h3>Bob Johnson</h3>\n            <p class=\"job-title\">Product Manager</p>\n            <p class=\"bio\">Driving product strategy and ensuring our products meet user needs with precision and excellence.</p>\n        </div>\n    </div>\n</body>\n</html>\n```",
+   "reasoning_chars": 4629,
+   "tokens": 3327,
+   "prompt_tokens": 83,
+   "chars": 6280,
+   "wall_s": 169.4,
+   "gen_tps": 19.65,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "To solve this problem, we need to create a Python function that processes a list of student grade dictionaries. The function should calculate the average score, identify the top and bottom scorers, and return a summary dictionary with these results.\n\n### Approach\n1. **Input Validation**: Ensure the input list is not empty to avoid division by zero when calculating the average.\n2. **Average Calculation**: Compute the average score by summing all scores and dividing by the number of students.\n3. **Top and Bottom Scorers**: Identify the student with the highest score and the student with the lowest score. In case of ties, the first occurrence in the list is chosen.\n4. **Return Summary**: Compile the results into a dictionary with keys 'avg_score', 'top_student', and 'bottom_student'.\n\n### Solution Code\n```python\nfrom typing import List, Dict, Any\n\ndef process_grades(grades: List[Dict[str, Any]]) -> Dict[str, Any]:\n    \"\"\"\n    Process a list of student grade dictionaries to compute the average score,\n    identify the top and bottom scorers, and return a summary dictionary.\n\n    Args:\n        grades: A list of dictionaries, each containing 'name' and 'score' keys.\n\n    Returns:\n        A dictionary with keys:\n            - 'avg_score': The average score of all students.\n            - 'top_student': The name of the student with the highest score.\n            - 'bottom_student': The name of the student with the lowest score.\n    \"\"\"\n    if not grades:\n        raise ValueError(\"The grades list cannot be empty.\")\n    \n    total_score = sum(grade['score'] for grade in grades)\n    avg_score = total_score / len(grades)\n    \n    top_student = max(grades, key=lambda x: x['score'])['name']\n    bottom_student = min(grades, key=lambda x: x['score'])['name']\n    \n    return {\n        'avg_score': avg_score,\n        'top_student': top_student,\n        'bottom_student': bottom_student\n    }\n```\n\n### Test Example\n```python\n# Test the function with sample data\ngrades = [\n    {'name': 'Alice', 'score': 85},\n    {'name': 'Bob', 'score': 92},\n    {'name': 'Charlie', 'score': 78},\n    {'name': 'Diana', 'score': 95}\n]\n\nresult = process_grades(grades)\nprint(result)\n```\n\n### Output\n```\n{'avg_score': 86.25, 'top_student': 'Diana', 'bottom_student': 'Charlie'}\n```\n\n### Explanation\n1. **Input Validation**: The function checks if the input list is empty and raises a `ValueError` if it is, ensuring robust error handling.\n2. **Average Calculation**: The total score is computed by summing all scores in the list, and the average is obtained by dividing the total by the number of students.\n3. **Top and Bottom Scorers**: The `max` and `min` functions with a key lambda are used to find the students with the highest and lowest scores, respectively. These functions efficiently handle the identification of top and bottom scorers.\n4. **Summary Compilation**: The results are compiled into a dictionary with the required keys, which is then returned as the output.\n\nThis approach ensures that the function is efficient, readable, and handles edge cases appropriately, providing a clear and concise summary of the grade data.",
+   "reasoning_chars": 625,
+   "tokens": 940,
+   "prompt_tokens": 101,
+   "chars": 3131,
+   "wall_s": 46.3,
+   "gen_tps": 20.31,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": false,
+    "runs_correct": true
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "capped",
+   "content": "",
+   "reasoning_chars": 43990,
+   "tokens": 15734,
+   "prompt_tokens": null,
+   "chars": 0,
+   "wall_s": 900.1,
+   "gen_tps": 17.48,
+   "quality_score": 0.5,
+   "quality_checks": {
+    "not_a_poem": true
+   }
+  }
+ ],
+ "spec_used": "bare",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 07:10:16"
+}

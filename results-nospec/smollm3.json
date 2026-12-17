@@ -1,0 +1,91 @@
+{
+ "model": "smollm3",
+ "file": "~/models/new-zoo/HuggingFaceTB_SmolLM3-3B-Q4_K_M.gguf",
+ "ctx": 24576,
+ "kv": "q4_0",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "bare"
+ ],
+ "started": "2026-12-17 06:32:51",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\" />\n    <title>Profile Cards</title>\n    <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n    <div class=\"profile-container\">\n        <div class=\"profile-card\">\n            <div class=\"avatar\">  \n                <svg width=\"4rem\" height=\"4rem\" viewBox=\"0 0 16 16\" fill=\"white\">\n                    <circle cx=\"8\" cy=\"8\" r=\"4\" />\n                </svg>\n            </div>\n            <p>Name: John Doe</p>\n            <h3>Job Title: Software Engineer</h3>\n            <p>Bio: Passionate about coding and problem-solving. Enthusiastic about building scalable solutions.</p>\n        </div>\n        <!-- Add two more profile cards here -->\n    </div>\n</body>\n</html>\n\n<style>\n.profile-container {\n    display: flex;\n    justify-content: space-between; /* Center-align between cards */\n}\n\n@media (min-width: 768px) {\n    .profile-card {\n        width: 30rem;\n        margin-right: 2rem;\n    }\n    .avatar {\n        border-radius: 50%;\n    }\n}\n@media (max-width: 767px) {\n    .profile-container {\n        display: flex-wrap;\n        flex-direction: column-reverse; /* Reverse to stack vertically on mobile */\n        width: 100vw;\n        margin-bottom: 2rem;\n    }\n    .profile-card {\n        padding-top: 1.5rem;\n        height: 20rem;\n        background-color: #f9f9f9;\n    }\n}\n.profile-card {\n    display: flex;\n    align-items: center; /* Center-align vertically */\n    padding: 2rem 4rem;\n}\n\n.avatar {\n    width: 100%;\n    height: 100%;\n    border-radius: 50%;\n    background-color: #f0f0f0;\n    margin-right: 1.5rem;\n}\n\np, h3 {\n    color: #333;\n    font-size: 1.6em;\n}\n.profile-card:hover p, .profile-card:hover h3 {\n    color: #666; /* Darker gray on hover */\n}\n```\n\n**Note:** The above code uses SVG for the circular avatar and media queries to switch between horizontal layout (desktop) and vertical stacking (mobile). Hover effects are applied by changing text colors. Adjust the `width` in `.profile-card` if needed based on your desired card size.",
+   "reasoning_chars": 4524,
+   "tokens": 1562,
+   "prompt_tokens": 315,
+   "chars": 2039,
+   "wall_s": 70.8,
+   "gen_tps": 22.08,
+   "quality_score": 7.5,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": false,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": false
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "\n\nHere\u2019s a well-documented Python function called `process_grades` that fulfills your requirements:\n\n```python\ndef process_grades(students: list[dict[str, int]]) -> dict[str, str | float]:\n    \"\"\"\n    Process grades data into summary statistics.\n\n    Args:\n        students (list of dicts): Each dict contains {'name': str, 'score': int}\n\n    Returns:\n        dict: Summary with average score, top student's name, and bottom student's name.\n    \"\"\"\n\n    # Handle empty list to avoid division by zero\n    if not students:\n        return {\n            'avg_score': 0.0,\n            'top_student': None,\n            'bottom_student': None\n        }\n\n    # Calculate the average score\n    sum_scores = sum(student['score'] for student in students)\n    avg_score = sum_scores / len(students)\n\n    # Find the top scorer (highest score)\n    max_score = max(student['score'] for student in students)\n    top_student = next((student['name'] for student in students if student['score'] == max_score), None)\n\n    # Find the bottom scorer (lowest score)\n    min_score = min(student['score'] for student in students)\n    bottom_student = next((student['name'] for student in students if student['score'] == min_score), None)\n\n    return {\n        'avg_score': avg_score,\n        'top_student': top_student,\n        'bottom_student': bottom_student\n    }\n\n# Test example\nstudents = [\n    {'name': 'Alice', 'score': 90},\n    {'name': 'Bob', 'score': 85},\n    {'name': 'Charlie', 'score': 95}\n]\n\nprint(process_grades(students))\n```\n\n### Explanation:\n\n1. **Function Signature**: The function takes a list of dictionaries (`students`) where each dictionary has `{'name': str, 'score': int}` as input and returns a summary dict with three keys: `avg_score`, `top_student`, and `bottom_student`.\n\n2. **Docstring**: Provides clear documentation for the function's purpose, parameters, return values, and any edge cases.\n\n3. **Edge Case Handling**:\n   - If the list is empty, it returns default values to avoid division by zero.\n   \n4. **Calculations**:\n   - The average score is calculated using `sum()` and dividing by the number of students.\n   - The top scorer (highest score) and bottom scorer (lowest score) are found using Python's built-in functions for maximum and minimum, along with generator expressions to find corresponding names.\n\n5. **Generator Expressions**: Used to efficiently iterate over the list without creating intermediate lists, which is memory-efficient for large datasets.\n\n6. **Type Hints**:\n   - The function uses type hints to specify that each student dictionary contains a string name and an integer score.\n   \n7. **Test Example**: A sample input with three students' scores demonstrates how the function works. The output shows the average, top scorer (Charlie), and bottom scorer (Bob).\n\nThis implementation is robust, handles edge cases gracefully, and adheres to Pythonic coding standards for readability and maintainability.",
+   "reasoning_chars": 5060,
+   "tokens": 1860,
+   "prompt_tokens": 330,
+   "chars": 2940,
+   "wall_s": 84.4,
+   "gen_tps": 22.04,
+   "quality_score": 10.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": true
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "capped",
+   "content": "",
+   "reasoning_chars": 57951,
+   "tokens": 14939,
+   "prompt_tokens": null,
+   "chars": 0,
+   "wall_s": 900.0,
+   "gen_tps": 16.6,
+   "quality_score": 0.5,
+   "quality_checks": {
+    "not_a_poem": true
+   }
+  }
+ ],
+ "spec_used": "bare",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 06:51:03"
+}

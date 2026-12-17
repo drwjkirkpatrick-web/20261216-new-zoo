@@ -1,0 +1,97 @@
+{
+ "model": "ministral-3b-reasoning",
+ "file": "~/models/new-zoo/Ministral-3-3B-Reasoning-2512-Q4_K_M.gguf",
+ "ctx": 24576,
+ "kv": "q4_0",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "bare"
+ ],
+ "started": "2026-12-17 06:22:52",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "Here is the complete HTML page with CSS:\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Profile Cards</title>\n    <style>\n        body {\n            font-family: Arial, sans-serif;\n            margin: 0;\n            padding: 20px;\n        }\n\n        .container {\n            display: flex;\n            flex-wrap: wrap;\n            justify-content: space-between;\n            gap: 20px;\n        }\n\n        .card {\n            width: 300px;\n            background: white;\n            border-radius: 10px;\n            padding: 20px;\n            box-shadow: 0 4px 8px rgba(0,0,0,0.1);\n            transition: transform 0.3s, box-shadow 0.3s;\n        }\n\n        .card:hover {\n            transform: translateY(-5px);\n            box-shadow: 0 6px 12px rgba(0,0,0,0.15);\n        }\n\n        .avatar {\n            width: 80px;\n            height: 80px;\n            border-radius: 50%;\n            background-color: #ddd;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            margin-bottom: 20px;\n        }\n\n        .card h3 {\n            margin-top: 0;\n            color: #333;\n        }\n\n        .card p:first-child {\n            font-weight: bold;\n            margin-bottom: 5px;\n        }\n\n        .card p:last-child {\n            color: #666;\n            line-height: 1.4;\n        }\n\n        @media (max-width: 768px) {\n            .container {\n                flex-direction: column;\n                align-items: center;\n            }\n            .card {\n                width: 100%;\n            }\n        }\n    </style>\n</head>\n<body>\n    <div class=\"container\">\n        <div class=\"card\">\n            <div class=\"avatar\">A</div>\n            <h3>John Doe</h3>\n            <p>Software Engineer</p>\n            <p>I love coding and building applications.</p>\n        </div>\n        <div class=\"card\">\n            <div class=\"avatar\">B</div>\n            <h3>Jane Smith</h3>\n            <p>Graphic Designer</p>\n            <p>I create visually appealing designs for websites.</p>\n        </div>\n        <div class=\"card\">\n            <div class=\"avatar\">C</div>\n            <h3>Mike Johnson</h3>\n            <p>Product Manager</p>\n            <p>I oversee the development of our products and teams.</p>\n        </div>\n    </div>\n</body>\n</html>\n```",
+   "reasoning_chars": 17828,
+   "tokens": 5176,
+   "prompt_tokens": 193,
+   "chars": 2412,
+   "wall_s": 291.9,
+   "gen_tps": 17.73,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "The solution to the problem involves creating a function named `process_grades` that processes a list of dictionaries, each containing a student's name and score. The function calculates the average score, identifies the top and bottom scorers, and returns these values in a summary dictionary. The approach is designed to handle edge cases, such as an empty input list, by raising a `ValueError`. Type hints are used to ensure that the function's input and output types are clearly defined, enhancing code clarity and maintainability.\n\nThe function first checks if the input list is empty and raises an error if it is. It then calculates the total score and the average by summing all scores and dividing by the number of students. The top and bottom scorers are identified using Python's built-in `max` and `min` functions with a lambda function to compare based on the 'score' key. Finally, the results are returned in a dictionary with the appropriate keys.\n\nHere is the code:\n\n```python\nfrom typing import List, Dict, Union\n\ndef process_grades(grades: List[Dict[str, float]]) -> Dict[str, Union[float, Dict]]:\n    \"\"\"\n    Process a list of student grades to calculate average score, top and bottom scorers.\n\n    Args:\n        grades: A list of dictionaries where each dict has 'name' (str) and 'score' (float) keys.\n\n    Returns:\n        A dictionary with the following keys:\n            - avg_score: The average of all scores as a float.\n            - top_student: Dictionary of the student with the highest score.\n            - bottom_student: Dictionary of the student with the lowest score.\n\n    Raises:\n        ValueError: If the input list is empty.\n    \"\"\"\n    if not grades:\n        raise ValueError(\"The list of grades cannot be empty\")\n\n    total = sum(student['score'] for student in grades)\n    avg_score = total / len(grades)\n\n    top_student = max(grades, key=lambda x: x['score'])\n    bottom_student = min(grades, key=lambda x: x['score'])\n\n    return {\n        'avg_score': avg_score,\n        'top_student': top_student,\n        'bottom_student': bottom_student\n    }\n\n# Test example\nif __name__ == '__main__':\n    test_grades = [\n        {'name': 'Alice', 'score': 85},\n        {'name': 'Bob', 'score': 90},\n        {'name': 'Charlie', 'score': 78}\n    ]\n    result = process_grades(test_grades)\n    print(result)\n```\n\nThe function is designed to be robust and clear, with a focus on readability and maintainability. The use of type hints ensures that the function's behavior is predictable and that potential errors can be caught early in development. The test example provided at the bottom of the code demonstrates how the function can be used and what output it should produce, further enhancing the function's usability and reliability.",
+   "reasoning_chars": 12858,
+   "tokens": 3871,
+   "prompt_tokens": 210,
+   "chars": 2763,
+   "wall_s": 209.3,
+   "gen_tps": 18.49,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "The lighthouse keeper stands so tall and strong,\nAs storm clouds gather, dark and menacing,\nThe wind screams through the tower, cold and keen,\nHe lights his lamp to guide the lost at sea,\nThe waves crash against the rocky shore,\nYet in his heart, a steady light stays.",
+   "reasoning_chars": 3718,
+   "tokens": 1279,
+   "prompt_tokens": 188,
+   "chars": 268,
+   "wall_s": 64.0,
+   "gen_tps": 19.98,
+   "quality_score": 10.0,
+   "quality_checks": {
+    "six_lines": true,
+    "no_preamble": true,
+    "ends_punctuated": true,
+    "imagery_hits": 13,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "bare",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 06:32:51"
+}

@@ -702,17 +702,19 @@
  },
  {
   "alias": "ornith-1.0-9b",
-  "file": "~/models/zoo-v2/models/ornith-1.0-9b-q4km.gguf",
+  "file": "~/models/Ornith-1.0-9B-MTP-IQ3_M.gguf",
   "ctx": 24576,
   "kv": "q4_0",
   "jinja": 1,
   "max_tokens": 8192,
   "group": "new",
   "spec": {
-   "type": "ngram-mod"
+   "type": "draft-mtp"
   },
   "max_tokens_orig": 24000,
-  "clamp_reason": "rambler: finish=length on >=1 prompt in rebench-418fe97b"
+  "clamp_reason": "rambler: finish=length on >=1 prompt in rebench-418fe97b",
+  "file_orig": "~/models/zoo-v2/models/ornith-1.0-9b-q4km.gguf",
+  "spec_note": "IQ3_M swap (NvMap error-12 on Q4_K_M 5.24GiB); embedded nextn head -> draft-mtp; clamp kept (native rambler)"
  },
  {
   "alias": "ornith-1.5-9b",

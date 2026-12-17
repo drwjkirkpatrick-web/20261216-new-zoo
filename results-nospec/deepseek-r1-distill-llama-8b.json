@@ -1,0 +1,97 @@
+{
+ "model": "deepseek-r1-distill-llama-8b",
+ "file": "~/models/zoo-v2/models/deepseek-r1-distill-llama-8b-q2k.gguf",
+ "ctx": 24576,
+ "kv": "q4_0",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "bare"
+ ],
+ "started": "2026-12-17 09:20:06",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Profile Cards</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            display: flex;\n            justify-content: center;\n            min-height: 100vh;\n            background-color: #f0f0f0;\n        }\n\n        .container {\n            display: flex;\n            flex-wrap: wrap;\n            gap: 2rem;\n            padding: 20px;\n        }\n\n        .card {\n            width: 300px;\n            border-radius: 15px;\n            background: white;\n            padding: 20px;\n            box-shadow: 0 4px 6px rgba(0,0,0,0.1);\n            transition: transform 0.3s ease-in-out;\n            cursor: pointer;\n        }\n\n        .card:hover {\n            transform: translateY(-5px) rotateX(10deg);\n            box-shadow: 0 8px 12px rgba(0,0,0,0.2);\n        }\n\n        .avatar {\n            width: 130px;\n            height: 130px;\n            border-radius: 50%;\n            margin-bottom: 15px;\n        }\n\n        .card-header {\n            display: flex;\n            justify-content: space-between;\n            align-items: center;\n        }\n\n        .name {\n            font-size: 1.5rem;\n            font-weight: bold;\n            color: #333;\n        }\n\n        .job-title {\n            color: #666;\n            font-size: 0.9rem;\n        }\n\n        .bio {\n            margin-top: 10px;\n            line-height: 1.3;\n            color: #888;\n        }\n\n        @media (max-width: 768px) {\n            .container {\n                flex-direction: column;\n                gap: 20px;\n            }\n            \n            .card {\n                width: 100%;\n                min-width: 300px;\n            }\n        }\n    </style>\n</head>\n<body>\n    <div class=\"container\">\n        <div class=\"card\">\n            <div class=\"avatar\">\n                <img src=\"https://via.placeholder.com/130\" alt=\"Avatar\">\n            </div>\n            <div class=\"card-header\">\n                <div class=\"name\">John Doe</div>\n                <div class=\"job-title\">Software Engineer</div>\n            </div>\n            <p class=\"bio\">I'm a software engineer working at Tech Corp. I love coding and mentoring new developers.</p>\n        </div>\n\n        <div class=\"card\">\n            <div class=\"avatar\">\n                <img src=\"https://via.placeholder.com/130\" alt=\"Avatar\">\n            </div>\n            <div class=\"card-header\">\n                <div class=\"name\">Jane Smith</div>\n                <div class=\"job-title\">UI Designer</div>\n            </div>\n            <p class=\"bio\">I'm a UI designer at Design Studio. I focus on creating beautiful and functional interfaces.</p>\n        </div>\n\n        <div class=\"card\">\n            <div class=\"avatar\">\n                <img src=\"https://via.placeholder.com/130\" alt=\"Avatar\">\n            </div>\n            <div class=\"card-header\">\n                <div class=\"name\">Mike Johnson</div>\n                <div class=\"job-title\">Marketing Manager</div>\n            </div>\n            <p class=\"bio\">I'm a marketing manager at Market Corp. I specialize in creating engaging marketing strategies.</p>\n        </div>\n    </div>\n</body>\n</html>",
+   "reasoning_chars": 1336,
+   "tokens": 1081,
+   "prompt_tokens": 70,
+   "chars": 3342,
+   "wall_s": 73.4,
+   "gen_tps": 14.73,
+   "quality_score": 8.5,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": false
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "\n\nHere's the Python function implementing the requested functionality:\n\n```python\ndef process_grades(grades):\n    \"\"\"Process a list of student grades. Returns a summary dictionary with average score, top student, and bottom student.\n\n    Args:\n        grades (list): List of dictionaries where each dict has 'name' and 'score'.\n\n    Returns:\n        dict: A dictionary containing avg_score (float), top_student (dict), and bottom_student (dict).\n    \"\"\"\n    # Type hints\n    total = 0\n    max_score = -1\n    min_score = float('inf')\n    top_student = None\n    bottom_student = None\n\n    for student in grades:\n        total += student['score']\n        if student['score'] > max_score:\n            max_score = student['score']\n            top_student = student\n        if student['score'] < min_score:\n            min_score = student['score']\n            bottom_student = student\n\n    avg_score = total / len(grades) if grades else 0\n\n    return {\n        'avg_score': avg_score,\n        'top_student': top_student,\n        'bottom_student': bottom_student\n    }\n\n# Example usage\nif __name__ == \"__main__\":\n    example_grades = [\n        {'name': 'Alice', 'score': 90},\n        {'name': 'Bob', 'score': 80},\n        {'name': 'Charlie', 'score': 85}\n    ]\n    summary = process_grades(example_grades)\n    print(summary)\n```\n\nThis code defines a function `process_grades` that processes the grades of students. It calculates the average score, identifies the highest and lowest scorers, and returns a summary dictionary containing these details.\n\nThe example usage demonstrates how to use this function by providing a list of student dictionaries with their scores. The function computes the average, finds the top and bottom students, and returns them in a structured format.",
+   "reasoning_chars": 3095,
+   "tokens": 1064,
+   "prompt_tokens": 85,
+   "chars": 1773,
+   "wall_s": 72.0,
+   "gen_tps": 14.77,
+   "quality_score": 8.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": false,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "\n\nThe lighthouse keeper watches the sea,  \nWaves crash against the rocks.  \nThe storm approaches, but he stays.  \nHis light guides him through the night.  \nHe prays for safety, though it's unsure.  \nThe shore is far, and he can't go back.",
+   "reasoning_chars": 5371,
+   "tokens": 1485,
+   "prompt_tokens": 65,
+   "chars": 238,
+   "wall_s": 101.9,
+   "gen_tps": 14.57,
+   "quality_score": 8.5,
+   "quality_checks": {
+    "six_lines": true,
+    "no_preamble": true,
+    "ends_punctuated": true,
+    "imagery_hits": 9,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "bare",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 09:24:50"
+}

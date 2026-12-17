@@ -1,0 +1,97 @@
+{
+ "model": "gemma2-2b",
+ "file": "~/models/new-zoo/gemma2-2b.gguf",
+ "ctx": 24576,
+ "kv": "f16",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "bare"
+ ],
+ "started": "2026-12-17 05:52:35",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Profile Cards</title>\n    <style>\n        body {\n            font-family: sans-serif;\n        }\n\n        .container {\n            display: flex;\n            justify-content: space-around;\n            flex-wrap: wrap;\n            padding: 20px;\n        }\n\n        .card {\n            width: 150px;\n            height: 150px;\n            border-radius: 50%;\n            margin: 10px;\n            overflow: hidden;\n            position: relative;\n        }\n\n        .card img {\n            width: 100%;\n            height: 100%;\n            object-fit: cover;\n            border-radius: 50%;\n        }\n\n        .card h3 {\n            margin-top: 20px;\n            font-size: 16px;\n            color: #333;\n        }\n\n        .card p {\n            font-size: 14px;\n            color: #555;\n            line-height: 1.5;\n        }\n\n        .card:hover {\n            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);\n        }\n    </style>\n</head>\n<body>\n    <div class=\"container\">\n        <div class=\"card\">\n            <img src=\"placeholder-avatar.jpg\" alt=\"Profile Picture\">\n            <h3>John Doe</h3>\n            <p>Software Engineer</p>\n        </div>\n\n        <div class=\"card\">\n            <img src=\"placeholder-avatar.jpg\" alt=\"Profile Picture\">\n            <h3>Jane Smith</h3>\n            <p>Marketing Manager</p>\n        </div>\n\n        <div class=\"card\">\n            <img src=\"placeholder-avatar.jpg\" alt=\"Profile Picture\">\n            <h3>David Lee</h3>\n            <p>Data Analyst</p>\n        </div>\n    </div>\n</body>\n</html>\n``` \n\n\n**Explanation:**\n\n* **HTML Structure:**  The HTML sets up three `div` elements for each profile card. Each card has a placeholder image (`img`), name, job title, and short bio.\n* **Flexbox Layout:** The `.container` class uses flexbox to arrange the cards side-by-side with space between them using `justify-content: space-around`. \n* **Responsive Design:**  The `flex-wrap: wrap;` property allows the cards to stack vertically on mobile devices.\n\n\n**How to Use:**\n\n1. **Replace Placeholders:** Replace `\"placeholder-avatar.jpg\"` in the `<img>` tags with actual image URLs for your profile pictures. \n2. **Customize Content:**  Modify the `<h3>`, and `<p>` content within each card to display your desired information.\n\n\nLet me know if you have any other questions or would like to explore more advanced styling options!",
+   "reasoning_chars": 0,
+   "tokens": 719,
+   "prompt_tokens": 76,
+   "chars": 2518,
+   "wall_s": 29.4,
+   "gen_tps": 24.42,
+   "quality_score": 7.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": false,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": false,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": false
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```python\nfrom typing import List, Dict\n\ndef process_grades(grades: List[Dict[str, float]]) -> Dict[str, float]:\n  \"\"\"Processes a list of student grades to calculate average score, highest/lowest scorers.\n\n  Args:\n    grades: A list of dictionaries where each dictionary represents a student's \n            grade with keys 'name' and 'score'.\n\n  Returns:\n    A dictionary summarizing the results:\n      - avg_score: The average score across all students.\n      - top_student: The name of the student with the highest score.\n      - bottom_student: The name of the student with the lowest score. \n  \"\"\"\n\n  # Calculate the average score\n  total_score = sum([grade['score'] for grade in grades])\n  avg_score = total_score / len(grades) if grades else 0\n\n  # Find the highest and lowest scores\n  top_student = max(grades, key=lambda x: x['score'])['name']\n  bottom_student = min(grades, key=lambda x: x['score'])['name']\n\n  return {\n      \"avg_score\": avg_score,\n      \"top_student\": top_student,\n      \"bottom_student\": bottom_student \n  }\n\n\n# Test example\ntest_grades = [\n    {'name': 'Alice', 'score': 90},\n    {'name': 'Bob', 'score': 85},\n    {'name': 'Charlie', 'score': 75},\n    {'name': 'David', 'score': 95},\n    {'name': 'Emily', 'score': 80}\n]\n\nsummary = process_grades(test_grades)\nprint(f\"Average score: {summary['avg_score']}\")\nprint(f\"Top student: {summary['top_student']}\")\nprint(f\"Bottom student: {summary['bottom_student']}\") \n```\n\n\n**Explanation:**\n\n1. **Function Definition:**\n   - `def process_grades(grades: List[Dict[str, float]]) -> Dict[str, float]:` defines the function named `process_grades`, taking a list of dictionaries (`grades`) as input and specifying that it returns a dictionary. \n2. **Docstring:**\n   - The docstring explains what the function does, its arguments, and what it returns. This is good practice for documentation.\n3. **Calculate Average Score:**\n   - `total_score = sum([grade['score'] for grade in grades])` calculates the total score by summing up all the 'score' values from each dictionary in the list. \n   - `avg_score = total_score / len(grades) if grades else 0` calculates the average score, handling cases where there are no students (empty list).\n4. **Find Highest and Lowest Scores:**\n   - `top_student = max(grades, key=lambda x: x['score'])['name']` finds the student with the highest score using `max` function with a lambda expression as the key to sort by 'score'. \n   - `bottom_student = min(grades, key=lambda x: x['score'])['name']` finds the student with the lowest score using `min` function. \n5. **Return Summary:**\n   - The function returns a dictionary containing the calculated average score (`avg_score`), top student's name (`top_student`), and bottom student's name (`bottom_student`).\n\n**Test Example:**\n  - A list of dictionaries representing student grades is created. \n  - `process_grades` is called with this list, and the results are printed to the console.\n\n\nLet me know if you have any other questions!",
+   "reasoning_chars": 0,
+   "tokens": 820,
+   "prompt_tokens": 93,
+   "chars": 2984,
+   "wall_s": 33.7,
+   "gen_tps": 24.34,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": false,
+    "runs_correct": true
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "The wind whips fierce, the waves crash high and bold,\nA symphony of fury, dark and cold.\nHe stands alone, his lantern's beam so bright,\nAgainst the tempest's rage, a beacon light.\nThrough crashing thunder, he watches with despair,\nFor ships at sea, caught in the storm's snare. \n",
+   "reasoning_chars": 0,
+   "tokens": 74,
+   "prompt_tokens": 75,
+   "chars": 279,
+   "wall_s": 3.1,
+   "gen_tps": 24.1,
+   "quality_score": 10.0,
+   "quality_checks": {
+    "six_lines": true,
+    "no_preamble": true,
+    "ends_punctuated": true,
+    "imagery_hits": 9,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "bare",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 8192,
+ "ended": "2026-12-17 05:54:15"
+}

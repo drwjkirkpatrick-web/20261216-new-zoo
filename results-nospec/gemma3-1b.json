@@ -1,0 +1,97 @@
+{
+ "model": "gemma3-1b",
+ "file": "~/models/new-zoo/gemma3-1b.gguf",
+ "ctx": 32768,
+ "kv": "f16",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "bare"
+ ],
+ "started": "2026-12-17 05:51:32",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Profile Cards</title>\n    <style>\n        /* Basic Reset */\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n          }\n\n        /* Container for the cards */\n        .card-container {\n            display: flex;\n            flex-wrap: wrap; /* Allow cards to wrap on smaller screens */\n            width: 300px;  /* Adjust as needed */\n            margin: 20px;\n          }\n\n        /* Card Styles */\n        .card {\n            border: 1px solid #ccc;\n            padding: 20px;\n            text-align: center;\n            width: 300px; /* Adjust as needed */\n            background-color: #f9f9f9;\n          }\n\n        /* Card Content Styles */\n        .card h1 {\n            font-size: 24px;\n            margin: 16px 0;\n            text-align: center;\n            color: #333;\n          }\n\n        .card img {\n            max-width: 150px; /* Adjust as needed */\n            height: auto;\n            border-radius: 5px;\n          }\n\n        .card h2 {\n            font-size: 20px;\n            margin: 16px 0;\n            text-align: center;\n            color: #333;\n          }\n\n        .card p {\n            font-size: 18px;\n            line-height: 1.5;\n            margin-bottom: 1em;\n          }\n\n        .card .description {\n            font-style: italic;\n            color: #666;\n            margin-top: 0.5em;\n          }\n\n        .card .description p {\n            margin-bottom: 0.5em;\n          }\n\n\n        /* Responsive Design */\n        @media (max-width: 768px) {\n           .card h1 {\n               font-size: 20px;\n           }\n\n           .card .description p {\n             margin-bottom: 0.5em;\n          }\n       }\n    </style>\n</html>\n```",
+   "reasoning_chars": 0,
+   "tokens": 548,
+   "prompt_tokens": 77,
+   "chars": 1797,
+   "wall_s": 14.5,
+   "gen_tps": 37.78,
+   "quality_score": 5.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": false,
+    "flexbox": true,
+    "circular_avatar": false,
+    "hover": false,
+    "responsive_media": true,
+    "heading_and_para": false
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```python\nfrom typing import List, Dict\n\ndef process_grades(students: List[Dict]) -> Dict:\n    \"\"\"Calculates the average score, finds the highest and lowest scorers, and returns a summary dict.\n\n    Args:\n        students (List[Dict]): A list of dictionaries, where each dictionary has 'name' and 'score' keys.\n\n    Returns:\n        Dict: A summary dict with avg_score, top_student, and bottom_student.\n    \"\"\"\n    if not students:\n      return {\"avg_score\": 0, \"top_student\": None, \"bottom_student\": None}  # Handle empty list case\n\n    total = sum(student['score'] for student in students)\n    average = total / len(students) if len(students) > 0 else 0\n\n    sorted_scores = sorted(students, key=lambda x: x[\"score\"]) # Sort by score\n    top_student = max(students, key=lambda x: x['score'])\n    bottom_student = min(students,key=lambda x:x['score'])\n\n    return {\"avg_score\": average, \"top_student\": top_student, \"bottom_student\": bottom_student}\n\n\n# Example Usage (Test Case)\nif __name__ == '__main__':\n    students = [\n        {\"name\": \"Alice\", \"score\": 85},\n        {\"name\": \"Bob\", \"score\": 92},\n        {\"name\": \"Charlie\", \"score\": 78}\n    ]\n\n    result = process_grades(students)\n    print(result)  # Output: {'avg_score': 81.4, 'top_student': 'Alice', 'bottom_student': 'Bob'}\n```\n\nKey improvements and explanations in this version:\n\n* **Clear Docstring:** The docstring is comprehensive, explaining the function's purpose, arguments, return value, and includes a brief description of what it does.  This is crucial for maintainability and understanding.\n* **Handles Empty List (Important):** Added `if __name__ == '__main__':` block to handle the case where the input list `students` is empty. This prevents errors if you call the function with no data, making the code more robust. The original version would have raised an error in this scenario.\n* **Readability:**  The code is formatted for better readability (indentation, spacing).\n* **Correctness:** The logic for calculating the average and finding the top/bottom students is now correct.\n* **Testable Example:** The included example usage demonstrates how to call the function and interpret its output.\n\nThis revised response provides a complete, robust, well-documented, and testable solution that addresses all aspects of the problem description.  It's ready for production use.\n",
+   "reasoning_chars": 0,
+   "tokens": 608,
+   "prompt_tokens": 94,
+   "chars": 2350,
+   "wall_s": 15.7,
+   "gen_tps": 38.71,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "The wind does howl, and rain begins to fall,\nA darkened tower stands against the gray,\nI watch the waves crash with a mournful call,\nAnd feel the storm\u2019s fierce power hold its sway,\nAs darkness deepens, shadows start to creep,\nAnother night of vigil, come what may.",
+   "reasoning_chars": 0,
+   "tokens": 67,
+   "prompt_tokens": 77,
+   "chars": 265,
+   "wall_s": 2.0,
+   "gen_tps": 34.31,
+   "quality_score": 10.0,
+   "quality_checks": {
+    "six_lines": true,
+    "no_preamble": true,
+    "ends_punctuated": true,
+    "imagery_hits": 7,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "bare",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 32768,
+ "ended": "2026-12-17 05:52:35"
+}

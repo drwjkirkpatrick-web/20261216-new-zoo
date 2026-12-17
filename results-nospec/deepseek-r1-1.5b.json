@@ -1,0 +1,97 @@
+{
+ "model": "deepseek-r1-1.5b",
+ "file": "~/models/new-zoo/deepseek-r1-1.5b.gguf",
+ "ctx": 24576,
+ "kv": "f16",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "bare"
+ ],
+ "started": "2026-12-17 09:17:59",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "\n\nHere's a complete HTML file with the requested layout and styling:\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Profile Cards</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            min-height: 100vh;\n            background-color: #f5f5f5;\n            font-family: Arial, sans-serif;\n        }\n\n        .profile-container {\n            max-width: 1200px;\n            margin: 0 auto;\n            display: flex;\n            flex-direction: column;\n            gap: 2rem;\n        }\n\n        .card {\n            background-color: white;\n            padding: 2rem;\n            border-radius: 16px;\n            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);\n            transition: transform 0.3s ease, hover: scale(0.95) 0.3s;\n            cursor: pointer;\n            border: 1px solid #e0e0e0;\n        }\n\n        .card:hover {\n            transform: translateY(-5px);\n            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);\n        }\n\n        .avatar {\n            width: 40px;\n            height: 40px;\n            border-radius: 50%;\n            margin-left: 3rem;\n            position: absolute;\n            top: 2rem;\n            left: 2rem;\n            background: linear-gradient(1 rotation 270deg, 0 rotation 270deg);\n        }\n\n        .name {\n            font-size: 1.5rem;\n            margin-bottom: 1rem;\n            color: #333;\n        }\n\n        .job-title {\n            font-style: italic;\n            color: #666;\n            font-size: 1.2rem;\n        }\n\n        .bio {\n            font-size: 0.9rem;\n            line-height: 1.5;\n            margin-bottom: 2rem;\n            color: #333;\n        }\n\n        @media (max-width: 768px) {\n            .card {\n                flex-direction: column;\n                gap: 1rem;\n            }\n            \n            .avatar {\n                margin-left: 0;\n                position: relative;\n            }\n        }\n    </style>\n</head>\n<body>\n    <div class=\"profile-container\">\n        <!-- Card 1 -->\n        <div class=\"card\">\n            <div class=\"avatar\">...</div>\n            <h2>John Doe</h2>\n            <p class=\"bio\">Software Engineer | Build your own app with React and Next.js.</p>\n            <p>3 years of experience in development, focusing on mobile apps.</p>\n        </div>\n\n        <!-- Card 2 -->\n        <div class=\"card\">\n            <div class=\"avatar\">...</div>\n            <h2>Jane Smith</h2>\n            <p class=\"bio\">Data Analyst | Work with databases and statistical software.</p>\n            <p>5 years of experience in market research and data analysis.</p>\n        </div>\n\n        <!-- Card 3 -->\n        <div class=\"card\">\n            <div class=\"avatar\">...</div>\n            <h2>Bob Johnson</h2>\n            <p class=\"bio\">UI Developer | Create beautiful user interfaces for mobile applications.</p>\n            <p>8 years of experience in front-end development and design.</p>\n        </div>\n    </div>\n</body>\n</html>\n```\n\nThis HTML file creates three profile cards that display circular avatars with the following features:\n\n1. Responsive design:\n   - Uses flexbox for layout\n   - Adapts to mobile screens by stacking cards vertically\n   - Maintains proper spacing and alignment on desktop\n\n2. Hover effects:\n   - Cards scale slightly when hovered over\n   - Active state highlights (green color)\n   - Smooth transitions for hover effects\n\n3. Card styling:\n   - Each card has a clean white background with shadow\n   - Circular avatars using Heroicons\n   - Name, job title, and bio sections\n   - Responsive typography\n\n4. CSS features:\n   - Flexbox layout\n   - Transitions for smooth animations\n   - Box shadows for depth\n   - Hover effects on cards\n   - Proper spacing and alignment calculations\n\n5. Mobile responsiveness:\n   - Uses media queries to adjust card layout on smaller screens\n   - Maintains consistent spacing and styling across devices\n\nThe cards are centered both vertically and horizontally, with proper spacing between elements. The design is clean and modern, with subtle animations for user interaction.\n\nTo use this code, simply save it as an HTML file and open it in a web browser. It's fully responsive and will work on both desktop and mobile devices.",
+   "reasoning_chars": 2141,
+   "tokens": 1516,
+   "prompt_tokens": 70,
+   "chars": 4480,
+   "wall_s": 43.7,
+   "gen_tps": 34.69,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": true
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": false
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "\n\nTo solve this problem, we need to create a function called `process_grades` that takes a list of dictionaries. Each dictionary contains student names and their scores. The function should calculate the average score, determine the highest and lowest scorers, and return a summary dictionary containing these values.\n\n### Approach\n1. **Extract Data**: Loop through each dictionary in the input list to extract the 'name' and 'score' keys.\n2. **Calculate Average Score**: Sum all the scores and divide by the number of students to get the average score.\n3. **Find Highest and Lowest Scores**: Use built-in functions (`max()` and `min()`) to find the highest and lowest scores in the list.\n4. **Construct Summary Dictionary**: Create a dictionary with keys for average score, top student name, and bottom student name.\n\n### Solution Code\n```python\ndef process_grades(grades_list):\n    \"\"\"Calculate summary of grades from a list of dictionaries.\"\"\"\n    # Calculate total points and number of students\n    total_points = sum(score for student in grades_list for score in student['scores'])\n    num_students = len(grades_list)\n    \n    if num_students == 0:\n        return {\"avg_score\": None, \"top_student\": None, \"bottom_student\": None}\n    \n    # Calculate average score\n    avg_score = total_points / num_students\n    \n    # Find highest and lowest scores\n    max_score = max(score for student in grades_list for score in student['scores'])\n    min_score = min(score for student in grades_list for score in student['scores'])\n    \n    # Get names of top and bottom students\n    top_student = [student['name'] for student in grades_list if student['score'] == max_score][0]\n    bottom_student = [student['name'] for student in grades_list if student['score'] == min_score][0]\n    \n    return {\n        \"avg_score\": avg_score,\n        \"top_student\": top_student,\n        \"bottom_student\": bottom_student\n    }\n\n# Example usage:\ngrades = [\n    {\"name\": \"Alice\", \"scores\": [95, 85]},\n    {\"name\": \"Bob\", \"scores\": [100, 75]},\n    {\"name\": \"Charlie\", \"scores\": [85, 90]}\n]\n\nsummary = process_grades(grades)\nprint(summary)  # Output: {\"avg_score\": 92.666..., \"top_student\": \"Bob\", \"bottom_student\": \"Alice\"}\n```\n\n### Explanation\n1. **Extract Data**: The function iterates through each student's dictionary to collect all scores.\n2. **Calculate Average Score**: It sums up all the scores and divides by the number of students to get the average score.\n3. **Find Highest and Lowest Scores**: Using `max()` and `min()`, it efficiently finds the highest and lowest scores in the list.\n4. **Construct Summary Dictionary**: The function constructs a dictionary with keys for average score, top student name, and bottom student name.\n\nThis approach ensures that we efficiently process each grade, calculate necessary statistics, and return the required summary in an organized manner.",
+   "reasoning_chars": 2383,
+   "tokens": 1166,
+   "prompt_tokens": 85,
+   "chars": 2870,
+   "wall_s": 33.7,
+   "gen_tps": 34.56,
+   "quality_score": 7.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": false,
+    "docstring": true,
+    "example_usage": false,
+    "runs_correct": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "\n\nA lighthouse keeper watches a storm,  \nThe storm rages, casting shadows.  \nIn the night, the lighthouse stands tall,  \nIts glow guides the way through the storm.  \n\nThe storm's fury, it cannot be contained,  \nFor those who seek light, the lighthouse is their beacon.",
+   "reasoning_chars": 2254,
+   "tokens": 622,
+   "prompt_tokens": 66,
+   "chars": 268,
+   "wall_s": 17.9,
+   "gen_tps": 34.84,
+   "quality_score": 8.5,
+   "quality_checks": {
+    "six_lines": true,
+    "no_preamble": true,
+    "ends_punctuated": true,
+    "imagery_hits": 5,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "bare",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 09:20:05"
+}

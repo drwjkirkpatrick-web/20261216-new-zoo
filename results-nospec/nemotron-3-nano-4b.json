@@ -1,0 +1,97 @@
+{
+ "model": "nemotron-3-nano-4b",
+ "file": "~/models/new-zoo/NVIDIA-Nemotron-3-Nano-4B-Q4_K_M.gguf",
+ "ctx": 24576,
+ "kv": "q4_0",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "bare"
+ ],
+ "started": "2026-12-17 08:54:53",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Profile Cards</title>\n<style>\n  body {\n    font-family: Arial, sans-serif;\n    margin: 0;\n    padding: 20px;\n    background: #f5f5f5;\n  }\n  .container {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 16px;\n    justify-content: center;\n  }\n  .card {\n    width: 300px;\n    border-radius: 8px;\n    overflow: hidden;\n    box-shadow: 0 2px 8px rgba(0,0,0,.1);\n    transition: transform 0.3s ease, box-shadow 0.3s ease;\n  }\n  .card:hover {\n    transform: translateY(-5px);\n    box-shadow: 0 6px 14px rgba(0,0,0,.2);\n  }\n  .avatar {\n    width: 80px;\n    height: 80px;\n    border-radius: 50%;\n    background: #ddd;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    margin-bottom: 12px;\n  }\n  .card-content {\n    padding: 16px;\n  }\n  .name { font-size: 1.4rem; font-weight: bold; color: #333; margin: 0 0 8px; }\n  .job, .bio { margin: 0 0 12px; }\n  .job { color: #555; }\n  @media (max-width: 768px) {\n    .container {\n      flex-direction: column;\n    }\n    .card {\n      width: 90%;\n    }\n  }\n</style>\n</head>\n<body>\n\n<div class=\"container\">\n  <div class=\"card\">\n    <div class=\"avatar\">A</div>\n    <div class=\"name\">Alex Morgan</div>\n    <div class=\"job\">Software Engineer</div>\n    <div class=\"bio\">Passionate about building scalable web applications and solving complex problems.</div>\n  </div>\n\n  <div class=\"card\">\n    <div class=\"avatar\">B</div>\n    <div class=\"name\">Brianna Lee</div>\n    <div class=\"job\">UX Designer</div>\n    <div class=\"bio\">Creates intuitive, user\u2011focused designs that turn ideas into reality.</div>\n  </div>\n\n  <div class=\"card\">\n    <div class=\"avatar\">C</div>\n    <div class=\"name\">Carlos Ruiz</div>\n    <div class=\"job\">Data Analyst</div>\n    <div class=\"bio\">Turns raw data into actionable insights that drive business decisions.</div>\n  </div>\n\n</div>\n\n</body>\n</html>",
+   "reasoning_chars": 1004,
+   "tokens": 897,
+   "prompt_tokens": 84,
+   "chars": 1893,
+   "wall_s": 40.4,
+   "gen_tps": 22.2,
+   "quality_score": 8.5,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": false
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "**Python implementation**\n\n```python\nfrom __future__ import annotations\n\nfrom typing import List, Dict, Union\n\n\ndef process_grades(\n    students: List[Dict[str, Union[str, int]]]\n) -> Dict[str, Union[float, str, str]]:\n    \"\"\"\n    Compute a quick summary of a list of student records.\n\n    Parameters\n    ----------\n    students : List[Dict[str, Union[str, int]]]\n        A list where each element is a dictionary with two keys:\n        * ``'name'`` \u2013 the student's name (str)\n        * ``'score'`` \u2013 the numeric score (int or float)\n\n    Returns\n    -------\n    Dict[str, Union[float, str, str]]\n        A dictionary containing:\n        * ``'avg_score'`` \u2013 the arithmetic mean of all scores (float)\n        * ``'top_student'`` \u2013 the name of the student with the highest score\n        * ``'bottom_student'`` \u2013 the name of the student with the lowest score\n\n    Notes\n    -----\n    * If the input list is empty, ``avg_score`` will be ``0.0`` and both\n      ``top_student`` and ``bottom_student`` will be ``None``.\n    * In case of a tie for highest or lowest score, the first student\n      encountered in the original order is returned.\n    \"\"\"\n    if not students:\n        return {\"avg_score\": 0.0, \"top_student\": None, \"bottom_student\": None}\n\n    # Extract scores and names together for easy iteration\n    total = 0\n    max_score = float(\"-inf\")\n    min_score = float(\"inf\")\n    top_name = bottom_name = None\n\n    for entry in students:\n        name: str = entry[\"name\"]\n        score = entry[\"score\"]\n\n        if not isinstance(score, (int, float)):\n            raise TypeError(f\"Score must be int or float, got {type(score)}\")\n\n        total += score\n        if score > max_score:\n            max_score = score\n            top_name = name\n        if score < min_score:\n            min_score = score\n            bottom_name = name\n\n    avg_score = total / len(students)\n\n    return {\n        \"avg_score\": round(avg_score, 2),\n        \"top_student\": top_name,\n        \"bottom_student\": bottom_name,\n    }\n\n\n# ----------------------------------------------------------------------\n# Example usage (can be run as a quick sanity\u2011check)\nif __name__ == \"__main__\":\n    sample_data = [\n        {\"name\": \"Alice\",   \"score\": 85},\n        {\"name\": \"Bob\",     \"score\": 92},\n        {\"name\": \"Cara\",    \"score\": 78},\n        {\"name\": \"David\",   \"score\": 92},   # tie for top \u2013 first one wins\n        {\"name\": \"Eve\",     \"score\": 65},\n    ]\n\n    summary = process_grades(sample_data)\n    print(summary)\n    # Expected output:\n    # {'avg_score': 81.4, 'top_student': 'Bob', 'bottom_student': 'Eve'}\n```\n\n**Explanation of the test example**\n\n* The list contains five students with scores ranging from\u202f65 to\u202f92.\n* The average is `(85 + 92 + 78 + 92 + 65) / 5 = 462 / 5 = 92.4` \u2192 rounded to `92.4`.\n* Highest score: **Bob** (92).  \n  *David* also has 92, but because the function returns the first occurrence,\n  \u201cBob\u201d is chosen as `top_student`.\n* Lowest score: **Eve** (65).\n\nThe printed dictionary matches the expected result.",
+   "reasoning_chars": 615,
+   "tokens": 961,
+   "prompt_tokens": 101,
+   "chars": 3015,
+   "wall_s": 43.2,
+   "gen_tps": 22.25,
+   "quality_score": 10.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": true
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "He watches waves that crash and roar the dark night  \nThe lantern glows through thunder's fierce roar in still night  \nHe stands alone as storm approaches with dread the night  \nThe sea becomes a raging beast and roars in night  \nHis heart beats steady through the gale of still night  \nThe lighthouse stands, a beacon bright for lost ships still",
+   "reasoning_chars": 8308,
+   "tokens": 2847,
+   "prompt_tokens": 79,
+   "chars": 346,
+   "wall_s": 128.2,
+   "gen_tps": 22.21,
+   "quality_score": 6.0,
+   "quality_checks": {
+    "six_lines": true,
+    "no_preamble": true,
+    "ends_punctuated": false,
+    "imagery_hits": 8,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "bare",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 08:58:59"
+}

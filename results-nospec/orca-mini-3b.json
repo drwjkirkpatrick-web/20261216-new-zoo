@@ -1,0 +1,91 @@
+{
+ "model": "orca-mini-3b",
+ "file": "~/models/zoo-v2/models/orca-mini-3b-q40.gguf",
+ "ctx": 4096,
+ "kv": "f16",
+ "max_tokens": 3600,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "bare"
+ ],
+ "started": "2026-12-17 05:48:35",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 3600,
+   "finish_reason": "stop",
+   "content": "<!DOCTYPE html>\n<html>\n <head>\n <meta charset=\"UTF-8\">\n <title>Profile Cards</title>\n <link rel=\"stylesheet\" href=\"style.css\">\n </head>\n <body>\n <div class=\"container\">\n <h1>Profile Cards</h1>\n <div class=\"card\">\n <img src=\"avatar.jpg\" alt=\"Circular avatar placeholder\">\n <span class=\"name\">John Doe</span>\n <span class=\"jobTitle\">CEO</span>\n <span class=\"bio\">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies at, orci.</span>\n </div>\n <div class=\"card\">\n <img src=\"avatar2.jpg\" alt=\"Circular avatar placeholder\">\n <span class=\"name\">Jane Smith</span>\n <span class=\"jobTitle\">Art Director</span>\n <span class=\"bio\">Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies at, orci.</span>\n </div>\n <div class=\"card\">\n <img src=\"avatar3.jpg\" alt=\"Circular avatar placeholder\">\n <span class=\"name\">Bob Johnson</span>\n <span class=\"jobTitle\">Product Manager</span>\n <span class=\"bio\">Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies at, orci.</span>\n </div>\n </div>\n <script src=\"script.js\"></script>\n</body>\n</html>\n<|im_end|>",
+   "reasoning_chars": 0,
+   "tokens": 435,
+   "prompt_tokens": 97,
+   "chars": 1190,
+   "wall_s": 76.6,
+   "gen_tps": 5.68,
+   "quality_score": 4.5,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": false,
+    "circular_avatar": false,
+    "hover": false,
+    "responsive_media": false,
+    "heading_and_para": false
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 3600,
+   "finish_reason": "stop",
+   "content": "def process_grades(grades):\n <|im_end|> avg_score = sum([grade['score'] for grade in grades]) / len(grades)\n <|im_start|> top_student = max(grades, key=lambda x: x['score'])\n <|im_start|> bottom_student = min(grades, key=lambda x: x['score'])\n <|im_end|> return {'avg_score': avg_score, 'top_student': top_student, 'bottom_student': bottom_student}\n<|im_end|>\n<|im_start|>\n<|im_end|> def test_process_grades():\n <|im_start|> grades = [{'name': 'Alice', 'score': 85}, {'name': 'Bob', 'score': 90}, {'name': 'Charlie', 'score': 75}]\n <|im_start|> process_grades(grades)\n <|im_end|> print('Average score:', process_grades['avg_score'])\n <|im_end|> print('Highest scorer:', process_grades['top_student'])\n <|im_end|> print('Lowest scorer:', process_grades['bottom_student'])\n<|im_end|>",
+   "reasoning_chars": 0,
+   "tokens": 330,
+   "prompt_tokens": 120,
+   "chars": 781,
+   "wall_s": 56.5,
+   "gen_tps": 5.84,
+   "quality_score": 2.5,
+   "quality_checks": {
+    "has_code": true,
+    "parses": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 3600,
+   "finish_reason": "stop",
+   "content": "The lighthouse keeper stands tall,\nHis heart beats strong and true,\nAs the storm brews outside,\nHis mind races with fear and pain.\nThe wind howls and the rain doth pour,\nBut he stands firm, his duty done.\n<|im_end|>",
+   "reasoning_chars": 0,
+   "tokens": 63,
+   "prompt_tokens": 97,
+   "chars": 215,
+   "wall_s": 9.6,
+   "gen_tps": 6.56,
+   "quality_score": 5.0,
+   "quality_checks": {
+    "six_lines": false,
+    "no_preamble": true,
+    "ends_punctuated": false,
+    "imagery_hits": 5,
+    "imagery": true,
+    "scope_sane": true,
+    "mostly_words": true
+   }
+  }
+ ],
+ "spec_used": "bare",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 2048,
+ "ended": "2026-12-17 05:51:32"
+}

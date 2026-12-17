@@ -1,0 +1,186 @@
+
+########## PHASE 0: ornith-1.0-9b retry (settled GPU, spec per manifest) ##########
+sudo: a terminal is required to read the password; either use the -S option to read from standard input or configure an askpass helper
+sudo: a password is required
+=== [1] ornith-1.0-9b ctx=24576 kv=q4_0 mt=8192 spec=ngram-mod (free 4888MB) ===
+[ornith-1.0-9b] spec=ngram-mod failed to load -> bare
+[ornith-1.0-9b] spec=bare failed to load -> bare
+[ornith-1.0-9b] LOAD FAILED (all attempts)
+ALL DONE (1 models this invocation)
+
+########## PHASE 1 (S): ngram slowdown verify -> bare ##########
+
+########## S: orca-mini-3b ##########
+=== [1] orca-mini-3b ctx=4096 kv=f16 mt=3600 spec=ngram-mod (free 4876MB) ===
+[orca-mini-3b] html_profiles fin=stop tok=435 tps=5.68 q=4.5
+[orca-mini-3b] python_code fin=stop tok=330 tps=5.84 q=2.5
+[orca-mini-3b] iambic_pentameter fin=stop tok=63 tps=6.56 q=5.0
+[orca-mini-3b] model done
+ALL DONE (1 models this invocation)
+
+########## S: gemma3-1b ##########
+=== [1] gemma3-1b ctx=32768 kv=f16 mt=24000 spec=ngram-mod (free 4919MB) ===
+[gemma3-1b] html_profiles fin=stop tok=548 tps=37.78 q=5.0
+[gemma3-1b] python_code fin=stop tok=608 tps=38.71 q=9.0
+[gemma3-1b] iambic_pentameter fin=stop tok=67 tps=34.31 q=10.0
+[gemma3-1b] model done
+ALL DONE (1 models this invocation)
+
+########## S: gemma2-2b ##########
+=== [1] gemma2-2b ctx=24576 kv=f16 mt=24000 spec=ngram-mod (free 4920MB) ===
+[gemma2-2b] html_profiles fin=stop tok=719 tps=24.42 q=7.0
+[gemma2-2b] python_code fin=stop tok=820 tps=24.34 q=9.0
+[gemma2-2b] iambic_pentameter fin=stop tok=74 tps=24.1 q=10.0
+[gemma2-2b] model done
+ALL DONE (1 models this invocation)
+
+########## S: botpsy-0.8b ##########
+=== [1] botpsy-0.8b ctx=24576 kv=f16 mt=24000 spec=ngram-mod (free 4926MB) ===
+[botpsy-0.8b] html_profiles fin=stop tok=5398 tps=44.91 q=8.0
+[botpsy-0.8b] python_code fin=stop tok=4719 tps=45.08 q=8.0
+[botpsy-0.8b] iambic_pentameter fin=stop tok=12966 tps=43.67 q=4.1
+[botpsy-0.8b] model done
+ALL DONE (1 models this invocation)
+
+########## S: shieldstral-3b ##########
+=== [1] shieldstral-3b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4895MB) ===
+[shieldstral-3b] html_profiles fin=stop tok=2 tps=7.11 q=0.5
+[shieldstral-3b] python_code fin=stop tok=2 tps=8.42 q=0.5
+[shieldstral-3b] iambic_pentameter fin=stop tok=2 tps=11.23 q=0.5
+[shieldstral-3b] model done
+ALL DONE (1 models this invocation)
+
+########## PHASE 2 (L): suspicious ngram gains -> bare ##########
+
+########## L: ministral-3b ##########
+=== [1] ministral-3b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4923MB) ===
+[ministral-3b] html_profiles fin=stop tok=3291 tps=22.45 q=3.0
+[ministral-3b] python_code fin=stop tok=9350 tps=19.97 q=6.0
+[ministral-3b] iambic_pentameter fin=stop tok=9334 tps=19.87 q=5.0
+[ministral-3b] model done
+ALL DONE (1 models this invocation)
+
+########## L: ministral-3b-reasoning ##########
+=== [1] ministral-3b-reasoning ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4916MB) ===
+[ministral-3b-reasoning] html_profiles fin=stop tok=5176 tps=17.73 q=9.0
+[ministral-3b-reasoning] python_code fin=stop tok=3871 tps=18.49 q=9.0
+[ministral-3b-reasoning] iambic_pentameter fin=stop tok=1279 tps=19.98 q=10.0
+[ministral-3b-reasoning] model done
+ALL DONE (1 models this invocation)
+
+########## L: smollm3 ##########
+=== [1] smollm3 ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4905MB) ===
+[smollm3] html_profiles fin=stop tok=1562 tps=22.08 q=7.5
+[smollm3] python_code fin=stop tok=1860 tps=22.04 q=10.0
+[smollm3] iambic_pentameter fin=capped tok=14939 tps=16.6 q=0.5
+[smollm3] model done
+ALL DONE (1 models this invocation)
+
+########## L: spark-x2.5-4b ##########
+=== [1] spark-x2.5-4b ctx=24576 kv=q8_0 mt=24000 spec=ngram-mod (free 4899MB) ===
+[spark-x2.5-4b] html_profiles fin=stop tok=3327 tps=19.65 q=9.0
+[spark-x2.5-4b] python_code fin=stop tok=940 tps=20.31 q=9.0
+[spark-x2.5-4b] iambic_pentameter fin=capped tok=15734 tps=17.48 q=0.5
+[spark-x2.5-4b] model done
+ALL DONE (1 models this invocation)
+
+########## L: spark-x2.6-4b ##########
+=== [1] spark-x2.6-4b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4898MB) ===
+[spark-x2.6-4b] html_profiles fin=stop tok=4444 tps=18.79 q=8.5
+[spark-x2.6-4b] python_code fin=stop tok=4004 tps=18.82 q=10.0
+[spark-x2.6-4b] iambic_pentameter fin=capped tok=15254 tps=16.95 q=0.5
+[spark-x2.6-4b] model done
+ALL DONE (1 models this invocation)
+
+########## L: smallthinker-3b ##########
+=== [1] smallthinker-3b ctx=16384 kv=q4_0 mt=15700 spec=ngram-mod (free 4884MB) ===
+[smallthinker-3b] html_profiles fin=stop tok=616 tps=21.76 q=0.5
+[smallthinker-3b] python_code fin=capped tok=14819 tps=16.46 q=2.5
+[smallthinker-3b] iambic_pentameter fin=capped tok=14884 tps=16.54 q=3.0
+[smallthinker-3b] model done
+ALL DONE (1 models this invocation)
+
+########## L: agents-a1-4b ##########
+=== [1] agents-a1-4b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4824MB) ===
+[agents-a1-4b] html_profiles fin=stop tok=5235 tps=15.45 q=8.5
+[agents-a1-4b] python_code fin=stop tok=2234 tps=15.57 q=9.0
+[agents-a1-4b] iambic_pentameter fin=capped tok=12681 tps=14.09 q=0.5
+[agents-a1-4b] model done
+ALL DONE (1 models this invocation)
+
+########## L: codegemma-2b ##########
+=== [1] codegemma-2b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4859MB) ===
+[codegemma-2b] html_profiles fin=stop tok=764 tps=29.4 q=0.5
+[codegemma-2b] python_code fin=stop tok=40 tps=27.87 q=2.5
+[codegemma-2b] iambic_pentameter fin=stop tok=48 tps=28.59 q=0.5
+[codegemma-2b] model done
+ALL DONE (1 models this invocation)
+
+########## L: minicpm5-2b ##########
+=== [1] minicpm5-2b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4864MB) ===
+[minicpm5-2b] html_profiles fin=stop tok=1225 tps=27.95 q=9.0
+[minicpm5-2b] python_code fin=stop tok=2167 tps=27.09 q=10.0
+[minicpm5-2b] iambic_pentameter fin=capped tok=16204 tps=18.0 q=0.5
+[minicpm5-2b] model done
+ALL DONE (1 models this invocation)
+
+########## L: lfm3-1.7b-qad ##########
+=== [1] lfm3-1.7b-qad ctx=24576 kv=f16 mt=24000 spec=ngram-mod (free 4861MB) ===
+[lfm3-1.7b-qad] html_profiles fin=stop tok=5061 tps=43.4 q=9.0
+[lfm3-1.7b-qad] python_code fin=stop tok=2692 tps=44.63 q=10.0
+[lfm3-1.7b-qad] iambic_pentameter fin=stop tok=11202 tps=42.31 q=9.0
+[lfm3-1.7b-qad] model done
+ALL DONE (1 models this invocation)
+
+########## L: nemotron-3-nano-4b ##########
+=== [1] nemotron-3-nano-4b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4860MB) ===
+[nemotron-3-nano-4b] html_profiles fin=stop tok=897 tps=22.2 q=8.5
+[nemotron-3-nano-4b] python_code fin=stop tok=961 tps=22.25 q=10.0
+[nemotron-3-nano-4b] iambic_pentameter fin=stop tok=2847 tps=22.21 q=6.0
+[nemotron-3-nano-4b] model done
+ALL DONE (1 models this invocation)
+
+########## L: neohorse-1-4b ##########
+=== [1] neohorse-1-4b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4856MB) ===
+[neohorse-1-4b] html_profiles fin=stop tok=2365 tps=15.82 q=9.0
+[neohorse-1-4b] python_code fin=stop tok=796 tps=15.83 q=9.0
+[neohorse-1-4b] iambic_pentameter fin=capped tok=12916 tps=14.35 q=0.5
+[neohorse-1-4b] model done
+ALL DONE (1 models this invocation)
+
+########## L: deepseek-r1-1.5b ##########
+=== [1] deepseek-r1-1.5b ctx=24576 kv=f16 mt=24000 spec=ngram-mod (free 4881MB) ===
+[deepseek-r1-1.5b] html_profiles fin=stop tok=1516 tps=34.69 q=9.0
+[deepseek-r1-1.5b] python_code fin=stop tok=1166 tps=34.56 q=7.0
+[deepseek-r1-1.5b] iambic_pentameter fin=stop tok=622 tps=34.84 q=8.5
+[deepseek-r1-1.5b] model done
+ALL DONE (1 models this invocation)
+
+########## L: deepseek-r1-distill-llama-8b ##########
+=== [1] deepseek-r1-distill-llama-8b ctx=24576 kv=q4_0 mt=24000 spec=ngram-mod (free 4861MB) ===
+[deepseek-r1-distill-llama-8b] html_profiles fin=stop tok=1081 tps=14.73 q=8.5
+[deepseek-r1-distill-llama-8b] python_code fin=stop tok=1064 tps=14.77 q=8.0
+[deepseek-r1-distill-llama-8b] iambic_pentameter fin=stop tok=1485 tps=14.57 q=8.5
+[deepseek-r1-distill-llama-8b] model done
+ALL DONE (1 models this invocation)
+
+########## L: qwen2.5-7b ##########
+=== [1] qwen2.5-7b ctx=24576 kv=q4_0 mt=8192 spec=ngram-mod (free 4867MB) ===
+[qwen2.5-7b] html_profiles fin=length tok=8192 tps=10.44 q=1.5
+[qwen2.5-7b] python_code fin=stop tok=2 tps=5.46 q=0.5
+[qwen2.5-7b] iambic_pentameter fin=length tok=8192 tps=10.42 q=2.5
+[qwen2.5-7b] model done
+ALL DONE (1 models this invocation)
+
+########## L: deepseek-r1-7b ##########
+=== [1] deepseek-r1-7b ctx=24576 kv=q4_0 mt=8192 spec=ngram-mod (free 4926MB) ===
+[deepseek-r1-7b] html_profiles fin=length tok=8192 tps=11.81 q=0.5
+[deepseek-r1-7b] python_code fin=length tok=8192 tps=11.75 q=2.5
+[deepseek-r1-7b] iambic_pentameter fin=length tok=8192 tps=11.78 q=0.5
+[deepseek-r1-7b] model done
+ALL DONE (1 models this invocation)
+
+########## L: vibethinker-3b ##########
+=== [1] vibethinker-3b ctx=24576 kv=q4_0 mt=8192 spec=ngram-mod (free 4911MB) ===
+[vibethinker-3b] html_profiles fin=length tok=8192 tps=18.76 q=0.5
+[vibethinker-3b] python_code fin=length tok=8192 tps=18.74 q=2.5

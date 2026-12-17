@@ -1,0 +1,91 @@
+{
+ "model": "agents-a1-4b",
+ "file": "~/models/new-zoo/Agents-A1-4B-Q4_K_M.gguf",
+ "ctx": 24576,
+ "kv": "q4_0",
+ "max_tokens": 24000,
+ "build": "llama.cpp e2dd959d (build 3030)",
+ "spec_plan": [
+  "bare"
+ ],
+ "started": "2026-12-17 08:04:34",
+ "prompts": [
+  {
+   "id": "html_profiles",
+   "category": "html",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Profile Cards</title>\n    <style>\n        body {\n            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n            background-color: #f4f6f8;\n            margin: 0;\n            padding: 20px;\n            display: flex;\n            justify-content: center;\n        }\n\n        .container {\n            display: flex;\n            gap: 30px;\n            max-width: 1000px;\n            width: 100%;\n            margin-top: 40px;\n        }\n\n        .card {\n            background-color: #ffffff;\n            border-radius: 12px;\n            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);\n            width: 260px;\n            padding: 30px 20px;\n            text-align: center;\n            transition: all 0.3s ease;\n        }\n\n        .card:hover {\n            transform: translateY(-10px);\n            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);\n        }\n\n        .avatar {\n            width: 80px;\n            height: 80px;\n            background-color: #e9ecef;\n            border-radius: 50%;\n            margin: 0 auto 20px;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            font-size: 1.5rem;\n            color: #495057;\n            border: 3px solid #fff;\n        }\n\n        .name {\n            font-size: 1.25rem;\n            font-weight: 700;\n            margin-bottom: 8px;\n            color: #212529;\n        }\n\n        .title {\n            color: #6c757d;\n            font-size: 0.95rem;\n            margin-bottom: 15px;\n            text-transform: uppercase;\n            letter-spacing: 1px;\n        }\n\n        .bio {\n            color: #6c757d;\n            line-height: 1.5;\n            font-size: 0.9rem;\n        }\n\n        @media (max-width: 768px) {\n            .container {\n                flex-direction: column;\n                align-items: center;\n            }\n        }\n    </style>\n</head>\n<body>\n    <div class=\"container\">\n        <!-- Card 1 -->\n        <div class=\"card\">\n            <div class=\"avatar\">JS</div>\n            <div class=\"name\">Jane Smith</div>\n            <div class=\"title\">UI Designer</div>\n            <div class=\"bio\">Passionate about creating intuitive and beautiful interfaces.</div>\n        </div>\n\n        <!-- Card 2 -->\n        <div class=\"card\">\n            <div class=\"avatar\">MD</div>\n            <div class=\"name\">Mike Davis</div>\n            <div class=\"title\">Frontend Dev</div>\n            <div class=\"bio\">Building responsive web applications with modern technologies.</div>\n        </div>\n\n        <!-- Card 3 -->\n        <div class=\"card\">\n            <div class=\"avatar\">EL</div>\n            <div class=\"name\">Emma Lee</div>\n            <div class=\"title\">Content Strategist</div>\n            <div class=\"bio\">Crafting compelling stories that engage and inspire audiences.</div>\n        </div>\n    </div>\n</body>\n</html>\n```",
+   "reasoning_chars": 17274,
+   "tokens": 5235,
+   "prompt_tokens": 318,
+   "chars": 3023,
+   "wall_s": 338.7,
+   "gen_tps": 15.45,
+   "quality_score": 8.5,
+   "quality_checks": {
+    "doctype_and_close": true,
+    "tag_balance": true,
+    "braces_balanced": true,
+    "three_cards": true,
+    "flexbox": true,
+    "circular_avatar": true,
+    "hover": true,
+    "responsive_media": true,
+    "heading_and_para": false
+   },
+   "html_checks": {
+    "doctype": true,
+    "closes_html": true,
+    "balanced_braces": true,
+    "not_truncated": true
+   }
+  },
+  {
+   "id": "python_code",
+   "category": "python",
+   "max_tokens": 24000,
+   "finish_reason": "stop",
+   "content": "Here is the Python function `process_grades` with type hints, a docstring, and a test example as requested.\n\n```python\nfrom typing import List, Dict, Any\n\ndef process_grades(grades: List[Dict[str, Any]]) -> Dict[str, Any]:\n    \"\"\"\n    Process a list of student grade dictionaries and return a summary.\n\n    Args:\n        grades (List[Dict[str, Any]]): A list of dictionaries where each dict \n            contains 'name' and 'score' keys.\n\n    Returns:\n        Dict[str, Any]: A dictionary containing:\n            - avg_score: The average score of all students.\n            - top_student: The student with the highest score.\n            - bottom_student: The student with the lowest score.\n    \n    Raises:\n        ValueError: If the grades list is empty.\n    \"\"\"\n    if not grades:\n        raise ValueError(\"The grades list cannot be empty.\")\n\n    # Extract scores and names for calculation\n    scores = [student['score'] for student in grades]\n    names = [student['name'] for student in grades]\n\n    # Calculate average score\n    avg_score = sum(scores) / len(scores)\n\n    # Find the highest and lowest scorers using key functions\n    top_student = max(grades, key=lambda x: x['score'])\n    bottom_student = min(grades, key=lambda x: x['score'])\n\n    return {\n        'avg_score': avg_score,\n        'top_student': top_student,\n        'bottom_student': bottom_student\n    }\n\n# Test Example\nif __name__ == \"__main__\":\n    students = [\n        {'name': 'Alice', 'score': 95},\n        {'name': 'Bob', 'score': 87},\n        {'name': 'Charlie', 'score': 92}\n    ]\n\n    result = process_grades(students)\n    print(\"Average Score:\", result['avg_score'])\n    print(\"Top Student:\", result['top_student']['name'], \"(\", result['top_student']['score'] + \")\")\n    print(\"Bottom Student:\", result['bottom_student']['name'], \"(\", result['bottom_student']['score'] + \")\")\n```",
+   "reasoning_chars": 7248,
+   "tokens": 2234,
+   "prompt_tokens": 333,
+   "chars": 1862,
+   "wall_s": 143.5,
+   "gen_tps": 15.57,
+   "quality_score": 9.0,
+   "quality_checks": {
+    "has_code": true,
+    "parses": true,
+    "defines_function": true,
+    "summary_keys": true,
+    "type_hints": true,
+    "docstring": true,
+    "example_usage": true,
+    "runs_correct": false
+   }
+  },
+  {
+   "id": "iambic_pentameter",
+   "category": "poetry",
+   "max_tokens": 24000,
+   "finish_reason": "capped",
+   "content": "",
+   "reasoning_chars": 31917,
+   "tokens": 12681,
+   "prompt_tokens": null,
+   "chars": 0,
+   "wall_s": 900.0,
+   "gen_tps": 14.09,
+   "quality_score": 0.5,
+   "quality_checks": {
+    "not_a_poem": true
+   }
+  }
+ ],
+ "spec_used": "bare",
+ "spec_failures": [],
+ "alloc_failures": 0,
+ "n_ctx_served": 24576,
+ "ended": "2026-12-17 08:28:17"
+}
