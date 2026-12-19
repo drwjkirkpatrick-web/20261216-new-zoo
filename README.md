@@ -28,6 +28,8 @@ Data: [`data/top10_models.csv`](data/top10_models.csv) (rank, model, params, qua
 
 Build-vs-build, bare only (original ~b1626 batch → 2223 → this cycle): [`data/build_evolution.csv`](data/build_evolution.csv). The ◆ diamonds mark **real** measured spec speeds — withheld where spec only accelerates ramble loops (loop inflation ≠ speed).
 
+Chart UI refresh (2026-12-18): bigger type everywhere (11–12.5 pt model labels, 21 pt titles) and the charts now curate instead of cramming — the scatter labels the top 23 (top-21 quality + the 2 fastest) and dims the remaining 34 to context dots; the evolution chart shows 23 of 57 rows (top-10 by 3030 speed ∪ |Δ| ≥ 10% vs 2223 ∪ headline spec-gain models) with the one off-scale spec diamond drawn at the right edge. Full tables stay in the CSVs.
+
 ---
 
 ## What spec decoding actually did (28 A/B-verified models)
@@ -68,7 +70,7 @@ Build-vs-build, bare only (original ~b1626 batch → 2223 → this cycle): [`dat
 - `run_rebench.py` — streaming driver: cap, spec fallback chain, quality scoring, incremental saves, resume
 - `scoring.py` — programmatic scorers + `--selftest` · `ab_classify.py` — 3-way attribution → `data/tps_per_model.csv`
 - `ab_run.sh` — the A/B phases (S/L/M/X) that priced all the deltas in this README
-- `charts/` — four CSV→PNG renderers (Agg, `/usr/bin/python3.10`); `results*/` — per-model JSON incl. A/B arms
+- `charts/` — three CSV→PNG renderers (Agg, `/usr/bin/python3.10`); `results*/` — per-model JSON incl. A/B arms
 
 ## Reproduce / extend
 
