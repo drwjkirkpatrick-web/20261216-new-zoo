@@ -106,7 +106,7 @@ def render(all_rows, out_png):
                 color='#2e7d32' if d >= 0 else '#b71c1c')
     ax.set_xlim(0, xmax)
     ax.set_xlabel('tokens/sec (avg of 3 prompts)', fontsize=FS_AXIS)
-    fig.text(0.155, 0.988, 'llama.cpp build evolution on the Jetson zoo',
+    fig.text(0.155, 0.988, 'llama.cpp build evolution on the Jetson zoo (Orin Nano 8 GB)',
              fontsize=FS_TITLE, fontweight='bold', va='top')
     fig.text(0.155, 0.957,
              'light gray = original batch (~build 1626) · light blue = build 2223 · '

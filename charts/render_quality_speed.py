@@ -245,6 +245,6 @@ if __name__ == '__main__':
     src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(BASE, 'data', 'tps_per_model.csv')
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(BASE, 'output', 'quality_vs_speed.png')
     render(load(src), out,
-           'Jetson Zoo: quality vs honest decode speed — llama.cpp e2dd959d (build 3030)',
+           'Jetson Zoo (Orin Nano 8 GB): quality vs honest decode speed — llama.cpp e2dd959d (build 3030)',
            'no-spec decode on X · top quality + speed leaders labeled, the rest dim context dots · '
            'dotted guides: 20 t/s interactive, quality 7.0')

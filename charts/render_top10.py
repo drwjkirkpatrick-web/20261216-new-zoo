@@ -120,6 +120,6 @@ if __name__ == '__main__':
     src = sys.argv[1]
     out = sys.argv[2]
     render(load(src), out,
-           'Jetson Zoo Top 10 — llama.cpp e2dd959d (build 3030) honest rebench',
+           'Jetson Zoo Top 10 (Orin Nano 8 GB) — llama.cpp e2dd959d (build 3030) honest rebench',
            'ranked by average programmatic quality, speed tie-break · blue bars = quality 0–10 · '
            'strengths from vendor pages (sourced)')
